@@ -6,193 +6,21 @@
     <link rel="icon" type="image/png" href="images/icon.png">
     <title>研发平台 - 智药寻踪</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        /* 录屏模式：URL 加 ?rec=1 时禁用毛玻璃/合成层，防止录屏软件采集闪烁 */
+        if (location.search.indexOf('rec=1') !== -1) document.documentElement.classList.add('rec-mode');
+    </script>
     <style>
-        /* 先导化合物优化表单美化 */
-        .lead-opt-form {
-            padding: 14px;
-            background: rgba(0, 212, 255, 0.04);
-            border-radius: 12px;
-            border: 1px solid rgba(0, 212, 255, 0.18);
+        .rec-mode *, .rec-mode *::before, .rec-mode *::after {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            will-change: auto !important;
         }
-
-        .lead-opt-form .form-title {
-            font-size: 0.8em;
-            color: #00d4ff;
-            margin-bottom: 12px;
-            text-align: left;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .lead-opt-form .form-group {
-            margin-bottom: 12px;
-        }
-
-        .lead-opt-form label.field-label {
-            display: block;
-            font-size: 0.72em;
-            color: #8fb8e8;
-            margin-bottom: 6px;
-            text-align: left;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-        }
-
-        .lead-opt-form input[type="text"],
-        .lead-opt-form input[type="number"] {
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(0, 212, 255, 0.25);
-            background: rgba(12, 20, 38, 0.75);
-            color: #e6f0ff;
-            font-size: 0.76em;
-            outline: none;
-            box-sizing: border-box;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .lead-opt-form input[type="text"]:focus,
-        .lead-opt-form input[type="number"]:focus {
-            border-color: #00d4ff;
-            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12);
-        }
-
-        .lead-opt-form .option-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .lead-opt-form .option-group.vertical {
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .lead-opt-form .option-chip {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.74em;
-            color: #cfe4ff;
-            cursor: pointer;
-            padding: 6px 10px 6px 28px;
-            background: rgba(0, 212, 255, 0.07);
-            border-radius: 20px;
-            border: 1px solid rgba(0, 212, 255, 0.12);
-            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .lead-opt-form .option-chip:hover {
-            background: rgba(0, 212, 255, 0.14);
-            border-color: rgba(0, 212, 255, 0.28);
-        }
-
-        /* 隐藏原生 checkbox，使用自定义勾选样式，消除浏览器默认缩放动画 */
-        .lead-opt-form .option-chip input[type="checkbox"] {
-            position: absolute;
-            left: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            opacity: 0;
-            width: 14px;
-            height: 14px;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .lead-opt-form .option-chip::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 14px;
-            height: 14px;
-            border: 1px solid rgba(0, 212, 255, 0.5);
-            border-radius: 3px;
-            background: rgba(12, 20, 38, 0.6);
-            transition: background 0.15s ease, border-color 0.15s ease;
-            pointer-events: none;
-        }
-
-        .lead-opt-form .option-chip::after {
-            content: '✓';
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%) scale(0);
-            font-size: 10px;
-            color: #0f172a;
-            font-weight: bold;
-            transition: transform 0.12s ease;
-            pointer-events: none;
-        }
-
-        .lead-opt-form .option-chip:has(input[type="checkbox"]:checked) {
-            background: rgba(0, 212, 255, 0.15);
-            border-color: rgba(0, 212, 255, 0.3);
-        }
-
-        .lead-opt-form .option-chip:has(input[type="checkbox"]:checked)::before {
-            background: #00d4ff;
-            border-color: #00d4ff;
-        }
-
-        .lead-opt-form .option-chip:has(input[type="checkbox"]:checked)::after {
-            transform: translateY(-50%) scale(1);
-        }
-
-        .lead-opt-form .submit-btn {
-            width: 100%;
-            margin-top: 4px;
-            padding: 9px 0;
-            border-radius: 8px;
-            border: none;
-            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
-            color: #0f172a;
-            font-size: 0.82em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 3px 10px rgba(0, 212, 255, 0.25);
-        }
-
-        .lead-opt-form .submit-btn:hover {
-            background: linear-gradient(135deg, #33ddff 0%, #00aadd 100%);
-            box-shadow: 0 5px 16px rgba(0, 212, 255, 0.4);
-            transform: translateY(-1px);
-        }
+        .rec-mode .phase-content { background: rgba(15, 23, 42, 0.88) !important; }
+        .rec-mode .home-header.scrolled { background: rgba(15, 23, 42, 0.95) !important; }
     </style>
 </head>
 <body class="platforms-page inner-page">
-    <!-- 登录遮罩 -->
-    <div class="login-overlay hidden" id="login-overlay">
-        <div class="login-box">
-            <button type="button" class="login-close" id="login-close" aria-label="关闭">×</button>
-            <div class="login-logo">🧬</div>
-            <h2>智药寻踪</h2>
-            <p class="login-subtitle">肿瘤靶向原创新药研发平台</p>
-            <form id="login-form" autocomplete="off">
-                <div class="form-group">
-                    <label for="username">账号</label>
-                    <input type="text" id="username" placeholder="请输入账号" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">密码</label>
-                    <input type="password" id="password" placeholder="请输入密码" required>
-                </div>
-                <button type="submit" class="login-btn">登录</button>
-                <div class="login-error" id="login-error"></div>
-            </form>
-        </div>
-    </div>
-
     <div class="container">
         <header class="page-header home-header">
             <a href="index.html" class="header-logo">
@@ -203,17 +31,10 @@
                 <a href="platforms.html" class="active">研发平台</a>
                 <a href="pipeline.html">在研管线</a>
                 <a href="vision.html">企业愿景</a>
-                <a href="platforms.html">技术服务</a>
+                <a href="services.html">技术服务</a>
                 <a href="about.html">关于我们</a>
                 <a href="contact.html">联系我们</a>
             </nav>
-            <div class="header-actions">
-                <div class="user-bar" id="user-bar" style="display: none;">
-                    <span class="user-name" id="user-name"></span>
-                    <button class="logout-btn" id="logout-btn">退出</button>
-                </div>
-                <button class="login-trigger" id="login-trigger">🔐 登录</button>
-            </div>
         </header>
 
         <!-- 全局提示框 -->
@@ -258,34 +79,7 @@
                             <div class="step-desc">Multi-omics Databases<br>多组学数据资源整合</div>
                             <span class="tools-badge">数据平台</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="website-links">
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 0 0 4px 0; text-align: left; padding-left: 5px;">转录组数据库</div>
-                                <a href="https://portal.gdc.cancer.gov/" class="website-link" target="_blank" data-tooltip="TCGA/GDC: 癌症基因组图谱，最大规模的癌症多组学数据库，包含RNA-seq、临床数据等">
-                                    <span class="link-icon">🔗</span> TCGA (GDC)
-                                </a>
-                                <a href="https://www.ncbi.nlm.nih.gov/geo/" class="website-link" target="_blank" data-tooltip="GEO: 基因表达综合数据库，全球最大的转录组数据公共仓库，包含bulk和单细胞数据">
-                                    <span class="link-icon">🔗</span> GEO
-                                </a>
-                                <a href="https://xena.ucsc.edu/" class="website-link" target="_blank" data-tooltip="UCSC Xena: 癌症基因组数据可视化与整合平台，支持TCGA、TARGET、GTEx等数据集">
-                                    <span class="link-icon">🔗</span> UCSC Xena
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">蛋白组数据库</div>
-                                <a href="https://pdc.cancer.gov/" class="website-link" target="_blank" data-tooltip="PDC (Proteomic Data Commons): NCI蛋白质组学数据公共平台，CPTAC数据主入口，包含泛癌蛋白组数据">
-                                    <span class="link-icon">🔗</span> PDC (CPTAC)
-                                </a>
-                                <a href="https://www.proteomicsdb.org/" class="website-link" target="_blank" data-tooltip="ProteomicsDB: 人类蛋白质组综合数据库，涵盖组织、细胞系和癌症蛋白质表达数据">
-                                    <span class="link-icon">🔗</span> ProteomicsDB
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">单细胞数据库</div>
-                                <a href="http://tisch.compbio.cn/" class="website-link" target="_blank" data-tooltip="TISCH2: 肿瘤免疫单细胞数据库，600万+细胞，50种癌症类型，支持细胞通讯和转录因子分析">
-                                    <span class="link-icon">🔗</span> TISCH2
-                                </a>
-                                <a href="https://cellxgene.cziscience.com/" class="website-link" target="_blank" data-tooltip="CELLxGENE: CZ单细胞数据门户，人类细胞图谱数据，支持大规模单细胞数据可视化和分析">
-                                    <span class="link-icon">🔗</span> CELLxGENE
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -294,148 +88,7 @@
                             <div class="step-desc">输入: 基因+癌种<br>输出: 该基因的生存分析结果(OS/DFS)</div>
                             <span class="tools-badge">生存分析</span>
                         </div>
-                        <div class="step-bottom">
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">📝 分析参数设置 <span style="font-size: 0.8em; font-weight: 400; color: #a0c4e8;">(数据来源: cBioPortal/TCGA)</span></div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="cancer-type-select" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">选择癌种 (TCGA 33种)</label>
-                                    <select id="cancer-type-select" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; cursor: pointer;">
-                                        <option value="" disabled selected>请选择一个癌种</option>
-                                        <option value="BRCA">BRCA - 乳腺浸润癌</option>
-                                        <option value="LUAD">LUAD - 肺腺癌</option>
-                                        <option value="LUSC">LUSC - 肺鳞癌</option>
-                                        <option value="COAD">COAD - 结肠腺癌</option>
-                                        <option value="READ">READ - 直肠腺癌</option>
-                                        <option value="STAD">STAD - 胃癌</option>
-                                        <option value="HNSC">HNSC - 头颈鳞癌</option>
-                                        <option value="BLCA">BLCA - 膀胱尿路上皮癌</option>
-                                        <option value="KIRC">KIRC - 肾透明细胞癌</option>
-                                        <option value="KIRP">KIRP - 肾乳头状细胞癌</option>
-                                        <option value="KICH">KICH - 肾嫌色细胞癌</option>
-                                        <option value="LIHC">LIHC - 肝细胞癌</option>
-                                        <option value="CHOL">CHOL - 胆管癌</option>
-                                        <option value="PAAD">PAAD - 胰腺腺癌</option>
-                                        <option value="ESCA">ESCA - 食管癌</option>
-                                        <option value="CESC">CESC - 宫颈鳞癌</option>
-                                        <option value="OV">OV - 卵巢浆液性囊腺癌</option>
-                                        <option value="UCEC">UCEC - 子宫内膜癌</option>
-                                        <option value="UCS">UCS - 子宫癌肉瘤</option>
-                                        <option value="THCA">THCA - 甲状腺癌</option>
-                                        <option value="PRAD">PRAD - 前列腺腺癌</option>
-                                        <option value="SKCM">SKCM - 皮肤黑色素瘤</option>
-                                        <option value="SARC">SARC - 肉瘤</option>
-                                        <option value="LGG">LGG - 低级别胶质瘤</option>
-                                        <option value="GBM">GBM - 胶质母细胞瘤</option>
-                                        <option value="UVM">UVM - 葡萄膜黑色素瘤</option>
-                                        <option value="ACC">ACC - 肾上腺皮质癌</option>
-                                        <option value="PCPG">PCPG - 嗜铬细胞瘤和副神经节瘤</option>
-                                        <option value="MESO">MESO - 间皮瘤</option>
-                                        <option value="TGCT">TGCT - 睾丸生殖细胞肿瘤</option>
-                                        <option value="DLBC">DLBC - 弥漫性大B细胞淋巴瘤</option>
-                                        <option value="THYM">THYM - 胸腺瘤</option>
-                                        <option value="LAML">LAML - 急性髓系白血病</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="fw-survival-type" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">生存指标</label>
-                                    <select id="fw-survival-type" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; cursor: pointer;">
-                                        <option value="OS" selected>OS - 总生存期</option>
-                                        <option value="DFS">DFS - 无病生存期</option>
-                                        <option value="PFS">PFS - 无进展生存期</option>
-                                        <option value="DSS">DSS - 疾病特异性生存期</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="gene-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">基因名 (如 TP53, EGFR, BRCA1)</label>
-                                    <input type="text" id="gene-input" placeholder="输入基因名..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <button type="button" id="confirm-analysis-btn" onclick="runSurvivalAnalysis()" style="width: 100%; margin-top: 10px; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.8em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">✅ 确认分析</button>
-                            </div>
-
-                            <!-- 生存分析结果展示区域 -->
-                            <div id="survival-result-panel" style="display: none; margin-top: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <!-- 加载动画 -->
-                                <div id="survival-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在分析生存数据...</p>
-                                </div>
-
-                                <!-- 结果内容 -->
-                                <div id="survival-result-content" style="display: none;">
-                                    <!-- 分析标题 -->
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        📊 <span id="result-title">生存分析结果</span>
-                                    </div>
-
-                                    <!-- KM曲线图 -->
-                                    <div style="position: relative; margin-bottom: 12px;">
-                                        <canvas id="km-canvas" width="360" height="240" style="width: 100%; border-radius: 8px; background: rgba(15,23,42,0.8);"></canvas>
-                                    </div>
-
-                                    <!-- 统计指标面板 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">HR (95% CI)</div>
-                                            <div id="stat-hr" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">Log-rank p-value</div>
-                                            <div id="stat-pvalue" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">高表达中位OS</div>
-                                            <div id="stat-high-median" style="font-size: 0.85em; color: #ff6b6b; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">低表达中位OS</div>
-                                            <div id="stat-low-median" style="font-size: 0.85em; color: #4ecdc4; font-weight: 600;">--</div>
-                                        </div>
-                                    </div>
-
-                                    <!-- 样本信息表格 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">📋 样本信息</div>
-                                        <table style="width: 100%; border-collapse: collapse; font-size: 0.7em; color: #e0e8ff;">
-                                            <thead>
-                                                <tr style="background: rgba(0,212,255,0.1);">
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">分组</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">样本数</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">事件数</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">中位OS(月)</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td style="padding: 6px; border: 1px solid rgba(0,212,255,0.15);"><span style="color: #ff6b6b;">●</span> 高表达</td>
-                                                    <td id="table-high-n" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                    <td id="table-high-events" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                    <td id="table-high-os" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                </tr>
-                                                <tr style="background: rgba(0,212,255,0.03);">
-                                                    <td style="padding: 6px; border: 1px solid rgba(0,212,255,0.15);"><span style="color: #4ecdc4;">●</span> 低表达</td>
-                                                    <td id="table-low-n" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                    <td id="table-low-events" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                    <td id="table-low-os" style="padding: 6px; border: 1px solid rgba(0,212,255,0.15); text-align: center;">--</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-
-                                    <!-- 结果解读 -->
-                                    <div id="result-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-bottom: 12px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 结果解读</div>
-                                        <div id="interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;">--</div>
-                                    </div>
-
-                                    <!-- 操作按钮 -->
-                                    <div style="display: flex; gap: 8px;">
-                                        <button type="button" id="download-png-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📥 下载图片</button>
-                                        <button type="button" id="download-csv-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📄 导出CSV</button>
-                                        <button type="button" id="close-result-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -444,117 +97,7 @@
                             <div class="step-desc">输入: 癌种、OS/PFS、cutoff<br>输出: 与该生存特征相关的基因/靶点列表</div>
                             <span class="tools-badge">关联分析</span>
                         </div>
-                        <div class="step-bottom">
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">📝 反向筛选参数 <span style="font-size: 0.8em; font-weight: 400; color: #a0c4e8;">(数据来源: cBioPortal/TCGA)</span></div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="rev-cancer-select" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">选择癌种 (TCGA 33种)</label>
-                                    <select id="rev-cancer-select" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; cursor: pointer;">
-                                        <option value="" disabled selected>请选择一个癌种</option>
-                                        <option value="BRCA">BRCA - 乳腺浸润癌</option>
-                                        <option value="LUAD">LUAD - 肺腺癌</option>
-                                        <option value="LUSC">LUSC - 肺鳞癌</option>
-                                        <option value="COAD">COAD - 结肠腺癌</option>
-                                        <option value="READ">READ - 直肠腺癌</option>
-                                        <option value="STAD">STAD - 胃癌</option>
-                                        <option value="HNSC">HNSC - 头颈鳞癌</option>
-                                        <option value="BLCA">BLCA - 膀胱尿路上皮癌</option>
-                                        <option value="KIRC">KIRC - 肾透明细胞癌</option>
-                                        <option value="KIRP">KIRP - 肾乳头状细胞癌</option>
-                                        <option value="KICH">KICH - 肾嫌色细胞癌</option>
-                                        <option value="LIHC">LIHC - 肝细胞癌</option>
-                                        <option value="CHOL">CHOL - 胆管癌</option>
-                                        <option value="PAAD">PAAD - 胰腺腺癌</option>
-                                        <option value="ESCA">ESCA - 食管癌</option>
-                                        <option value="CESC">CESC - 宫颈鳞癌</option>
-                                        <option value="OV">OV - 卵巢浆液性囊腺癌</option>
-                                        <option value="UCEC">UCEC - 子宫内膜癌</option>
-                                        <option value="UCS">UCS - 子宫癌肉瘤</option>
-                                        <option value="THCA">THCA - 甲状腺癌</option>
-                                        <option value="PRAD">PRAD - 前列腺腺癌</option>
-                                        <option value="SKCM">SKCM - 皮肤黑色素瘤</option>
-                                        <option value="SARC">SARC - 肉瘤</option>
-                                        <option value="LGG">LGG - 低级别胶质瘤</option>
-                                        <option value="GBM">GBM - 胶质母细胞瘤</option>
-                                        <option value="UVM">UVM - 葡萄膜黑色素瘤</option>
-                                        <option value="ACC">ACC - 肾上腺皮质癌</option>
-                                        <option value="PCPG">PCPG - 嗜铬细胞瘤和副神经节瘤</option>
-                                        <option value="MESO">MESO - 间皮瘤</option>
-                                        <option value="TGCT">TGCT - 睾丸生殖细胞肿瘤</option>
-                                        <option value="DLBC">DLBC - 弥漫性大B细胞淋巴瘤</option>
-                                        <option value="THYM">THYM - 胸腺瘤</option>
-                                        <option value="LAML">LAML - 急性髓系白血病</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="rev-survival-type" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">生存指标</label>
-                                    <select id="rev-survival-type" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; cursor: pointer;">
-                                        <option value="OS" selected>OS - 总生存期</option>
-                                        <option value="DFS">DFS - 无病生存期</option>
-                                        <option value="PFS">PFS - 无进展生存期</option>
-                                        <option value="DSS">DSS - 疾病特异性生存期</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="rev-cutoff" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">表达Cutoff (%)</label>
-                                    <input type="number" id="rev-cutoff" value="50" min="10" max="90" step="5" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <div class="form-group">
-                                    <label for="rev-msigdb-category" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">基因集来源 (MSigDB)</label>
-                                    <select id="rev-msigdb-category" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; cursor: pointer;">
-                                        <option value="C6" selected>C6 - 癌症特征基因集 (189套, ~10,932基因)</option>
-                                        <option value="H">H - Hallmark核心基因集 (50套, ~4,384基因)</option>
-                                        <option value="C2">C2 - 通路数据库 (KEGG/Reactome等)</option>
-                                        <option value="C3">C3 - 调控靶基因 (TF/miRNA靶点)</option>
-                                        <option value="C5">C5 - GO基因本体论</option>
-                                        <option value="C7">C7 - 免疫特征基因集</option>
-                                        <option value="C8">C8 - 细胞类型特征</option>
-                                    </select>
-                                </div>
-                                <button type="button" id="rev-confirm-btn" onclick="runReverseAnalysis()" style="width: 100%; margin-top: 10px; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.8em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">✅ 确认筛选</button>
-                            </div>
-
-                            <!-- 反向分析结果面板 -->
-                            <div id="rev-result-panel" style="display: none; margin-top: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div id="rev-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在筛选预后相关基因...</p>
-                                </div>
-                                <div id="rev-result-content" style="display: none;">
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        📋 <span id="rev-result-title">预后相关基因列表</span>
-                                    </div>
-                                    <div style="font-size: 0.65em; color: #a0c4e8; text-align: left; margin-bottom: 8px;">
-                                        筛选条件: <span id="rev-filter-desc"></span> | 共找到 <span id="rev-gene-count" style="color: #00d4ff; font-weight: 600;">0</span> 个显著相关基因
-                                    </div>
-                                    <div style="max-height: 300px; overflow-y: auto;">
-                                        <table style="width: 100%; border-collapse: collapse; font-size: 0.7em; color: #e0e8ff;">
-                                            <thead>
-                                                <tr style="background: rgba(0,212,255,0.1); position: sticky; top: 0;">
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">排名</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">基因</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">HR</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">95% CI</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">p-value</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">中位OS(月)</th>
-                                                    <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">趋势</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="rev-gene-table-body">
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div id="rev-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-top: 10px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 结果解读</div>
-                                        <div id="rev-interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;"></div>
-                                    </div>
-                                    <div style="display: flex; gap: 8px; margin-top: 10px;">
-                                        <button type="button" id="rev-download-csv-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📄 导出CSV</button>
-                                        <button type="button" id="rev-close-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -563,84 +106,7 @@
                             <div class="step-desc">In Silico Validation<br>基于计算方法的靶点功能验证</div>
                             <span class="tools-badge">计算预测</span>
                         </div>
-                        <div class="step-bottom">
-                            <!-- 虚拟敲除输入表单 -->
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">🧬 虚拟基因敲除分析</div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="knockout-gene-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">基因 ID 或基因名</label>
-                                    <input type="text" id="knockout-gene-input" placeholder="例如: TP53, EGFR, BRCA1..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="knockout-geo-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">GEO 数据库号</label>
-                                    <input type="text" id="knockout-geo-input" placeholder="例如: GSE42568, GSE30219..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <button type="button" id="knockout-confirm-btn" onclick="runVirtualKnockout()" style="width: 100%; margin-top: 4px; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.8em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">🧪 确认并生成虚拟敲除结果</button>
-                            </div>
-
-                            <!-- 虚拟敲除结果面板 -->
-                            <div id="knockout-result-panel" style="display: none; margin-bottom: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div id="knockout-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在分析基因敲除效应...</p>
-                                </div>
-                                <div id="knockout-result-content" style="display: none;">
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        📊 <span id="knockout-result-title">虚拟敲除分析结果</span>
-                                    </div>
-                                    <!-- 敲除效应概要 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">基因依赖性评分</div>
-                                            <div id="ko-dep-score" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">细胞存活率</div>
-                                            <div id="ko-viability" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">p-value</div>
-                                            <div id="ko-pvalue" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">效应分类</div>
-                                            <div id="ko-effect" style="font-size: 0.85em; font-weight: 600;">--</div>
-                                        </div>
-                                    </div>
-                                    <!-- 可视化图表 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">📈 敲除前后基因表达变化 (Top 10 差异基因)</div>
-                                        <canvas id="ko-canvas" width="360" height="220" style="width: 100%; border-radius: 8px; background: rgba(15,23,42,0.8);"></canvas>
-                                    </div>
-                                    <!-- 通路富集 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🔄 受影响通路 (Top 5)</div>
-                                        <table style="width: 100%; border-collapse: collapse; font-size: 0.7em; color: #e0e8ff;">
-                                            <thead>
-                                                <tr style="background: rgba(0,212,255,0.1);">
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">通路</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">富集度</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">p-value</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="ko-pathway-body">
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <!-- 结果解读 -->
-                                    <div id="ko-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-bottom: 12px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 结果解读</div>
-                                        <div id="ko-interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;">--</div>
-                                    </div>
-                                    <!-- 操作按钮 -->
-                                    <div style="display: flex; gap: 8px;">
-                                        <button type="button" id="ko-download-png-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📥 下载图片</button>
-                                        <button type="button" id="ko-close-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                        </div>
+                        
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -649,17 +115,7 @@
                             <div class="step-desc">Target Validation<br>验证靶点的功能相关性</div>
                             <span class="tools-badge">功能验证</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• 组织芯片 IHC</li>
-                                    <li>• 敲低/过表达</li>
-                                    <li>• 细胞增殖/凋亡检测</li>
-                                    <li>• animal experiment</li>
-                                    <li>• ...</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
@@ -682,80 +138,7 @@
                             <div class="step-desc">Target Preparation<br>结构获取与优化</div>
                             <span class="tools-badge">结构生物学</span>
                         </div>
-                        <div class="step-bottom">
-                            <!-- 蛋白结构查询表单 -->
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">🧬 蛋白结构查询 (PDB / AlphaFold)</div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="protein-id-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">蛋白 ID 或蛋白名 / UniProt ID</label>
-                                    <input type="text" id="protein-id-input" placeholder="例如: EGFR, P00533, 1M17..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <button type="button" id="protein-search-btn" onclick="runProteinStructureSearch()" style="width: 100%; margin-top: 4px; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.8em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">🔍 查询蛋白结构</button>
-                            </div>
-
-                            <!-- 蛋白结构结果面板 -->
-                            <div id="protein-result-panel" style="display: none; margin-bottom: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div id="protein-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在查询蛋白结构数据库...</p>
-                                </div>
-                                <div id="protein-result-content" style="display: none;">
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        🧬 <span id="protein-result-title">蛋白结构信息</span>
-                                    </div>
-                                    <!-- 结构来源标签 -->
-                                    <div id="protein-source-badge" style="display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.7em; font-weight: 600; margin-bottom: 10px;"></div>
-                                    <!-- 蛋白信息 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">蛋白名称</div>
-                                            <div id="prot-name" style="font-size: 0.8em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">UniProt ID</div>
-                                            <div id="prot-uniprot" style="font-size: 0.8em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">PDB ID</div>
-                                            <div id="prot-pdb" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">分辨率</div>
-                                            <div id="prot-resolution" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">氨基酸长度</div>
-                                            <div id="prot-length" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">可药性</div>
-                                            <div id="prot-druggability" style="font-size: 0.8em; font-weight: 600;">--</div>
-                                        </div>
-                                    </div>
-                                    <!-- 结构示意图 -->
-                                    <div style="margin-bottom: 12px; text-align: center;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🧬 蛋白结构拓扑示意图</div>
-                                        <canvas id="protein-canvas" width="360" height="200" style="width: 100%; border-radius: 8px; background: rgba(15,23,42,0.8);"></canvas>
-                                    </div>
-                                    <!-- 外部链接 -->
-                                    <div style="display: flex; gap: 6px; margin-bottom: 12px;">
-                                        <a id="prot-pdb-link" href="#" target="_blank" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.68em; text-align: center; text-decoration: none; display: inline-block;">🔗 PDB</a>
-                                        <a id="prot-af-link" href="#" target="_blank" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.68em; text-align: center; text-decoration: none; display: inline-block;">🔗 AlphaFold</a>
-                                        <a id="prot-uniprot-link" href="#" target="_blank" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.68em; text-align: center; text-decoration: none; display: inline-block;">🔗 UniProt</a>
-                                    </div>
-                                    <!-- 结果解读 -->
-                                    <div id="prot-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-bottom: 10px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 结构分析</div>
-                                        <div id="prot-interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;">--</div>
-                                    </div>
-                                    <!-- 操作按钮 -->
-                                    <div style="display: flex; gap: 8px;">
-                                        <button type="button" id="prot-download-png-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📥 下载图片</button>
-                                        <button type="button" id="prot-close-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -764,19 +147,7 @@
                             <div class="step-desc">Ligand Preparation<br>化合物库构建与处理</div>
                             <span class="tools-badge">化学信息学</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="website-links">
-                                <a href="https://zinc.docking.org/" class="website-link" target="_blank" data-tooltip="ZINC: 可购买化合物数据库，超过10亿个分子">
-                                    <span class="link-icon">🔗</span> ZINC
-                                </a>
-                                <a href="https://enamine.net/compound-collections/real-compounds" class="website-link" target="_blank" data-tooltip="Enamine REAL: 全球最大的可购买化合物库，超过380亿个分子">
-                                    <span class="link-icon">🔗</span> Enamine REAL
-                                </a>
-                                <a href="https://www.chemdiv.com/" class="website-link" target="_blank" data-tooltip="ChemDiv: 药物化学化合物库供应商，超过150万种化合物">
-                                    <span class="link-icon">🔗</span> ChemDiv
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -785,83 +156,7 @@
                             <div class="step-desc">Binding Site Detection<br>活性位点分析与定义</div>
                             <span class="tools-badge">结构分析</span>
                         </div>
-                        <div class="step-bottom">
-                            <!-- 结合口袋预测表单 -->
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">🎯 结合口袋 / 活性位点预测</div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="pocket-protein-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">蛋白 ID 或蛋白名</label>
-                                    <input type="text" id="pocket-protein-input" placeholder="例如: EGFR, TP53, KRAS..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <button type="button" id="pocket-search-btn" onclick="runPocketDetection()" style="width: 100%; margin-top: 4px; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.8em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">🎯 预测结合口袋</button>
-                            </div>
-
-                            <!-- 口袋预测结果面板 -->
-                            <div id="pocket-result-panel" style="display: none; margin-bottom: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div id="pocket-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在分析蛋白表面并预测结合口袋...</p>
-                                </div>
-                                <div id="pocket-result-content" style="display: none;">
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        🎯 <span id="pocket-result-title">结合口袋预测结果</span>
-                                    </div>
-                                    <!-- 口袋概要 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">发现口袋数</div>
-                                            <div id="pocket-count" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">最佳口袋评分</div>
-                                            <div id="pocket-best-score" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">可药性</div>
-                                            <div id="pocket-druggability" style="font-size: 0.85em; font-weight: 600;">--</div>
-                                        </div>
-                                    </div>
-                                    <!-- 3D口袋可视化 -->
-                                    <div style="margin-bottom: 12px; text-align: center;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🧬 蛋白表面结合口袋分布图 (Top 5 口袋)</div>
-                                        <canvas id="pocket-canvas" width="360" height="260" style="width: 100%; border-radius: 8px; background: rgba(15,23,42,0.8);"></canvas>
-                                    </div>
-                                    <!-- 口袋详情表格 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">📋 口袋详情 (按可药性排序)</div>
-                                        <table style="width: 100%; border-collapse: collapse; font-size: 0.68em; color: #e0e8ff;">
-                                            <thead>
-                                                <tr style="background: rgba(0,212,255,0.1);">
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">#</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">位置</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">体积(Å³)</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">深度</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">可药性</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">类型</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="pocket-table-body">
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <!-- 氨基酸残基 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🔑 最佳口袋关键残基</div>
-                                        <div id="pocket-residues" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.6; background: rgba(0,212,255,0.05); border-radius: 6px; padding: 8px; word-break: break-all;"></div>
-                                    </div>
-                                    <!-- 结果解读 -->
-                                    <div id="pocket-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-bottom: 12px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 口袋分析</div>
-                                        <div id="pocket-interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;">--</div>
-                                    </div>
-                                    <!-- 操作按钮 -->
-                                    <div style="display: flex; gap: 8px;">
-                                        <button type="button" id="pocket-download-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📥 下载图片</button>
-                                        <button type="button" id="pocket-close-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -870,46 +165,7 @@
                             <div class="step-desc">HTVS / Docking<br>大规模分子对接</div>
                             <span class="tools-badge">虚拟筛选</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="website-links">
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 0 0 4px 0; text-align: left; padding-left: 5px;">国内AI平台</div>
-                                <a href="https://www.drugclip.com" class="website-link" target="_blank" data-tooltip="DrugCLIP: 清华出品，向量化检索（最快），免费学术，全基因组覆盖">
-                                    <span class="link-icon">🔗</span> DrugCLIP
-                                </a>
-                                <a href="https://drugreflector.deepmind.com.cn/" class="website-link" target="_blank" data-tooltip="DrugReflector: 深势科技，AI+分子对接，支持全基因组靶点筛选，速度接近DrugCLIP，免费学术通道">
-                                    <span class="link-icon">🔗</span> DrugReflector
-                                </a>
-                                <a href="https://helixvs.com/" class="website-link" target="_blank" data-tooltip="HelixVS: 深度学习增强型筛选，云端批量筛库，支持PPI靶点，界面友好、免费试用">
-                                    <span class="link-icon">🔗</span> HelixVS
-                                </a>
-                                <a href="https://www.biomap.com/ai" class="website-link" target="_blank" data-tooltip="BioMap AI: 百图生科，蛋白-分子预训练大模型，支持靶点筛选+分子生成，学术用户免费额度">
-                                    <span class="link-icon">🔗</span> BioMap AI
-                                </a>
-                                <a href="https://www.nscc-gz.cn/" class="website-link" target="_blank" data-tooltip="SWDOCK-P2: 神威超算，国产超算+AI，万亿级筛选，适配AlphaFold结构，学术申请免费算力">
-                                    <span class="link-icon">🔗</span> SWDOCK-P2
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">国际AI平台</div>
-                                <a href="https://www.eyesopen.com/orion" class="website-link" target="_blank" data-tooltip="Orion (OpenEye): 云端3D超快速筛选，秒级搜十亿级分子库，工业级精度，学术/商业双模式">
-                                    <span class="link-icon">🔗</span> Orion (OpenEye)
-                                </a>
-                                <a href="https://www.insilicomedicine.com/" class="website-link" target="_blank" data-tooltip="Insilico Medicine: 靶点发现+筛选+分子生成全流程，AI驱动，免费学术项目通道">
-                                    <span class="link-icon">🔗</span> Insilico Medicine
-                                </a>
-                                <a href="https://www.molport.com/" class="website-link" target="_blank" data-tooltip="MolPort AI: AI+传统对接混合筛选，内置百万级可购买分子库，免费初筛">
-                                    <span class="link-icon">🔗</span> MolPort AI
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">经典对接工具</div>
-                                <a href="https://pyrx.sourceforge.io/" class="website-link" target="_blank" data-tooltip="PyRx: AutoDock/Vina+AI重打分，免费开源，支持自定义库，适合学术初筛">
-                                    <span class="link-icon">🔗</span> PyRx
-                                </a>
-                                <a href="https://zinc15.docking.org/" class="website-link" target="_blank" data-tooltip="ZINC15: 超大分子库（>10亿）在线筛选，支持对接/AI打分，免费学术用">
-                                    <span class="link-icon">🔗</span> ZINC15
-                                </a>
-                                <a href="https://www.swissdock.ch/" class="website-link" target="_blank" data-tooltip="SwissDock: 高精度对接+AI优化，免费网页版，支持蛋白-配体柔性对接">
-                                    <span class="link-icon">🔗</span> SwissDock
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -918,22 +174,7 @@
                             <div class="step-desc">Scoring & Ranking<br>结合亲和力评估</div>
                             <span class="tools-badge">评分函数</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="website-links">
-                                <a href="https://github.com/oddt/oddt" class="website-link" target="_blank" data-tooltip="ODDT: 分子对接打分函数集成与评估">
-                                    <span class="link-icon">🔗</span> ODDT
-                                </a>
-                                <a href="https://www.schrodinger.com/mm-gbsa" class="website-link" target="_blank" data-tooltip="MM-GBSA: 基于力场的结合自由能计算">
-                                    <span class="link-icon">🔗</span> MM-GBSA
-                                </a>
-                                <a href="https://github.com/oddt/rfscore-vs" class="website-link" target="_blank" data-tooltip="RF-Score: 基于随机森林的机器学习打分">
-                                    <span class="link-icon">🔗</span> RF-Score
-                                </a>
-                                <a href="https://github.com/DeepRank/deeprank" class="website-link" target="_blank" data-tooltip="DeepRank: 基于CNN的深度学习打分">
-                                    <span class="link-icon">🔗</span> DeepRank
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -942,95 +183,7 @@
                             <div class="step-desc">Molecular Docking<br>蛋白-配体相互作用预测</div>
                             <span class="tools-badge">对接计算</span>
                         </div>
-                        <div class="step-bottom">
-                            <!-- 分子对接输入表单 -->
-                            <div class="input-form-container" style="padding: 10px 12px; background: rgba(0,212,255,0.05); border-radius: 8px; margin-bottom: 10px; border: 1px solid rgba(0,212,255,0.15);">
-                                <div style="font-size: 0.75em; color: #00d4ff; margin-bottom: 8px; text-align: left; font-weight: 600;">🔗 蛋白-配体分子对接</div>
-                                <div class="form-group" style="margin-bottom: 8px;">
-                                    <label for="dock-protein-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">蛋白 ID 或蛋白名</label>
-                                    <input type="text" id="dock-protein-input" placeholder="例如: EGFR, TP53, KRAS..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <div class="form-group" style="margin-bottom: 10px;">
-                                    <label for="dock-ligand-input" style="display: block; font-size: 0.7em; color: #a0c4e8; margin-bottom: 3px; text-align: left;">分子 CAS号 或 SMILES</label>
-                                    <input type="text" id="dock-ligand-input" placeholder="例如: 71-43-2 或 c1ccccc1..." style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0,212,255,0.3); background: rgba(15,23,42,0.8); color: #e0e8ff; font-size: 0.75em; outline: none; box-sizing: border-box;">
-                                </div>
-                                <div style="display: flex; gap: 8px;">
-                                    <button type="button" id="dock-vina-btn" onclick="runDocking('vina')" style="flex: 1; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.75em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,212,255,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #33ddff 0%, #00aadd 100%)';this.style.boxShadow='0 4px 12px rgba(0,212,255,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #00d4ff 0%, #0099cc 100%)';this.style.boxShadow='0 2px 8px rgba(0,212,255,0.3)';">⚡ AutoDock Vina 对接</button>
-                                    <button type="button" id="dock-af3-btn" onclick="runDocking('alphafold3')" style="flex: 1; padding: 8px 0; border-radius: 6px; border: none; background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: #fff; font-size: 0.75em; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(162,155,254,0.3);" onmouseover="this.style.background='linear-gradient(135deg, #b8b0ff 0%, #7c6bf0 100%)';this.style.boxShadow='0 4px 12px rgba(162,155,254,0.5)';" onmouseout="this.style.background='linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%)';this.style.boxShadow='0 2px 8px rgba(162,155,254,0.3)';">🤖 AlphaFold3 预测</button>
-                                </div>
-                            </div>
-
-                            <!-- 分子对接结果面板 -->
-                            <div id="dock-result-panel" style="display: none; margin-bottom: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div id="dock-loading" style="display: none; text-align: center; padding: 20px;">
-                                    <div style="display: inline-block; width: 30px; height: 30px; border: 3px solid rgba(0,212,255,0.2); border-top-color: #00d4ff; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-                                    <p id="dock-loading-text" style="color: #a0c4e8; font-size: 0.75em; margin-top: 10px;">正在进行分子对接计算...</p>
-                                </div>
-                                <div id="dock-result-content" style="display: none;">
-                                    <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                        🔗 <span id="dock-result-title">分子对接结果</span>
-                                        <span id="dock-method-badge" style="float: right; padding: 2px 8px; border-radius: 10px; font-size: 0.75em;"></span>
-                                    </div>
-                                    <!-- 对接分数概要 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">结合能 (kcal/mol)</div>
-                                            <div id="dock-binding-energy" style="font-size: 0.9em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">Ki (估算)</div>
-                                            <div id="dock-ki" style="font-size: 0.85em; color: #00d4ff; font-weight: 600;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.08); border-radius: 6px; padding: 8px; text-align: center;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8;">对接质量</div>
-                                            <div id="dock-quality" style="font-size: 0.85em; font-weight: 600;">--</div>
-                                        </div>
-                                    </div>
-                                    <!-- 相互作用可视化 -->
-                                    <div style="margin-bottom: 12px; text-align: center;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🧬 蛋白-配体相互作用图</div>
-                                        <canvas id="dock-canvas" width="360" height="240" style="width: 100%; border-radius: 8px; background: rgba(15,23,42,0.8);"></canvas>
-                                    </div>
-                                    <!-- 相互作用详情表 -->
-                                    <div style="margin-bottom: 12px;">
-                                        <div style="font-size: 0.7em; color: #a0c4e8; text-align: left; margin-bottom: 6px;">🔑 关键相互作用 (Top 8)</div>
-                                        <table style="width: 100%; border-collapse: collapse; font-size: 0.68em; color: #e0e8ff;">
-                                            <thead>
-                                                <tr style="background: rgba(0,212,255,0.1);">
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">类型</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">配体原子</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: left;">蛋白残基</th>
-                                                    <th style="padding: 5px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">距离(Å)</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="dock-interactions-body">
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <!-- Pose信息 -->
-                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px;">
-                                        <div style="background: rgba(0,212,255,0.05); border-radius: 6px; padding: 8px;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8; margin-bottom: 4px;">📐 RMSD (参考)</div>
-                                            <div id="dock-rmsd" style="font-size: 0.8em; color: #e0e8ff;">--</div>
-                                        </div>
-                                        <div style="background: rgba(0,212,255,0.05); border-radius: 6px; padding: 8px;">
-                                            <div style="font-size: 0.65em; color: #a0c4e8; margin-bottom: 4px;">📊 构象数量</div>
-                                            <div id="dock-poses" style="font-size: 0.8em; color: #e0e8ff;">--</div>
-                                        </div>
-                                    </div>
-                                    <!-- 结果解读 -->
-                                    <div id="dock-interpretation" style="background: rgba(255,193,7,0.08); border-left: 3px solid #ffc107; border-radius: 0 6px 6px 0; padding: 10px; margin-bottom: 12px; text-align: left;">
-                                        <div style="font-size: 0.7em; color: #ffc107; font-weight: 600; margin-bottom: 4px;">💡 对接分析</div>
-                                        <div id="dock-interpretation-text" style="font-size: 0.7em; color: #e0e8ff; line-height: 1.5;">--</div>
-                                    </div>
-                                    <!-- 操作按钮 -->
-                                    <div style="display: flex; gap: 8px;">
-                                        <button type="button" id="dock-download-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(0,212,255,0.4); background: rgba(0,212,255,0.1); color: #00d4ff; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">📥 下载图片</button>
-                                        <button type="button" id="dock-close-btn" style="flex: 1; padding: 6px 0; border-radius: 6px; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.1); color: #ff6b6b; font-size: 0.7em; cursor: pointer; transition: all 0.3s;">✕ 关闭</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -1039,16 +192,7 @@
                             <div class="step-desc">HTS<br>大规模化合物活性测试</div>
                             <span class="tools-badge">实验筛选</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• 化合物库准备</li>
-                                    <li>• 酶活性检测</li>
-                                    <li>• 细胞水平筛选</li>
-                                    <li>• hits 确认实验</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step dry" id="lead-optimization-step">
                         <div class="step-content">
@@ -1057,112 +201,7 @@
                             <div class="step-desc">Lead Optimization<br>分子优化 + ADMET预测</div>
                             <span class="tools-badge">分子优化</span>
                         </div>
-                        <div class="step-bottom">
-                            <!-- 原始链接列表 -->
-                            <div class="website-links" id="lead-optimization-links">
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 0 0 4px 0; text-align: left; padding-left: 5px;">🎯 定点修饰优化</div>
-                                <a href="http://software.tdd-lab.com/molmod" class="website-link" target="_blank" data-tooltip="MolMod: 定点修饰优化平台，标记修改部位，AI生成优化片段，溶解度优化成功率>93%">
-                                    <span class="link-icon">🔗</span> MolMod
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">🔄 基于规则的ADMET优化</div>
-                                <a href="https://cadd.nscc-tj.cn/deploy/optadmet/" class="website-link" target="_blank" data-tooltip="OptADMET: 32个ADMET性质优化，41,779条MMP转化规则，给出具体可合成改造建议">
-                                    <span class="link-icon">🔗</span> OptADMET
-                                </a>
-                                <a href="http://lmmd.ecust.edu.cn/admetsar3/" class="website-link" target="_blank" data-tooltip="admetSAR 3.0: 一站式ADMET评估+优化，119个模型，10万+化合物数据，支持骨架跃迁优化">
-                                    <span class="link-icon">🔗</span> admetSAR 3.0
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">🧪 可合成性导向的化学库生成</div>
-                                <a href="https://chemodots.marseille.inserm.fr/" class="website-link" target="_blank" data-tooltip="ChemoDOTS: 检测活性位点→推荐反应→自动偶联结构单元→生成3D构象，快速探索化学空间">
-                                    <span class="link-icon">🔗</span> ChemoDOTS
-                                </a>
-                                <div style="font-size: 0.7em; color: #00d4ff; margin: 8px 0 4px 0; text-align: left; padding-left: 5px;">⚡ 快速ADMET评估</div>
-                                <a href="https://admet.ai.greenstonebio.com/" class="website-link" target="_blank" data-tooltip="ADMET-AI: 开源快速评估，含DrugBank参考集，1000分子约28秒，提供百分位对比">
-                                    <span class="link-icon">🔗</span> ADMET-AI
-                                </a>
-                                <a href="https://admetlab3.scbdd.com/" class="website-link" target="_blank" data-tooltip="ADMETlab 3.0: 119个端点，多任务DMPNN架构，支持API调用，含不确定性估计">
-                                    <span class="link-icon">🔗</span> ADMETlab 3.0
-                                </a>
-                            </div>
-                            
-                            <!-- SMILES输入和优化表单 -->
-                            <div id="lead-optimization-form" class="lead-opt-form" style="display: none;">
-                                <div class="form-title">⚗️ 先导化合物优化</div>
-                                <div class="form-group">
-                                    <label for="smiles-input" class="field-label">输入 SMILES</label>
-                                    <input type="text" id="smiles-input" value="N#CC1=C(OC=2C=3C=CC=CC3OC(=O)C2C1C4=CC=C(C=C4)C=5C=NC(F)=C(C5)C)N" placeholder="例如: N#CC1=C(OC=2C=3C=CC=CC3OC(=O)C2C1C4=CC=C(C=C4)C=5C=NC(F)=C(C5)C)N">
-                                </div>
-
-                                <!-- 分子生成块 -->
-                                <div class="form-group">
-                                    <label class="field-label">分子生成</label>
-                                    <div class="option-group">
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="gen-scaffold-hop" checked>
-                                            骨架跃迁
-                                        </label>
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="gen-side-chain" checked>
-                                            侧链修饰
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <!-- 小分子数量 -->
-                                <div class="form-group">
-                                    <label for="molecule-count-input" class="field-label">小分子数量</label>
-                                    <input type="number" id="molecule-count-input" value="500" min="1" max="10000">
-                                </div>
-
-                                <!-- 评估方法 -->
-                                <div class="form-group">
-                                    <label class="field-label">评估方法</label>
-                                    <div class="option-group vertical">
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="eval-structural-alerts" checked>
-                                            Structural Alerts (PAINS / BRENK)
-                                        </label>
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="eval-vina" checked>
-                                            AutoDock Vina Non-Covalent Docking
-                                        </label>
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="eval-gnina" checked>
-                                            GNINA Covalent Docking
-                                        </label>
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="eval-admet" checked>
-                                            ADMET
-                                        </label>
-                                        <label class="option-chip">
-                                            <input type="checkbox" id="eval-boltzmol" checked>
-                                            BoltzMol-1 Structural Confidence
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <button type="button" id="submit-optimization-btn" class="submit-btn">✅ 提交优化</button>
-                            </div>
-                            
-                            <!-- 优化结果表格 -->
-                            <div id="optimization-result-table" style="display: none; margin-top: 12px; padding: 12px; background: rgba(15,23,42,0.6); border-radius: 10px; border: 1px solid rgba(0,212,255,0.2);">
-                                <div style="font-size: 0.8em; color: #00d4ff; font-weight: 600; text-align: left; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(0,212,255,0.2);">
-                                    📊 优化结果
-                                </div>
-                                <div style="max-height: 400px; overflow-y: auto;">
-                                    <table style="width: 100%; border-collapse: collapse; font-size: 0.7em; color: #e0e8ff;">
-                                        <thead>
-                                            <tr style="background: rgba(0,212,255,0.1);">
-                                                <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">Entry</th>
-                                                <th style="padding: 6px; border: 1px solid rgba(0,212,255,0.2); text-align: center;">Structure</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="optimization-table-body">
-                                            <!-- 表格内容将由JavaScript生成 -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
@@ -1185,16 +224,7 @@
                             <div class="step-desc">Target Engagement<br>靶点结合验证</div>
                             <span class="tools-badge">靶点验证</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• SPR 表面等离子共振</li>
-                                    <li>• DARTS 药物亲和反应靶标稳定性</li>
-                                    <li>• CETSA 细胞热迁移实验</li>
-                                    <li>• ITC 等温滴定量热</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -1203,14 +233,7 @@
                             <div class="step-desc">In Vitro Assays<br>细胞和酶水平活性</div>
                             <span class="tools-badge">生化实验</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• IC50/EC50 测定</li>
-                                    <li>• 酶抑制动力学</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step hybrid">
                         <div class="step-content">
@@ -1219,19 +242,7 @@
                             <div class="step-desc">Organoid Platform<br>3D培养模型验证</div>
                             <span class="tools-badge">类器官</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• 肿瘤类器官构建</li>
-                                    <li>• 药物敏感性测试</li>
-                                </ul>
-                            </div>
-                            <div class="website-links" style="margin-top: 8px;">
-                                <a href="https://organovai.com/AI.html" class="website-link" target="_blank" data-tooltip="OrganoVAI: AI驱动的类器官平台，用于药物筛选和药效验证">
-                                    <span class="link-icon">🔗</span> OrganoVAI
-                                </a>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -1240,16 +251,7 @@
                             <div class="step-desc">In Vivo Efficacy<br>动物模型验证</div>
                             <span class="tools-badge">动物实验</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• 肿瘤异种移植模型建立</li>
-                                    <li>• 肿瘤生长曲线</li>
-                                    <li>• KM 生存分析</li>
-                                    <li>• IHC 免疫组化分析</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step hybrid">
                         <div class="step-content">
@@ -1258,17 +260,7 @@
                             <div class="step-desc">Toxicology<br>安全性评价</div>
                             <span class="tools-badge">安全评价</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• hERG 心脏毒性</li>
-                                    <li>• Ames 致突变性</li>
-                                    <li>• 细胞毒性测试</li>
-                                    <li>• 急性/慢性毒性</li>
-                                    <li>• 器官芯片毒理评估</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -1277,16 +269,7 @@
                             <div class="step-desc">PK Studies<br>体内过程研究</div>
                             <span class="tools-badge">DMPK</span>
                         </div>
-                        <div class="step-bottom step-bottom-public">
-                            <div class="experiment-list">
-                                <ul>
-                                    <li>• Cmax/Tmax 测定</li>
-                                    <li>• 半衰期 T1/2</li>
-                                    <li>• 生物利用度 F%</li>
-                                    <li>• 组织分布研究</li>
-                                </ul>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </div><!-- .phase-3 -->
@@ -1333,299 +316,21 @@
         </div>
     </div>
 
-    <!-- 底部入驻引导 -->
+    <!-- 底部合作引导 -->
     <footer class="site-footer" id="site-footer">
         <div class="footer-inner">
-            <div class="footer-icon">🔐</div>
-            <h3>联系我们获取账号，申请入驻权</h3>
-            <p>如需开通平台账号或申请机构入驻，请联系管理员获取授权。</p>
+            <div class="footer-icon">🤝</div>
+            <h3>对我们的研发平台感兴趣？</h3>
+            <p>欢迎联系思诺达生物医药，洽谈技术合作、委托研发或平台共建事宜。</p>
             <div class="footer-actions">
                 <a href="contact.html" class="footer-btn primary">
                     <span>📧</span> 联系我们
                 </a>
             </div>
-            <div class="footer-tip">登录后可查看完整工具链接与实验详情</div>
+            <div class="footer-tip">本页为平台能力展示，在线分析工具运行于独立研发平台</div>
         </div>
     </footer>
 
-    <!-- 分析提交成功弹窗 -->
-    <div id="analysis-success-modal" style="display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(10, 14, 30, 0.92); backdrop-filter: blur(12px); z-index: 3000; padding: 20px; align-items: center; justify-content: center;">
-        <div style="background: linear-gradient(145deg, rgba(26, 26, 46, 0.98), rgba(22, 33, 62, 0.98)); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 16px; padding: 32px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 212, 255, 0.1);">
-            <div style="font-size: 3em; margin-bottom: 16px;">✅</div>
-            <h3 style="font-size: 1.4em; margin-bottom: 8px; color: #fff;">分析已提交</h3>
-            <p style="color: #a8b2d1; font-size: 0.9em; margin-bottom: 24px;">您的生存分析任务已成功提交</p>
-            <div style="display: flex; gap: 12px;">
-                <button type="button" id="view-report-btn" style="flex: 1; padding: 12px 0; border-radius: 8px; border: none; background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%); color: #0f172a; font-size: 0.9em; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">📄 查看报告</button>
-                <button type="button" id="download-result-btn" style="flex: 1; padding: 12px 0; border-radius: 8px; border: 1px solid rgba(0, 212, 255, 0.4); background: rgba(0, 212, 255, 0.1); color: #00d4ff; font-size: 0.9em; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">⬇️ 下载结果</button>
-            </div>
-        </div>
-    </div>
-
     <script src="script.js"></script>
-    <script>
-        // Step expand/collapse functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const steps = document.querySelectorAll('.step');
-
-            function equalizeRowHeights(phaseContent) {
-                const steps = Array.from(phaseContent.querySelectorAll('.step'));
-
-                // 清除非展开 step 的固定高度，让浏览器按自然高度重新布局
-                steps.forEach(s => {
-                    if (!s.classList.contains('expanded')) {
-                        s.style.height = '';
-                    }
-                });
-
-                // 按实际行分组（同一 offsetTop 的 step 在同一 flex 行）
-                const rows = new Map();
-                steps.forEach(s => {
-                    const top = Math.round(s.getBoundingClientRect().top);
-                    if (!rows.has(top)) rows.set(top, []);
-                    rows.get(top).push(s);
-                });
-
-                // 对每一行分别计算最大自然高度并统一应用
-                rows.forEach(rowSteps => {
-                    const nonExpanded = rowSteps.filter(s => !s.classList.contains('expanded'));
-                    if (nonExpanded.length === 0) return;
-
-                    let maxHeight = 0;
-                    nonExpanded.forEach(s => {
-                        maxHeight = Math.max(maxHeight, s.getBoundingClientRect().height);
-                    });
-
-                    nonExpanded.forEach(s => {
-                        s.style.height = maxHeight + 'px';
-                    });
-                });
-            }
-
-            steps.forEach(step => {
-                step.addEventListener('click', function(e) {
-                    // Prevent triggering when clicking on interactive elements inside step-bottom
-                    if (e.target.closest('a') || e.target.closest('button') || e.target.closest('input') || e.target.closest('select') || e.target.closest('label') || e.target.closest('.lead-opt-form')) {
-                        return;
-                    }
-
-                    const phaseContent = this.closest('.phase-content');
-                    const isExpanded = this.classList.contains('expanded');
-                    const stepEl = this;
-
-                    // Collapse all steps in this phase
-                    phaseContent.querySelectorAll('.step').forEach(s => {
-                        s.classList.remove('expanded');
-                        s.style.height = '';
-                    });
-
-                    if (isExpanded) {
-                        phaseContent.classList.remove('has-expanded-step');
-                        if (typeof refreshDrugTrack === 'function') {
-                            requestAnimationFrame(refreshDrugTrack);
-                        }
-                        return;
-                    }
-
-                    // FLIP: First - 记录展开前的位置/大小
-                    const first = stepEl.getBoundingClientRect();
-                    const startScrollY = window.scrollY;
-
-                    // 应用最终展开状态
-                    phaseContent.classList.add('has-expanded-step');
-                    stepEl.classList.add('expanded');
-
-                    // 按新行均衡高度，让最终布局稳定
-                    equalizeRowHeights(phaseContent);
-
-                    // FLIP: Last - 记录展开后的位置/大小
-                    const last = stepEl.getBoundingClientRect();
-
-                    // 基于最终布局计算滚动目标位置，让展开后的 step 顶端对齐视口顶部（留 120px 间距）
-                    const targetY = startScrollY + last.top - 120;
-
-                    // FLIP: Invert - 用 transform 把展开后的元素"拉回"展开前的位置/大小
-                    const deltaX = first.left - last.left;
-                    const deltaY = first.top - last.top;
-                    const scaleX = first.width / last.width;
-                    const scaleY = first.height / last.height;
-
-                    stepEl.style.transition = 'none';
-                    stepEl.style.transformOrigin = 'top left';
-                    stepEl.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
-
-                    // 强制同步布局，确保 invert 状态被应用
-                    stepEl.getBoundingClientRect();
-
-                    // FLIP: Play - 下一帧移除 transform 触发过渡动画，并同时开始平滑滚动
-                    requestAnimationFrame(() => {
-                        stepEl.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)';
-                        stepEl.style.transform = '';
-
-                        // 与 FLIP 动画同步开始滚动
-                        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
-                    });
-
-                    // 动画结束后清理内联样式
-                    const clearFlipStyles = () => {
-                        stepEl.style.transition = '';
-                        stepEl.style.transform = '';
-                        stepEl.style.transformOrigin = '';
-                        stepEl.removeEventListener('transitionend', onTransitionEnd);
-                    };
-                    const onTransitionEnd = (event) => {
-                        if (event.propertyName !== 'transform') return;
-                        clearFlipStyles();
-                    };
-                    stepEl.addEventListener('transitionend', onTransitionEnd);
-
-                    // Fallback：如果 transitionend 因动画中断未触发，400ms 后仍清理样式
-                    setTimeout(clearFlipStyles, 400);
-
-                    // 刷新进度条
-                    requestAnimationFrame(() => {
-                        if (typeof refreshDrugTrack === 'function') {
-                            refreshDrugTrack();
-                        }
-                    });
-                });
-            });
-
-            // 监听 phase-content 尺寸变化，随时刷新右侧进度条切口位置
-            if (typeof ResizeObserver !== 'undefined' && typeof refreshDrugTrack === 'function') {
-                const resizeObserver = new ResizeObserver(refreshDrugTrack);
-                document.querySelectorAll('.phase-content').forEach(content => resizeObserver.observe(content));
-            }
-
-            // 窗口大小变化时，重新计算已展开 phase 的每行高度
-            let resizeTimeout;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(() => {
-                    document.querySelectorAll('.phase-content.has-expanded-step').forEach(equalizeRowHeights);
-                }, 100);
-            });
-        });
-
-        // 分析提交成功弹窗功能
-        (function() {
-            const modal = document.getElementById('analysis-success-modal');
-            const viewReportBtn = document.getElementById('view-report-btn');
-            const downloadResultBtn = document.getElementById('download-result-btn');
-
-            // 查看报告按钮 - 跳转到报告页面（可通过 showAnalysisSuccessModal(reportUrl) 动态指定）
-            if (viewReportBtn) {
-                viewReportBtn.addEventListener('click', function() {
-                    window.location.href = window.__analysisReportUrl || 'TFF3_PAAD_analysis.html';
-                });
-            }
-
-            // 下载结果按钮 - 点击后关闭弹窗
-            if (downloadResultBtn) {
-                downloadResultBtn.addEventListener('click', function() {
-                    // 关闭弹窗
-                    if (modal) {
-                        modal.style.display = 'none';
-                    }
-                });
-            }
-
-            // 点击弹窗背景关闭
-            if (modal) {
-                modal.addEventListener('click', function(e) {
-                    if (e.target === modal) {
-                        modal.style.display = 'none';
-                    }
-                });
-            }
-
-            // 暴露显示弹窗的函数，可传入报告页面 URL
-            window.showAnalysisSuccessModal = function(reportUrl) {
-                if (modal) {
-                    window.__analysisReportUrl = reportUrl || 'TFF3_PAAD_analysis.html';
-                    modal.style.display = 'flex';
-                }
-            };
-
-            // 暴露隐藏弹窗的函数
-            window.hideAnalysisSuccessModal = function() {
-                if (modal) {
-                    modal.style.display = 'none';
-                }
-            };
-        })();
-
-        // 先导化合物优化功能
-        (function() {
-            const leadOptStep = document.getElementById('lead-optimization-step');
-            const resultTable = document.getElementById('optimization-result-table');
-            const tableBody = document.getElementById('optimization-table-body');
-
-            // Entry列表 4a到4r
-            const entries = ['4a', '4b', '4c', '4d', '4e', '4f', '4g', '4h', '4i', '4j', '4k', '4l', '4m', '4n', '4o', '4p', '4q', '4r'];
-
-            // 监听step的展开状态变化
-            if (leadOptStep) {
-                // 使用MutationObserver监听class变化
-                const observer = new MutationObserver(function(mutations) {
-                    mutations.forEach(function(mutation) {
-                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                            // 每次从DOM重新获取元素，避免login unlock后innerHTML替换导致引用失效
-                            const leadOptLinks = document.getElementById('lead-optimization-links');
-                            const leadOptForm = document.getElementById('lead-optimization-form');
-
-                            if (leadOptStep.classList.contains('expanded')) {
-                                // step展开时，隐藏链接，显示表单
-                                if (leadOptLinks) leadOptLinks.style.display = 'none';
-                                if (leadOptForm) leadOptForm.style.display = 'block';
-                            } else {
-                                // step收起时，恢复默认状态
-                                if (leadOptLinks) leadOptLinks.style.display = 'flex';
-                                if (leadOptForm) leadOptForm.style.display = 'none';
-                                if (resultTable) resultTable.style.display = 'none';
-                            }
-                        }
-                    });
-                });
-
-                observer.observe(leadOptStep, { attributes: true });
-            }
-
-            // AMPC 的默认SMILES
-            const DEFAULT_AMPC_SMILES = 'N#CC1=C(OC=2C=3C=CC=CC3OC(=O)C2C1C4=CC=C(C=C4)C=5C=NC(F)=C(C5)C)N';
-
-            // 使用事件委托绑定提交按钮，并阻止表单内 option-chip / input 点击冒泡导致 step 收起
-            if (leadOptStep) {
-                leadOptStep.addEventListener('click', function(e) {
-                    const target = e.target;
-
-                    // 点击 option chip 或其中的 checkbox 时，阻止事件继续冒泡到 step 的切换逻辑
-                    if (target && target.closest('.option-chip')) {
-                        e.stopPropagation();
-                        return;
-                    }
-
-                    if (!target || target.id !== 'submit-optimization-btn') return;
-
-                    e.stopPropagation();
-
-                    const smilesInput = document.getElementById('smiles-input');
-                    let smiles = smilesInput ? smilesInput.value.trim() : '';
-
-                    // 如果没有填写SMILES，使用默认的AMPC SMILES
-                    if (!smiles) {
-                        smiles = DEFAULT_AMPC_SMILES;
-                        if (smilesInput) {
-                            smilesInput.value = smiles;
-                        }
-                    }
-
-                    // 弹出生成任务提交成功弹窗，查看报告跳转到 report/index.html
-                    if (typeof window.showAnalysisSuccessModal === 'function') {
-                        window.showAnalysisSuccessModal('report/index.html');
-                    }
-                });
-            }
-        })();
-    </script>
 </body>
 </html>
