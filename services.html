@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="images/icon.png">
-    <title>技术服务 - 智药寻踪</title>
+    <title>产品目录 - 智药寻踪</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="inner-page">
-
     <div class="container">
         <header class="page-header home-header">
             <a href="index.html" class="header-logo">
@@ -18,8 +17,8 @@
                 <a href="index.html">首页</a>
                 <a href="platforms.html">研发平台</a>
                 <a href="pipeline.html">在研管线</a>
+                <a href="services.html" class="active">产品目录</a>
                 <a href="vision.html">企业愿景</a>
-                <a href="services.html" class="active">技术服务</a>
                 <a href="about.html">关于我们</a>
                 <a href="contact.html">联系我们</a>
             </nav>
@@ -27,90 +26,493 @@
 
         <!-- 全局提示框 -->
         <div class="tooltip" id="global-tooltip"></div>
-        <main class="home-content">
-            <!-- 全链条 CRO 技术服务 -->
-            <section class="home-section" id="services">
-                <h3 class="section-title">全链条 CRO 技术服务 · Technical Service</h3>
-                <p class="lead">
-                    依托智药寻踪平台三段式研发架构（靶点发现 → 苗头化合物筛选 → 临床前评价），对外开放四大模块化定制研发服务。
-                </p>
 
-                <div class="grid-2 home-service-grid">
-                    <div class="card home-service-card">
-                        <div class="home-service-head">
-                            <span class="home-service-num">S1</span>
-                            <span class="home-service-code">SSER01</span>
-                        </div>
-                        <h4>肿瘤靶点筛选验证</h4>
-                        <p>
-                            基于 TCGA、GEO、单细胞多组学数据库以及自测数据库开展肿瘤靶点大数据挖掘、预后分析；虚拟基因扰动验证；配套细胞功能实验、组织芯片、动物体内建模，一站式完成新靶点发现与成药性验证。
-                        </p>
-                        <span class="tag">服务对象：药企、高校实验室</span>
+        <main class="home-content">
+            <!-- 目录总览 -->
+            <section class="home-section" id="catalog-intro">
+                <h3 class="section-title">产品与服务目录 · Product &amp; Service Catalog</h3>
+                <p class="svc-catno">CATALOG NO. SNT-2026 · ALL CUSTOMIZABLE 全程可定制</p>
+                <p class="lead">
+                    从<strong style="color:#fff;">基于智药寻踪平台的小分子靶向药物设计</strong>出发，经<strong style="color:#fff;">湿实验多维度验证</strong>与<strong style="color:#fff;">类器官模型评估</strong>，为药企与科研团队提供一条可追溯、可定制的研发服务路径。
+                </p>
+                <div class="svc-lines">
+                    <span class="tag">LINE 01 · AI 药物设计</span>
+                    <span class="tag">LINE 02 · 湿实验验证</span>
+                    <span class="tag">LINE 03 · 类器官服务</span>
+                </div>
+            </section>
+
+            <!-- 目录索引 -->
+            <section class="home-section" id="catalog-index">
+                <div class="grid-4">
+                    <div class="card svc-index-card">
+                        <h4>Chapter 01<span>AI 药物设计</span></h4>
+                        <ul>
+                            <li><a href="#A-01"><span class="svc-code-sm">A-01</span>小分子靶向药物设计</a></li>
+                        </ul>
                     </div>
-                    <div class="card home-service-card">
-                        <div class="home-service-head">
-                            <span class="home-service-num">S2</span>
-                            <span class="home-service-code">SSER02</span>
+                    <div class="card svc-index-card">
+                        <h4>Chapter 02<span>湿实验验证</span></h4>
+                        <ul>
+                            <li><a href="#B-01"><span class="svc-code-sm">B-01</span>亲和力实验</a></li>
+                            <li><a href="#B-02"><span class="svc-code-sm">B-02</span>蛋白水平验证</a></li>
+                            <li><a href="#B-03"><span class="svc-code-sm">B-03</span>基因水平验证</a></li>
+                            <li><a href="#B-04"><span class="svc-code-sm">B-04</span>细胞水平验证</a></li>
+                            <li><a href="#B-05"><span class="svc-code-sm">B-05</span>临床询证验证 IHC</a></li>
+                            <li><a href="#B-06"><span class="svc-code-sm">B-06</span>动物实验</a></li>
+                            <li><a href="#B-07"><span class="svc-code-sm">B-07</span>基因编辑小鼠模型</a></li>
+                        </ul>
+                    </div>
+                    <div class="card svc-index-card">
+                        <h4>Chapter 03<span>类器官</span></h4>
+                        <ul>
+                            <li><a href="#C-01"><span class="svc-code-sm">C-01</span>培养与高通量筛药</a></li>
+                            <li><a href="#C-02"><span class="svc-code-sm">C-02</span>培养试剂与仪器</a></li>
+                        </ul>
+                    </div>
+                    <div class="card svc-index-card">
+                        <h4>Chapter 04<span>定制与合作</span></h4>
+                        <ul>
+                            <li><a href="#D-01"><span class="svc-code-sm">D-01</span>定制化服务</a></li>
+                            <li><a href="#D-02"><span class="svc-code-sm">D-02</span>合作模式</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 01 · AI 药物设计 -->
+            <section class="home-section" id="chapter-01">
+                <h3 class="section-title"><span class="section-number">01</span> AI 药物设计 · AI Drug Design</h3>
+                <p class="lead">以 AI 驱动的计算设计为起点，针对指定靶点完成小分子候选药物的生成、筛选与成药性评估，输出可进入湿实验验证的候选清单。</p>
+
+                <div class="card svc-entry" id="A-01">
+                    <div class="svc-entry-head">
+                        <span class="svc-code">A-01</span>
+                        <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                    </div>
+                    <h4>基于智药寻踪平台的小分子靶向药物设计</h4>
+                    <p class="svc-sub">平台级 AI 设计 · 从靶点到候选化合物</p>
+                    <p class="svc-desc">依托思诺达智药寻踪平台，以 AI 分子生成、虚拟筛选与成药性评估为核心，针对客户指定靶点开展小分子候选药物的从头设计与优化，输出优先级明确的候选化合物清单与设计报告。</p>
+                    <div class="svc-cols">
+                        <div>
+                            <h5>服务内容</h5>
+                            <ul>
+                                <li>靶点结构评估与设计策略制定</li>
+                                <li>AI 分子生成与大规模虚拟筛选</li>
+                                <li>候选化合物打分、排序与成药性分析</li>
+                                <li>结合模式预测与关键相互作用解析</li>
+                            </ul>
                         </div>
-                        <h4>AI 小分子筛选优化 CRO</h4>
-                        <p>
-                            依托蛋白数据库以及 AlphaFold3 完成靶蛋白结构解析，对千万级商用化合物库开展多算法 AI 高通量虚拟筛选；定向优化分子骨架、预测 ADMET 成药属性，后续体外细胞 / 生化筛选，快速产出高活性 Hit 与先导化合物。
-                        </p>
+                        <div>
+                            <h5>交付内容</h5>
+                            <ul>
+                                <li>候选化合物清单与优先级排序</li>
+                                <li>分子对接与结合模式分析报告</li>
+                                <li>设计策略与数据溯源文档</li>
+                                <li>后续湿实验验证建议方案</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="svc-foot">
+                        <span class="tag">适用：新靶点立项</span>
+                        <span class="tag">适用：先导化合物发现</span>
                         <span class="tag">服务对象：创新药企业、研发公司</span>
                     </div>
-                    <div class="card home-service-card">
-                        <div class="home-service-head">
-                            <span class="home-service-num">S3</span>
-                            <span class="home-service-code">SSER03</span>
+                </div>
+            </section>
+
+            <!-- Chapter 02 · 湿实验验证 -->
+            <section class="home-section" id="chapter-02">
+                <h3 class="section-title"><span class="section-number">02</span> 湿实验验证 · Wet-Lab Validation</h3>
+                <p class="lead">从亲和力、蛋白、基因、细胞到临床样本与动物模型的逐级验证，为 AI 设计结果提供完整的实验证据链；每个类别下的技术方法均可自由组合。</p>
+
+                <div class="grid-2">
+                    <div class="card svc-entry" id="B-01">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-01</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
                         </div>
-                        <h4>PDO 肿瘤类器官药效评价</h4>
-                        <p>
-                            体外靶点结合实验、药效 IC50 检测；独家 PDO 原代肿瘤类器官药敏筛选，高度复刻患者体内肿瘤特征；配套 PDX 体内抗肿瘤药效、DMPK 药代、hERG/Ames 安全毒理全项评价。
-                        </p>
-                        <span class="tag">服务对象：CRO 机构、新药研发单位</span>
+                        <h4>亲和力实验</h4>
+                        <p class="svc-sub">SPR · DARTS · BLI · MST · ITC 等结合能力定量验证</p>
+                        <p class="svc-desc">围绕小分子与靶蛋白结合能力的完整验证体系——从计算预测到多种生物物理与细胞学方法，交叉确认结合模式、亲和力强弱与靶点特异性，为候选化合物提供可靠的靶点结合证据。</p>
+                        <div class="svc-methods">
+                            <h5>技术方法（可自由组合）</h5>
+                            <p>SPR 表面等离子共振 · DARTS 药物亲和力响应靶稳定性 · BLI 生物层干涉 · MST 微量热泳动 · ITC 等温滴定量热 · Pull-down 下拉实验 · CETSA 细胞热转移实验 · 分子对接与亲和力预测</p>
+                        </div>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>结合 / 解离动力学与亲和常数测定</li>
+                                    <li>结合构象与稳定性分析</li>
+                                    <li>多方法交叉验证策略设计</li>
+                                    <li>结合特异性与浓度依赖性评估</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>动力学与亲和力参数报告</li>
+                                    <li>原始传感图 / 谱图与拟合数据</li>
+                                    <li>靶点结合确认分析报告</li>
+                                    <li>方法学交叉验证结论</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">互作验证</span>
+                            <span class="tag">靶点确认</span>
+                        </div>
                     </div>
-                    <div class="card home-service-card">
-                        <div class="home-service-head">
-                            <span class="home-service-num">S4</span>
-                            <span class="home-service-code">S-SER04</span>
+
+                    <div class="card svc-entry" id="B-02">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-02</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
                         </div>
-                        <h4>基因编辑自发成瘤小鼠模型与体内药效评价</h4>
-                        <p>
-                            利用转基因、基因敲除等基因编辑技术构建自发性肿瘤小鼠模型，建立鼠源 PDC、PDX、类器官等四大创新平台，已建立 80 余种小鼠模型（覆盖肝癌、肺癌、胰腺癌、大肠癌、卵巢癌、淋巴瘤等），配套体内抗肿瘤药效评价、候选药物筛选、致癌物检测。
-                        </p>
-                        <span class="tag">服务对象：药企、CRO 机构、科研院所</span>
+                        <h4>蛋白水平验证</h4>
+                        <p class="svc-sub">表达、修饰、互作与通路变化检测</p>
+                        <p class="svc-desc">从表达、翻译后修饰到蛋白互作的蛋白层面检测体系，评估药物处理对靶蛋白及下游信号通路的影响，从蛋白维度验证药物作用机制。</p>
+                        <div class="svc-methods">
+                            <h5>技术方法（可自由组合）</h5>
+                            <p>WB Western Blot · Co-IP 免疫共沉淀 · IP 免疫沉淀 · 磷酸化 / 修饰检测 · 蛋白半衰期 CHX Chase · ELISA 酶联免疫吸附 · IF 免疫荧光 · 蛋白定量与灰度分析</p>
+                        </div>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>靶蛋白表达与修饰水平检测</li>
+                                    <li>蛋白互作与复合体分析</li>
+                                    <li>下游信号通路变化评估</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>原始条带 / 图像与定量数据</li>
+                                    <li>通路变化解读</li>
+                                    <li>蛋白水平分析报告</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">机制验证</span>
+                            <span class="tag">服务对象：药企、高校实验室</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="B-03">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-03</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>基因水平验证</h4>
+                        <p class="svc-sub">mRNA 水平检测 + 基因组水平基因敲除 / 表达调控</p>
+                        <p class="svc-desc">覆盖 mRNA 水平与基因组水平两个维度：前者检测药物干预后的转录变化，后者通过基因敲除、敲低与过表达直接操纵靶基因，从因果层面确认靶点功能与药物作用机制。</p>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>mRNA 水平</h5>
+                                <ul>
+                                    <li>qPCR 定量检测靶基因转录变化</li>
+                                    <li>RNA-seq 转录组差异表达分析</li>
+                                    <li>通路富集与功能注释</li>
+                                    <li>引物设计与体系优化</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>基因组水平</h5>
+                                <ul>
+                                    <li>CRISPR-Cas9 基因敲除（KO）</li>
+                                    <li>基因过表达载体构建与转染</li>
+                                    <li>shRNA / siRNA 敲低</li>
+                                    <li>编辑效率与测序验证</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-block">
+                            <h5>交付内容</h5>
+                            <ul>
+                                <li>定量数据与统计分析、差异表达可视化</li>
+                                <li>编辑 / 表达效率与验证数据</li>
+                                <li>基因水平完整分析报告</li>
+                            </ul>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">机制验证</span>
+                            <span class="tag">基因编辑</span>
+                            <span class="tag">服务对象：药企、高校实验室</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="B-04">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-04</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>对应适应症的细胞水平实验验证</h4>
+                        <p class="svc-sub">功能表型 + 分子技术的完整细胞学验证体系</p>
+                        <p class="svc-desc">针对目标适应症选择匹配的细胞模型，从增殖、凋亡与各类细胞死亡的功能表型，到 WB、Co-IP、ChIP、流式等分子技术，构建完整的细胞水平药效与机制验证体系。</p>
+                        <div class="svc-methods">
+                            <h5>技术方法（可自由组合）</h5>
+                            <p>增殖：CCK-8 / EdU / 克隆形成 · 凋亡：Annexin V / TUNEL · 细胞死亡鉴别：焦亡 / 铁死亡 / 坏死性凋亡 / 自噬 · 迁移侵袭：划痕 / Transwell · 细胞周期分析 · 血管生成 Tube Formation · 衰老染色 SA-β-gal · ROS / 线粒体膜电位 · WB · Co-IP · ChIP · 流式细胞术 · 免疫荧光 / 共聚焦成像 · 双荧光素酶报告基因</p>
+                        </div>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>适应症匹配细胞模型选择与培养</li>
+                                    <li>功能表型实验设计与执行</li>
+                                    <li>分子技术检测与机制解析</li>
+                                    <li>量效关系与阳性对照分析</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>功能学实验数据与图像</li>
+                                    <li>流式 / 成像原始数据与分析</li>
+                                    <li>剂量依赖性分析</li>
+                                    <li>细胞水平验证报告</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">药效验证</span>
+                            <span class="tag">机制验证</span>
+                            <span class="tag">服务对象：药企、高校实验室</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="B-05">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-05</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>临床询证验证（IHC）</h4>
+                        <p class="svc-sub">临床组织样本的靶点表达证据</p>
+                        <p class="svc-desc">基于临床组织样本开展免疫组化（IHC）检测，评估靶蛋白在真实临床样本中的表达水平与分布特征，为靶点相关性与转化价值提供询证依据。</p>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>组织切片 IHC 染色与质控</li>
+                                    <li>病理评分与定量分析</li>
+                                    <li>表达水平与临床特征关联分析</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>染色图像与评分数据</li>
+                                    <li>临床相关性分析报告</li>
+                                    <li>转化研究建议</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">临床转化</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="B-06">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-06</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>动物实验</h4>
+                        <p class="svc-sub">体内药效与安全性评估</p>
+                        <p class="svc-desc">建立与适应症匹配的动物模型，完成给药、监测与终点指标采集，系统评估候选药物的体内药效与安全性，衔接临床前研究。</p>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>疾病动物模型建立与分组</li>
+                                    <li>给药方案执行与体征监测</li>
+                                    <li>药效学与安全性指标采集</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>体内药效数据与分析</li>
+                                    <li>组织病理与安全性观察</li>
+                                    <li>动物实验完整报告</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">临床前验证</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="B-07">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">B-07</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>基因编辑自发成瘤小鼠模型与体内药效</h4>
+                        <p class="svc-sub">80+ 小鼠模型 · PDC / PDX / 类器官四大平台</p>
+                        <p class="svc-desc">利用转基因、基因敲除等基因编辑技术构建自发性肿瘤小鼠模型，建立鼠源 PDC、PDX、类器官等四大创新平台，已建立 80 余种小鼠模型（覆盖肝癌、肺癌、胰腺癌、大肠癌、卵巢癌、淋巴瘤等），配套体内抗肿瘤药效评价、候选药物筛选、致癌物检测。</p>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>基因编辑自发成瘤模型构建</li>
+                                    <li>80+ 小鼠模型库（多癌种覆盖）</li>
+                                    <li>体内药效评价与候选药物筛选</li>
+                                    <li>致癌物检测</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>模型构建与鉴定报告</li>
+                                    <li>体内药效数据与分析</li>
+                                    <li>组织病理与安全性观察</li>
+                                    <li>动物实验完整报告</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">临床前验证</span>
+                            <span class="tag">服务对象：药企、CRO 机构、科研院所</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 03 · 类器官 -->
+            <section class="home-section" id="chapter-03">
+                <h3 class="section-title"><span class="section-number">03</span> 类器官 · Organoids</h3>
+                <p class="lead">以更接近体内真实状态的类器官模型为核心，一半面向技术服务——建模、培养与高通量筛药；一半面向产品交付——培养试剂与仪器设备。</p>
+
+                <div class="grid-2">
+                    <div class="card svc-entry" id="C-01">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">C-01</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>类器官培养与高通量筛药技术服务</h4>
+                        <p class="svc-sub">建模培养 · 高通量药敏筛选 · 药效验证</p>
+                        <p class="svc-desc">以类器官建模与培养为基础，提供面向药物研发的技术服务：基于类器官模型开展高通量药物筛选、药敏检测与药效验证，用高生理相关性的体外模型提高候选药物的临床预测价值，并可与湿实验验证体系联用形成完整证据链。</p>
+                        <div class="svc-methods">
+                            <h5>技术方法（可自由组合）</h5>
+                            <p>类器官建模与传代培养 · 高通量药物筛选 · 药敏检测（浓度梯度） · 药效验证与联合用药评估 · 活细胞成像与形态定量 · 阳性 / 阴性对照体系</p>
+                        </div>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>服务内容</h5>
+                                <ul>
+                                    <li>类器官建模、培养与质量鉴定</li>
+                                    <li>高通量筛药与药敏检测执行</li>
+                                    <li>药效验证与剂量关系分析</li>
+                                    <li>与亲和力 / 细胞验证数据联动分析</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>交付内容</h5>
+                                <ul>
+                                    <li>建模与培养鉴定报告</li>
+                                    <li>药敏筛选数据与排序清单</li>
+                                    <li>成像原始数据与定量分析</li>
+                                    <li>类器官模型验证完整报告</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">技术服务</span>
+                            <span class="tag">高通量筛药</span>
+                            <span class="tag">服务对象：CRO 机构、新药研发单位</span>
+                        </div>
+                    </div>
+
+                    <div class="card svc-entry" id="C-02">
+                        <div class="svc-entry-head">
+                            <span class="svc-code">C-02</span>
+                            <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                        </div>
+                        <h4>类器官培养试剂与仪器</h4>
+                        <p class="svc-sub">培养基 / 基质 / 配套试剂 + 培养与检测设备</p>
+                        <p class="svc-desc">面向自建类器官平台的客户，提供培养所需的全套试剂耗材与仪器设备：从培养基、基质与添加剂等配套试剂，到培养、高通量筛选与成像检测设备，支持实验室从试剂到硬件的一站式搭建。</p>
+                        <div class="svc-cols">
+                            <div>
+                                <h5>培养试剂</h5>
+                                <ul>
+                                    <li>类器官培养基与配套添加剂</li>
+                                    <li>基质胶与包被试剂</li>
+                                    <li>消化、传代与冻存试剂</li>
+                                    <li>药敏检测配套试剂</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5>仪器设备</h5>
+                                <ul>
+                                    <li>类器官培养相关设备选型</li>
+                                    <li>高通量筛选与成像检测设备</li>
+                                    <li>安装调试与操作培训</li>
+                                    <li>自动化流程搭建与售后支持</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="svc-block">
+                            <h5>交付内容</h5>
+                            <ul>
+                                <li>试剂清单与配置方案</li>
+                                <li>仪器配置方案与标准操作流程文档</li>
+                                <li>培训记录与持续技术支持</li>
+                            </ul>
+                        </div>
+                        <div class="svc-foot">
+                            <span class="tag">产品交付</span>
+                            <span class="tag">平台搭建</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter 04 · 定制与合作 -->
+            <section class="home-section" id="chapter-04">
+                <h3 class="section-title"><span class="section-number">04</span> 定制与合作 · Customization</h3>
+
+                <div class="card svc-entry" id="D-01">
+                    <div class="svc-entry-head">
+                        <span class="svc-code">D-01</span>
+                        <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                    </div>
+                    <h4>定制化服务 · 以上全部服务均可按需定制</h4>
+                    <p class="svc-desc">靶点、适应症、样本类型、技术方法与交付格式均可灵活配置；支持从 AI 设计到湿实验验证、再到类器官评估的一体化委托，按项目目标反向定制服务路径。</p>
+                    <div class="svc-flow">
+                        <span>AI 设计</span>
+                        <span class="svc-flow-arrow">→</span>
+                        <span>湿实验验证</span>
+                        <span class="svc-flow-arrow">→</span>
+                        <span>类器官评估</span>
+                        <span class="svc-flow-arrow">→</span>
+                        <span>定制化交付</span>
                     </div>
                 </div>
 
-                <div class="card home-cooperation" style="margin-top: 24px;">
+                <div class="card svc-entry" id="D-02" style="margin-top: 20px;">
+                    <div class="svc-entry-head">
+                        <span class="svc-code">D-02</span>
+                        <span class="svc-custom">可定制 · CUSTOMIZABLE</span>
+                    </div>
                     <h4>合作模式</h4>
-                    <div class="home-cooperation-grid">
-                        <div class="home-cooperation-item">
-                            <strong>单项分包</strong>
-                            <p>按需选购任意单一技术模块</p>
+                    <div class="svc-cols">
+                        <div>
+                            <h5>单项分包</h5>
+                            <ul>
+                                <li>按需选购任意单一技术模块</li>
+                            </ul>
                         </div>
-                        <div class="home-cooperation-item">
-                            <strong>全案委托</strong>
-                            <p>靶点立项直至临床前候选药物交付一站式打包研发</p>
+                        <div>
+                            <h5>全案委托</h5>
+                            <ul>
+                                <li>靶点立项直至临床前候选药物交付一站式打包研发</li>
+                            </ul>
                         </div>
                     </div>
-                    <p class="home-en" style="margin-top: 14px;">
-                        Target Discovery: Multi-omics data mining + in silico &amp; in vitro/in vivo target validation · AI Small-molecule Discovery: Protein modeling, virtual screening, lead optimization &amp; HTS validation · Preclinical Pharmacology: PDO organoid-based efficacy test, PDX in-vivo study &amp; full safety/DMPK profiling · Animal Model Platform: Gene-edited spontaneous tumor mouse models (80+ models), integrated with PDC, PDX and organoid platforms.
-                    </p>
-                </div>
-
-                <div class="data-table-wrapper" style="margin-top: 24px;">
-                    <table class="data-table">
-                        <thead>
-                            <tr><th>编号</th><th>服务代码</th><th>服务项目</th><th>服务对象</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>S1</td><td>S-SER01</td><td>肿瘤靶点筛选验证</td><td>药企、高校实验室</td></tr>
-                            <tr><td>S2</td><td>S-SER02</td><td>AI 小分子筛选优化 CRO</td><td>创新药企业、研发公司</td></tr>
-                            <tr><td>S3</td><td>S-SER03</td><td>PDO 肿瘤类器官药效评价</td><td>CRO 机构、新药研发单位</td></tr>
-                            <tr><td>S4</td><td>S-SER04</td><td>基因编辑自发成瘤小鼠模型与体内药效评价</td><td>药企、CRO 机构、科研院所</td></tr>
-                        </tbody>
-                    </table>
+                    <p class="svc-desc" style="margin-top: 14px;">Target Discovery: Multi-omics data mining + in silico &amp; in vitro/in vivo target validation · AI Small-molecule Discovery: Protein modeling, virtual screening, lead optimization &amp; HTS validation · Preclinical Pharmacology: PDO organoid-based efficacy test, PDX in-vivo study &amp; full safety/DMPK profiling · Animal Model Platform: Gene-edited spontaneous tumor mouse models (80+ models), integrated with PDC, PDX and organoid platforms.</p>
                 </div>
             </section>
         </main>
