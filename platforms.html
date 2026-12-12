@@ -40,9 +40,14 @@
         <!-- 全局提示框 -->
         <div class="tooltip" id="global-tooltip"></div>
 
-        <div class="page-title">
-            <h1>🧬 智药寻踪——肿瘤靶向原创新药研发平台</h1>
-            <p class="subtitle">PharmaTrace - Tumor-Targeted Innovative Drug Design Platform</p>
+        <div class="page-title" style="display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; text-align: center;">
+            <div style="flex: 1; min-width: 300px;">
+                <h1>🧬 智药寻踪——肿瘤靶向原创新药研发平台</h1>
+                <p class="subtitle">PharmaTrace - Tumor-Targeted Innovative Drug Design Platform</p>
+            </div>
+            <a href="platform.html" class="footer-btn primary" style="font-size: 1.05em; padding: 13px 34px; flex-shrink: 0;">
+                <span>🚀</span> 进入研发平台
+            </a>
         </div>
 
         <!-- 干湿实验图例 -->
@@ -97,16 +102,34 @@
                             <div class="step-desc">输入: 癌种、OS/PFS、cutoff<br>输出: 与该生存特征相关的基因/靶点列表</div>
                             <span class="tools-badge">关联分析</span>
                         </div>
-                        
+
                     </div>
                     <div class="step dry">
                         <div class="step-content">
-                            <div class="step-icon">🧬</div>
+                            <div class="step-icon">💎</div>
+                            <div class="step-title">冷门靶点挖掘</div>
+                            <div class="step-desc">Underexplored Target Mining<br>挖掘低研究热度的高潜力靶点</div>
+                            <span class="tools-badge">数据挖掘</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧩</div>
+                            <div class="step-title">同源蛋白聚类</div>
+                            <div class="step-desc">Homologous Protein Clustering<br>基于序列/结构同源性的蛋白聚类分析</div>
+                            <span class="tools-badge">序列分析</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🔮</div>
                             <div class="step-title">虚拟验证</div>
                             <div class="step-desc">In Silico Validation<br>基于计算方法的靶点功能验证</div>
                             <span class="tools-badge">计算预测</span>
                         </div>
-                        
+
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -131,14 +154,44 @@
                     <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Hit Discovery</div>
                 </div>
                 <div class="phase-content">
+                    <div class="phase-subhead">结构准备 <span>Structure Preparation</span></div>
                     <div class="step dry">
                         <div class="step-content">
-                            <div class="step-icon">🧬</div>
+                            <div class="step-icon">🧊</div>
                             <div class="step-title">靶点蛋白准备</div>
                             <div class="step-desc">Target Preparation<br>结构获取与优化</div>
                             <span class="tools-badge">结构生物学</span>
                         </div>
-                        
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧲</div>
+                            <div class="step-title">结合口袋识别</div>
+                            <div class="step-desc">Binding Site Detection<br>活性位点分析与定义</div>
+                            <span class="tools-badge">结构分析</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🕳️</div>
+                            <div class="step-title">成药口袋分析</div>
+                            <div class="step-desc">Druggable Pocket<br>别构口袋 · PPI 界面热点</div>
+                            <span class="tools-badge">口袋分析</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-subhead">Hit 阶段 <span>AI 分子生成与筛选 · Hit Generation</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🤖</div>
+                            <div class="step-title">AI 分子生成</div>
+                            <div class="step-desc">Generative AI<br>从头生成候选分子</div>
+                            <span class="tools-badge">分子生成</span>
+                        </div>
+
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -147,16 +200,16 @@
                             <div class="step-desc">Ligand Preparation<br>化合物库构建与处理</div>
                             <span class="tools-badge">化学信息学</span>
                         </div>
-                        
+
                     </div>
                     <div class="step dry">
                         <div class="step-content">
-                            <div class="step-icon">🎯</div>
-                            <div class="step-title">结合口袋识别</div>
-                            <div class="step-desc">Binding Site Detection<br>活性位点分析与定义</div>
-                            <span class="tools-badge">结构分析</span>
+                            <div class="step-icon">🛒</div>
+                            <div class="step-title">可购买库比对</div>
+                            <div class="step-desc">Commercial Library<br>商用化合物库现货匹配</div>
+                            <span class="tools-badge">现货比对</span>
                         </div>
-                        
+
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -165,16 +218,7 @@
                             <div class="step-desc">HTVS / Docking<br>大规模分子对接</div>
                             <span class="tools-badge">虚拟筛选</span>
                         </div>
-                        
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">📊</div>
-                            <div class="step-title">打分排序与过滤</div>
-                            <div class="step-desc">Scoring & Ranking<br>结合亲和力评估</div>
-                            <span class="tools-badge">评分函数</span>
-                        </div>
-                        
+
                     </div>
                     <div class="step dry">
                         <div class="step-content">
@@ -183,7 +227,43 @@
                             <div class="step-desc">Molecular Docking<br>蛋白-配体相互作用预测</div>
                             <span class="tools-badge">对接计算</span>
                         </div>
-                        
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🎚️</div>
+                            <div class="step-title">打分排序与过滤</div>
+                            <div class="step-desc">Scoring &amp; Ranking<br>结合亲和力评估</div>
+                            <span class="tools-badge">评分函数</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">⚗️</div>
+                            <div class="step-title">可合成性评估</div>
+                            <div class="step-desc">Synthetic Accessibility<br>SA Score · 逆合成可行性分析</div>
+                            <span class="tools-badge">可合成性</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📜</div>
+                            <div class="step-title">专利覆盖分析</div>
+                            <div class="step-desc">Patent Coverage<br>FTO 自由实施分析</div>
+                            <span class="tools-badge">专利分析</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📋</div>
+                            <div class="step-title">SAR 表格</div>
+                            <div class="step-desc">SAR Table<br>构效关系归纳</div>
+                            <span class="tools-badge">构效分析</span>
+                        </div>
+
                     </div>
                     <div class="step wet">
                         <div class="step-content">
@@ -192,17 +272,50 @@
                             <div class="step-desc">HTS<br>大规模化合物活性测试</div>
                             <span class="tools-badge">实验筛选</span>
                         </div>
-                        
+
                     </div>
-                    <div class="step dry" id="lead-optimization-step">
+
+                    <div class="phase-subhead">Lead 阶段 <span>先导优化 · Lead Optimization</span></div>
+                    <div class="step dry">
                         <div class="step-content">
-                            <div class="step-icon">⚗️</div>
-                            <div class="step-title">先导化合物优化</div>
-                            <div class="step-desc">Lead Optimization<br>分子优化 + ADMET预测</div>
-                            <span class="tools-badge">分子优化</span>
+                            <div class="step-icon">🛡️</div>
+                            <div class="step-title">ADMET-Tox</div>
+                            <div class="step-desc">ADMET-Tox Prediction<br>成药性与毒理预测</div>
+                            <span class="tools-badge">成药性</span>
                         </div>
-                        
+
                     </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧭</div>
+                            <div class="step-title">优化方向</div>
+                            <div class="step-desc">Optimization Strategy<br>基于 SAR 的下一步优化策略</div>
+                            <span class="tools-badge">先导优化</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-subhead">CMC 阶段 <span>工艺开发 · CMC</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">💠</div>
+                            <div class="step-title">晶型预测</div>
+                            <div class="step-desc">Crystal Form Prediction<br>晶型筛选与稳定性预测</div>
+                            <span class="tools-badge">CMC</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🏭</div>
+                            <div class="step-title">制剂工艺</div>
+                            <div class="step-desc">Formulation &amp; Process<br>处方与工艺开发</div>
+                            <span class="tools-badge">CMC</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-feedback">↩ ADMET 与 SAR 结果回流，成为下一轮生成的约束条件</div>
                 </div>
             </div>
             
@@ -237,7 +350,7 @@
                     </div>
                     <div class="step hybrid">
                         <div class="step-content">
-                            <div class="step-icon">🧬</div>
+                            <div class="step-icon">🫧</div>
                             <div class="step-title">类器官药效验证</div>
                             <div class="step-desc">Organoid Platform<br>3D培养模型验证</div>
                             <span class="tools-badge">类器官</span>

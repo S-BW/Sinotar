@@ -3,15 +3,21 @@ const tooltip = document.getElementById('global-tooltip');
 
 
 // ================= 药物管线进度条定位与分隔线 =================
+// 使用 offsetTop/offsetHeight（布局坐标），不受 phase 滚动入场动画的 transform 影响
+function layoutTop(el) {
+    let top = 0;
+    while (el) { top += el.offsetTop; el = el.offsetParent; }
+    return top;
+}
+
 function updateDrugLinePositions() {
     const trackLines = document.querySelector('.drug-track-lines');
     const phase3Content = document.querySelector('.phase-3 .phase-content');
     const sin4 = document.querySelector('.drug-line.in-progress');
 
     if (trackLines && phase3Content && sin4) {
-        const trackTop = trackLines.getBoundingClientRect().top;
-        const contentRect = phase3Content.getBoundingClientRect();
-        const contentMid = contentRect.top + (contentRect.bottom - contentRect.top) / 2;
+        const trackTop = layoutTop(trackLines);
+        const contentMid = layoutTop(phase3Content) + phase3Content.offsetHeight / 2;
         sin4.style.height = Math.max(0, contentMid - trackTop) + 'px';
     }
 }
@@ -26,18 +32,14 @@ function applySegmentedMasks() {
 
     if (!trackLines || phaseContents.length === 0) return;
 
-    const trackRect = trackLines.getBoundingClientRect();
-    const trackTop = trackRect.top;
-    const trackHeight = trackRect.height;
+    const trackTop = layoutTop(trackLines);
+    const trackHeight = trackLines.offsetHeight;
 
     // 以每个 phase-content 的可见区域作为进度条上的显示段
-    const contentSegments = Array.from(phaseContents).map(content => {
-        const rect = content.getBoundingClientRect();
-        return {
-            start: rect.top - trackTop,
-            end: rect.bottom - trackTop
-        };
-    }).map(seg => ({
+    const contentSegments = Array.from(phaseContents).map(content => ({
+        start: layoutTop(content) - trackTop,
+        end: layoutTop(content) + content.offsetHeight - trackTop
+    })).map(seg => ({
         start: Math.max(0, seg.start),
         end: Math.min(trackHeight, seg.end)
     })).filter(seg => seg.end > seg.start);
@@ -48,9 +50,8 @@ function applySegmentedMasks() {
         const bar = line.querySelector('.drug-bar');
         if (!bar) return;
 
-        const lineRect = line.getBoundingClientRect();
-        const lineTop = lineRect.top - trackTop;
-        const lineHeight = lineRect.height;
+        const lineTop = layoutTop(line) - trackTop;
+        const lineHeight = line.offsetHeight;
 
         const segments = contentSegments
             .map(seg => ({
@@ -98,6 +99,20 @@ function refreshDrugTrack() {
 
 window.addEventListener('load', refreshDrugTrack);
 window.addEventListener('resize', refreshDrugTrack);
+
+// 字体/图片异步加载导致布局变化时，重新对齐管线切口
+if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(refreshDrugTrack);
+}
+setTimeout(refreshDrugTrack, 500);
+
+if (typeof ResizeObserver !== 'undefined') {
+    const drugTrackObserver = new ResizeObserver(refreshDrugTrack);
+    window.addEventListener('load', function () {
+        document.querySelectorAll('.phase-content').forEach(function (c) { drugTrackObserver.observe(c); });
+        drugTrackObserver.observe(document.body);
+    });
+}
 
 // 为所有带 data-tooltip 的元素添加悬停事件（事件委托，支持动态内容）
 document.body.addEventListener('mouseover', function(e) {

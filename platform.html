@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <title>研发平台 - 智药寻踪</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: #0a0a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .platform-fullimg {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            display: block;
+        }
+        .back-link {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 10;
+            padding: 9px 18px;
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #ccd6f6;
+            text-decoration: none;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            color: #fff;
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="platforms.html">⬅ 返回研发平台</a>
+    <img class="platform-fullimg" src="images/platforms/1.png" alt="智药寻踪研发平台">
+</body>
+</html>
