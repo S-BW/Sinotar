@@ -357,7 +357,7 @@
             <section class="about-section">
                 <div class="card" style="padding: 14px;">
                     <video class="promo-video" controls preload="none" playsinline poster="images/about/sinotar-promo-poster.jpg">
-                        <source src="images/about/sinotar-promo.mp4" type="video/mp4">
+                        <source src="images/about/sinotar-promo-720.mp4" type="video/mp4">
                     </video>
                 </div>
             </section>
@@ -811,6 +811,40 @@
             window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - OFFSET, behavior: 'smooth' });
         });
     });
+    </script>
+
+    <script>
+    // 宣传片清晰度自适应：后台测速，带宽充足自动升级 1080p
+    (function () {
+        var video = document.querySelector('.promo-video');
+        if (!video) return;
+
+        var started = false;
+        video.addEventListener('play', function () { started = true; }, { once: true });
+
+        function measure() {
+            var url = 'images/about/sinotar-promo-1080.mp4';
+            var t0 = performance.now();
+            // 拉取前 1.5MB 测实际吞吐（Range 请求，顺便预热缓存）
+            fetch(url, { headers: { Range: 'bytes=0-1572863' } })
+                .then(function (r) { return r.blob(); })
+                .then(function (b) {
+                    var mbps = (b.size * 8 / 1e6) / ((performance.now() - t0) / 1000);
+                    // ≥3Mbps 且用户还没开始播放 → 升级 1080p 源
+                    if (mbps >= 3 && !started) {
+                        video.src = url;
+                        video.load();
+                    }
+                })
+                .catch(function () { /* 测速失败保持 720p */ });
+        }
+
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(measure, { timeout: 4000 });
+        } else {
+            setTimeout(measure, 2500);
+        }
+    })();
     </script>
 </body>
 </html>
