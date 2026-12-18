@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="../images/icon.png">
+    <link rel="preload" as="image" href="../images/hero/lab.jpg">
     <title>Sinotar Biopharm | AI-Powered Precision Oncology Drug R&amp;D</title>
     <script>
         // Intro already seen this session: mark before render to skip it without a flash
@@ -42,7 +43,7 @@
         .pre-bg {
             position: absolute;
             inset: -4%;
-            background: url('../images/hero/lab.webp') center 38% / cover no-repeat;
+            background: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAWACgDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAUGAwQC/8QAJxAAAQQBAwMDBQAAAAAAAAAAAQACAxEEEiExBRMiFEFhUWJxwfD/xAAYAQEAAwEAAAAAAAAAAAAAAAADAAIEAf/EAB4RAAIBAwUAAAAAAAAAAAAAAAABAgMRMRITIUFh/9oADAMBAAIRAxEAPwCCZymnSoRM991TBqPlpSpnK78GZ8Ln6Gk6hSaPoUscFI3EjhyYiHTTsBAcBGa3+U0jhw5odENSB7m7l2zaPG55U/jZ0k08sT5ZQIySGR6QSK53H9SzynNZj9oTsihmA0vfsDY3s+6VSQDpsZ9Qxh63JqZxjdJbdINDcfTn8oU7FPPiRmbGyS4PGxjsD4FHhC7qiTbl0xY1d2ALkO5CEITQyo6RHiB7+5F3pnDxL27AVxd/pe+o4ODHPFJNjuDRdtjk8aH2kUhCvFK1yjMzi4mOW6INTGsI06quvc/NFCELTTwDJtH/2Q==') center 38% / cover no-repeat;
             filter: blur(10px) brightness(0.55) saturate(1.05);
             transition: opacity 0.9s ease;
         }
@@ -115,7 +116,12 @@
             object-fit: cover;
             object-position: center 38%;
             transform: scale(1.06);
-            transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+            filter: blur(16px) brightness(0.92);
+            transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1), filter 1.1s ease;
+        }
+
+        body.hd-ready .hero-bg {
+            filter: blur(0) brightness(1);
         }
 
         body.intro-done .hero-bg {
@@ -422,7 +428,7 @@
         <main class="home-content">
             <!-- Hero -->
             <section class="home-hero">
-                <img class="hero-bg" src="../images/hero/lab.webp" alt="Sinotar's modern biopharmaceutical laboratory">
+                <img class="hero-bg" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAWACgDASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAUGAwQC/8QAJxAAAQQBAwMDBQAAAAAAAAAAAQACAxEEEiExBRMiFEFhUWJxwfD/xAAYAQEAAwEAAAAAAAAAAAAAAAADAAIEAf/EAB4RAAIBAwUAAAAAAAAAAAAAAAABAgMRMRITIUFh/9oADAMBAAIRAxEAPwCCZymnSoRM991TBqPlpSpnK78GZ8Ln6Gk6hSaPoUscFI3EjhyYiHTTsBAcBGa3+U0jhw5odENSB7m7l2zaPG55U/jZ0k08sT5ZQIySGR6QSK53H9SzynNZj9oTsihmA0vfsDY3s+6VSQDpsZ9Qxh63JqZxjdJbdINDcfTn8oU7FPPiRmbGyS4PGxjsD4FHhC7qiTbl0xY1d2ALkO5CEITQyo6RHiB7+5F3pnDxL27AVxd/pe+o4ODHPFJNjuDRdtjk8aH2kUhCvFK1yjMzi4mOW6INTGsI06quvc/NFCELTTwDJtH/2Q==" alt="Sinotar's modern biopharmaceutical laboratory">
                 <div class="hero-shade"></div>
                 <div class="hero-grid" aria-hidden="true"></div>
 
@@ -478,6 +484,16 @@
     <script src="../script.js"></script>
     <script>
     (function () {
+
+        // LQIP：立即后台加载高清 hero，加载完成后无缝替换微型占位图
+        var HD_SRC = '../images/hero/lab.jpg';
+        var hdImg = new Image();
+        hdImg.onload = function () {
+            var bg = document.querySelector('.hero-bg');
+            if (bg) bg.src = HD_SRC;
+            document.body.classList.add('hd-ready');
+        };
+        hdImg.src = HD_SRC;
         var pre = document.getElementById('preloader');
         var slogan = pre ? pre.querySelector('.pre-slogan') : null;
         var kicker = document.querySelector('.hero-kicker');
