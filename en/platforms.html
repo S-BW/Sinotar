@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,88 +12,491 @@
         if (location.search.indexOf('rec=1') !== -1) document.documentElement.classList.add('rec-mode');
     </script>
     <style>
-        .rec-mode *, .rec-mode *::before, .rec-mode *::after {
+        .rec-mode *,
+        .rec-mode *::before,
+        .rec-mode *::after {
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
             will-change: auto !important;
         }
-        .rec-mode .phase-content { background: rgba(15, 23, 42, 0.88) !important; }
-        .rec-mode .home-header.scrolled { background: rgba(15, 23, 42, 0.95) !important; }
+
+        .rec-mode .phase-content {
+            background: rgba(15, 23, 42, 0.88) !important;
+        }
+
+        .rec-mode .home-header.scrolled {
+            background: rgba(15, 23, 42, 0.95) !important;
+        }
 
         /* ===== 核心能力 Tab 探索器 ===== */
-        .wk-section { max-width: 1240px; margin: 70px auto 0; padding: 0 20px; }
-        .wk-intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.7fr); gap: 60px; align-items: end; margin-bottom: 44px; }
-        .wk-intro h2 { margin: 0; font-size: clamp(1.5em, 2.6vw, 2.2em); font-weight: 500; line-height: 1.4; color: #fff; }
-        .wk-intro h2 .wk-accent { color: #5af9d7; }
-        .wk-intro p { margin: 0 0 5px; font-size: 0.9em; line-height: 1.9; color: rgba(204, 214, 246, 0.7); }
+        .wk-section {
+            max-width: 1240px;
+            margin: 70px auto 0;
+            padding: 0 20px;
+        }
 
-        .wk-explorer { display: grid; grid-template-columns: minmax(340px, 0.88fr) minmax(0, 1.12fr); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, 0.02); }
-        .wk-tabs { display: flex; flex-direction: column; border-right: 1px solid rgba(255, 255, 255, 0.13); }
-        .wk-tab { position: relative; flex: 1; min-height: 120px; padding: 22px 24px; display: grid; grid-template-columns: 24px 42px 1fr 20px; align-items: center; gap: 15px; text-align: left; color: rgba(255, 255, 255, 0.62); background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.11); cursor: pointer; font-family: inherit; font-size: inherit; transition: color 0.22s ease, background 0.22s ease; }
-        .wk-tab:last-child { border-bottom: 0; }
-        .wk-tab::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: #5af9d7; transform: scaleY(0); transition: transform 0.22s ease; }
-        .wk-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
-        .wk-tab.is-active { color: #fff; background: rgba(0, 212, 255, 0.09); }
-        .wk-tab.is-active::before { transform: scaleY(1); }
-        .wk-tab-num { align-self: start; padding-top: 3px; font-size: 0.66em; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.35); }
-        .wk-tab-icon { width: 42px; height: 42px; display: grid; place-items: center; color: #8bb8bf; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 50%; }
-        .wk-tab.is-active .wk-tab-icon { color: #5af9d7; border-color: rgba(90, 249, 215, 0.4); }
-        .wk-tab-copy { display: flex; flex-direction: column; gap: 7px; }
-        .wk-tab-copy strong { font-size: 0.95em; font-weight: 500; }
-        .wk-tab-copy small { font-size: 0.62em; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.34); }
-        .wk-tab-arrow { opacity: 0.3; transition: opacity 0.18s ease, transform 0.18s ease; }
-        .wk-tab.is-active .wk-tab-arrow { opacity: 1; color: #5af9d7; transform: translateX(3px); }
+        .wk-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.7fr);
+            gap: 60px;
+            align-items: end;
+            margin-bottom: 44px;
+        }
 
-        .wk-panel { position: relative; min-height: 460px; padding: 44px 48px 40px; overflow: hidden; animation: wkEnter 0.35s ease both; }
-        .wk-panel[hidden] { display: none; }
-        @keyframes wkEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-        .wk-orbit { position: absolute; top: 36px; right: 40px; width: 120px; height: 120px; display: grid; place-items: center; color: rgba(90, 249, 215, 0.65); border: 1px solid rgba(90, 249, 215, 0.14); border-radius: 50%; }
-        .wk-orbit::before, .wk-orbit::after { content: ""; position: absolute; border: 1px solid rgba(90, 249, 215, 0.08); border-radius: 50%; }
-        .wk-orbit::before { top: 13px; right: 13px; bottom: 13px; left: 13px; }
-        .wk-orbit::after { top: -13px; right: -13px; bottom: -13px; left: -13px; }
-        .wk-orbit .d1, .wk-orbit .d2 { position: absolute; width: 5px; height: 5px; background: #5af9d7; border-radius: 50%; }
-        .wk-orbit .d1 { top: 11px; left: 24px; }
-        .wk-orbit .d2 { right: 4px; bottom: 33px; opacity: 0.45; }
-        .wk-kicker { margin: 0 0 22px; font-size: 0.68em; font-weight: 600; letter-spacing: 0.17em; color: #5af9d7; }
-        .wk-panel h3 { max-width: 400px; margin: 0; font-size: 1.5em; font-weight: 500; line-height: 1.4; color: #fff; }
-        .wk-summary { max-width: 430px; margin: 14px 0 0; font-size: 0.9em; line-height: 1.8; color: rgba(255, 255, 255, 0.72); }
-        .wk-desc { max-width: 560px; margin: 20px 0 0; font-size: 0.8em; line-height: 1.9; color: rgba(215, 232, 234, 0.5); }
-        .wk-list { display: grid; gap: 11px; padding: 0; margin: 24px 0 0; list-style: none; }
-        .wk-list li { display: flex; align-items: center; gap: 11px; font-size: 0.8em; color: rgba(235, 246, 247, 0.76); }
-        .wk-list li > span { width: 20px; height: 20px; display: grid; place-items: center; flex: 0 0 auto; color: #5af9d7; background: rgba(90, 249, 215, 0.08); border-radius: 50%; }
-        .wk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-        .wk-tags > span { padding: 5px 10px; font-size: 0.66em; letter-spacing: 0.05em; color: rgba(210, 235, 235, 0.58); border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 2px; }
+        .wk-intro h2 {
+            margin: 0;
+            font-size: clamp(1.5em, 2.6vw, 2.2em);
+            font-weight: 500;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .wk-intro h2 .wk-accent {
+            color: #5af9d7;
+        }
+
+        .wk-intro p {
+            margin: 0 0 5px;
+            font-size: 0.9em;
+            line-height: 1.9;
+            color: rgba(204, 214, 246, 0.7);
+        }
+
+        .wk-explorer {
+            display: grid;
+            grid-template-columns: minmax(340px, 0.88fr) minmax(0, 1.12fr);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .wk-tabs {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .wk-tab {
+            position: relative;
+            flex: 1;
+            min-height: 120px;
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: 24px 42px 1fr 20px;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.62);
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: inherit;
+            transition: color 0.22s ease, background 0.22s ease;
+        }
+
+        .wk-tab:last-child {
+            border-bottom: 0;
+        }
+
+        .wk-tab::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -1px;
+            width: 3px;
+            background: #5af9d7;
+            transform: scaleY(0);
+            transition: transform 0.22s ease;
+        }
+
+        .wk-tab:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .wk-tab.is-active {
+            color: #fff;
+            background: rgba(0, 212, 255, 0.09);
+        }
+
+        .wk-tab.is-active::before {
+            transform: scaleY(1);
+        }
+
+        .wk-tab-num {
+            align-self: start;
+            padding-top: 3px;
+            font-size: 0.66em;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .wk-tab-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            align-items: center; justify-items: center;
+            color: #8bb8bf;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 50%;
+        }
+
+        .wk-tab.is-active .wk-tab-icon {
+            color: #5af9d7;
+            border-color: rgba(90, 249, 215, 0.4);
+        }
+
+        .wk-tab-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .wk-tab-copy strong {
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .wk-tab-copy small {
+            font-size: 0.62em;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.34);
+        }
+
+        .wk-tab-arrow {
+            opacity: 0.3;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        .wk-tab.is-active .wk-tab-arrow {
+            opacity: 1;
+            color: #5af9d7;
+            transform: translateX(3px);
+        }
+
+        .wk-panel {
+            position: relative;
+            min-height: 460px;
+            padding: 44px 48px 40px;
+            overflow: hidden;
+            animation: wkEnter 0.35s ease both;
+        }
+
+        .wk-panel[hidden] {
+            display: none;
+        }
+
+        @keyframes wkEnter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .wk-orbit {
+            position: absolute;
+            top: 36px;
+            right: 40px;
+            width: 120px;
+            height: 120px;
+            display: grid;
+            align-items: center; justify-items: center;
+            color: rgba(90, 249, 215, 0.65);
+            border: 1px solid rgba(90, 249, 215, 0.14);
+            border-radius: 50%;
+        }
+
+        .wk-orbit::before,
+        .wk-orbit::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(90, 249, 215, 0.08);
+            border-radius: 50%;
+        }
+
+        .wk-orbit::before {
+            top: 13px;
+            right: 13px;
+            bottom: 13px;
+            left: 13px;
+        }
+
+        .wk-orbit::after {
+            top: -13px;
+            right: -13px;
+            bottom: -13px;
+            left: -13px;
+        }
+
+        .wk-orbit .d1,
+        .wk-orbit .d2 {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #5af9d7;
+            border-radius: 50%;
+        }
+
+        .wk-orbit .d1 {
+            top: 11px;
+            left: 24px;
+        }
+
+        .wk-orbit .d2 {
+            right: 4px;
+            bottom: 33px;
+            opacity: 0.45;
+        }
+
+        .wk-kicker {
+            margin: 0 0 22px;
+            font-size: 0.68em;
+            font-weight: 600;
+            letter-spacing: 0.17em;
+            color: #5af9d7;
+        }
+
+        .wk-panel h3 {
+            max-width: 400px;
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .wk-summary {
+            max-width: 430px;
+            margin: 14px 0 0;
+            font-size: 0.9em;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .wk-desc {
+            max-width: 560px;
+            margin: 20px 0 0;
+            font-size: 0.8em;
+            line-height: 1.9;
+            color: rgba(215, 232, 234, 0.5);
+        }
+
+        .wk-list {
+            display: grid;
+            gap: 11px;
+            padding: 0;
+            margin: 24px 0 0;
+            list-style: none;
+        }
+
+        .wk-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 0.8em;
+            color: rgba(235, 246, 247, 0.76);
+        }
+
+        .wk-list li>span {
+            width: 20px;
+            height: 20px;
+            display: grid;
+            align-items: center; justify-items: center;
+            flex: 0 0 auto;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.08);
+            border-radius: 50%;
+        }
+
+        .wk-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 26px;
+        }
+
+        .wk-tags>span {
+            padding: 5px 10px;
+            font-size: 0.66em;
+            letter-spacing: 0.05em;
+            color: rgba(210, 235, 235, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 2px;
+        }
 
         /* ===== 研发路径 ===== */
-        .ap-section { max-width: 1240px; margin: 90px auto 0; padding: 0 20px; }
-        .ap-heading { max-width: 760px; margin: 0 auto; text-align: center; }
-        .ap-heading h2 { margin: 0; font-size: clamp(1.5em, 2.6vw, 2.2em); font-weight: 500; color: #fff; }
-        .ap-heading > p { margin: 18px 0 0; font-size: 0.9em; line-height: 1.9; color: rgba(204, 214, 246, 0.7); }
-        .ap-loop { width: fit-content; margin: 24px auto 0; padding: 10px 18px; display: flex; align-items: center; gap: 10px; font-size: 0.72em; color: #5af9d7; background: rgba(90, 249, 215, 0.07); border: 1px solid rgba(90, 249, 215, 0.2); border-radius: 24px; }
-        .ap-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
-        .ap-track::before { content: ""; position: absolute; top: 36px; right: 8%; left: 8%; height: 1px; background: rgba(255, 255, 255, 0.12); }
-        .ap-step { position: relative; text-align: center; }
-        .ap-marker { position: relative; z-index: 1; width: 72px; height: 72px; margin: 0 auto 24px; display: grid; place-items: center; color: #5af9d7; background: rgba(90, 249, 215, 0.06); border: 1px solid rgba(90, 249, 215, 0.22); border-radius: 50%; transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease; }
-        .ap-step:hover .ap-marker { color: #06121f; background: #5af9d7; transform: translateY(-4px); }
-        .ap-marker > span { position: absolute; top: -5px; right: -4px; width: 25px; height: 25px; display: grid; place-items: center; font-size: 0.55em; color: #9fd8de; background: #0d1526; border: 1px solid rgba(90, 249, 215, 0.3); border-radius: 50%; }
-        .ap-step > .ap-label { margin: 0 0 8px; font-size: 0.66em; font-weight: 600; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.45); }
-        .ap-step h3 { margin: 0; font-size: 1.1em; font-weight: 500; color: #fff; }
-        .ap-line { width: 20px; height: 1px; margin: 18px auto; background: rgba(90, 249, 215, 0.5); }
-        .ap-desc { max-width: 220px; margin: 0 auto; font-size: 0.78em; line-height: 1.9; color: rgba(204, 214, 246, 0.65); }
+        .ap-section {
+            max-width: 1240px;
+            margin: 90px auto 0;
+            padding: 0 20px;
+        }
+
+        .ap-heading {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .ap-heading h2 {
+            margin: 0;
+            font-size: clamp(1.5em, 2.6vw, 2.2em);
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .ap-heading>p {
+            margin: 18px 0 0;
+            font-size: 0.9em;
+            line-height: 1.9;
+            color: rgba(204, 214, 246, 0.7);
+        }
+
+        .ap-loop {
+            width: fit-content;
+            margin: 24px auto 0;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72em;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.07);
+            border: 1px solid rgba(90, 249, 215, 0.2);
+            border-radius: 24px;
+        }
+
+        .ap-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 32px;
+            margin-top: 64px;
+        }
+
+        .ap-track::before {
+            content: "";
+            position: absolute;
+            top: 36px;
+            right: 8%;
+            left: 8%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .ap-step {
+            position: relative;
+            text-align: center;
+        }
+
+        .ap-marker {
+            position: relative;
+            z-index: 1;
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            display: grid;
+            align-items: center; justify-items: center;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.06);
+            border: 1px solid rgba(90, 249, 215, 0.22);
+            border-radius: 50%;
+            transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .ap-step:hover .ap-marker {
+            color: #06121f;
+            background: #5af9d7;
+            transform: translateY(-4px);
+        }
+
+        .ap-marker>span {
+            position: absolute;
+            top: -5px;
+            right: -4px;
+            width: 25px;
+            height: 25px;
+            display: grid;
+            align-items: center; justify-items: center;
+            font-size: 0.55em;
+            color: #9fd8de;
+            background: #0d1526;
+            border: 1px solid rgba(90, 249, 215, 0.3);
+            border-radius: 50%;
+        }
+
+        .ap-step>.ap-label {
+            margin: 0 0 8px;
+            font-size: 0.66em;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .ap-step h3 {
+            margin: 0;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .ap-line {
+            width: 20px;
+            height: 1px;
+            margin: 18px auto;
+            background: rgba(90, 249, 215, 0.5);
+        }
+
+        .ap-desc {
+            max-width: 220px;
+            margin: 0 auto;
+            font-size: 0.78em;
+            line-height: 1.9;
+            color: rgba(204, 214, 246, 0.65);
+        }
 
         @media (max-width: 900px) {
-            .wk-intro { grid-template-columns: 1fr; gap: 18px; }
-            .wk-explorer { grid-template-columns: 1fr; }
-            .wk-tabs { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.13); }
-            .wk-tab { min-height: 96px; }
-            .wk-panel { min-height: 0; padding: 34px 26px; }
-            .wk-orbit { display: none; }
-            .ap-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px; }
-            .ap-track::before { display: none; }
+            .wk-intro {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .wk-explorer {
+                grid-template-columns: 1fr;
+            }
+            .wk-tabs {
+                border-right: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+            }
+            .wk-tab {
+                min-height: 96px;
+            }
+            .wk-panel {
+                min-height: 0;
+                padding: 34px 26px;
+            }
+            .wk-orbit {
+                display: none;
+            }
+            .ap-track {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 44px 28px;
+            }
+            .ap-track::before {
+                display: none;
+            }
         }
 
         @media (max-width: 600px) {
-            .ap-track { grid-template-columns: 1fr; }
+            .ap-track {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ===== 03/04 整屏区块 ===== */
@@ -115,20 +519,43 @@
 
         /* 矮屏压缩，保证一屏放得下 */
         @media (max-height: 860px) and (min-width: 901px) {
-            .wk-panel { min-height: 380px; padding: 30px 40px 26px; }
-            .wk-tab { min-height: 100px; padding: 16px 22px; }
-            .wk-intro { margin-bottom: 26px; }
-            .ap-track { margin-top: 44px; }
-            .pg-screen .page-title { padding-top: 90px !important; padding-bottom: 10px; }
+            .wk-panel {
+                min-height: 380px;
+                padding: 30px 40px 26px;
+            }
+            .wk-tab {
+                min-height: 100px;
+                padding: 16px 22px;
+            }
+            .wk-intro {
+                margin-bottom: 26px;
+            }
+            .ap-track {
+                margin-top: 44px;
+            }
+            .pg-screen .page-title {
+                padding-top: 90px !important;
+                padding-bottom: 10px;
+            }
         }
 
         @media (max-width: 900px) {
-            .pg-screen { min-height: 0; }
+            .pg-screen {
+                min-height: 0;
+            }
         }
 
         /* 下翻指示标 */
-        html { scroll-behavior: smooth; }
-        .pg-screen, #mission, #about-intro { position: relative; }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .pg-screen,
+        #mission,
+        #about-intro {
+            position: relative;
+        }
+
         .scroll-cue {
             position: absolute;
             left: 50%;
@@ -145,15 +572,33 @@
             text-decoration: none;
             transition: color 0.25s ease;
         }
-        .scroll-cue:hover { color: #5af9d7; }
-        .scroll-cue svg { animation: cueBounce 1.8s ease-in-out infinite; }
-        @keyframes cueBounce {
-            0%, 100% { transform: translateY(-2px); }
-            50% { transform: translateY(4px); }
+
+        .scroll-cue:hover {
+            color: #5af9d7;
         }
-        @media (max-width: 900px) { .scroll-cue { display: none; } }
+
+        .scroll-cue svg {
+            animation: cueBounce 1.8s ease-in-out infinite;
+        }
+
+        @keyframes cueBounce {
+            0%,
+            100% {
+                transform: translateY(-2px);
+            }
+            50% {
+                transform: translateY(4px);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .scroll-cue {
+                display: none;
+            }
+        }
     </style>
 </head>
+
 <body class="platforms-page inner-page">
     <div class="container">
         <header class="page-header home-header">
@@ -168,7 +613,15 @@
                 <a href="vision.html">Vision</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
-                <a href="../platforms.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+                <a href="../platforms.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="m5 8 6 6" />
+                        <path d="m4 14 6-6 2-3" />
+                        <path d="M2 5h12" />
+                        <path d="M7 2h1" />
+                        <path d="m22 22-5-10-5 10" />
+                        <path d="M14 18h6" /></svg><span>中文</span></a>
             </nav>
         </header>
 
@@ -176,170 +629,328 @@
         <div class="tooltip" id="global-tooltip"></div>
 
         <div class="pg-screen" id="sec03">
-        <!-- 四项核心能力 -->
-        <div class="wk-section">
-            <div class="wk-intro">
-                <h2>One shared goal,<br>four integrated <span class="wk-accent">core capabilities</span></h2>
-                <p>From scientific discovery to clinical translation, each workstream connects with and validates the others in support of innovative drug R&amp;D.</p>
-            </div>
-            <div class="wk-explorer">
-                <div class="wk-tabs">
-                    <button type="button" class="wk-tab is-active" aria-controls="wk-panel-0">
-                        <span class="wk-tab-num">01</span>
-                        <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-                        <span class="wk-tab-copy">
-                            <strong>Innovative Target Discovery & Validation</strong>
-                            <small>Target Discovery & Validation</small>
-                        </span>
-                        <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    </button>
-                    <button type="button" class="wk-tab" aria-controls="wk-panel-1">
-                        <span class="wk-tab-num">02</span>
-                        <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span>
-                        <span class="wk-tab-copy">
-                            <strong>AI-Assisted Drug Design</strong>
-                            <small>AI-Assisted Drug Design</small>
-                        </span>
-                        <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    </button>
-                    <button type="button" class="wk-tab" aria-controls="wk-panel-2">
-                        <span class="wk-tab-num">03</span>
-                        <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2h-2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
-                        <span class="wk-tab-copy">
-                            <strong>Organoid & Biological Evaluation</strong>
-                            <small>Organoid & Biological Evaluation</small>
-                        </span>
-                        <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    </button>
-                    <button type="button" class="wk-tab" aria-controls="wk-panel-3">
-                        <span class="wk-tab-num">04</span>
-                        <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
-                        <span class="wk-tab-copy">
-                            <strong>Clinical Translation & Global Collaboration</strong>
-                            <small>Translation & Global Collaboration</small>
-                        </span>
-                        <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
-                    </button>
+            <!-- 四项核心能力 -->
+            <div class="wk-section">
+                <div class="wk-intro">
+                    <h2>One shared goal,<br>four integrated <span class="wk-accent">core capabilities</span></h2>
+                    <p>From scientific discovery to clinical translation, each workstream connects with and validates the
+                        others in support of innovative drug R&amp;D.</p>
                 </div>
-                <div>
-                <article class="wk-panel" id="wk-panel-0">
-                    <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
-                    <p class="wk-kicker">Core Capability 01</p>
-                    <h3>Innovative Target Discovery & Validation</h3>
-                    <p class="wk-summary">Starting with resistance mechanisms to identify new scientific breakthroughs.</p>
-                    <p class="wk-desc">To address drug resistance in cancer, we integrate basic research, disease mechanisms and translational evidence into a systematic pathway from scientific hypothesis to target validation.</p>
-                    <ul class="wk-list">
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Research into resistance mechanisms and key signaling pathways</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Screening and biological validation of potential first-in-class targets</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Collaborative translational medicine and biomarker research</li>
-                    </ul>
-                    <div class="wk-tags">
-                            <span>Resistance Mechanisms</span>
-                            <span>Target Validation</span>
-                            <span>Translational Medicine</span>
+                <div class="wk-explorer">
+                    <div class="wk-tabs">
+                        <button type="button" class="wk-tab is-active" aria-controls="wk-panel-0">
+                            <span class="wk-tab-num">01</span>
+                            <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11"
+                                        r="8" />
+                                    <path d="m21 21-4.3-4.3" /></svg></span>
+                            <span class="wk-tab-copy">
+                                <strong>Innovative Target Discovery & Validation</strong>
+                                <small>Target Discovery & Validation</small>
+                            </span>
+                            <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"
+                                    /></svg></span>
+                        </button>
+                        <button type="button" class="wk-tab" aria-controls="wk-panel-1">
+                            <span class="wk-tab-num">02</span>
+                            <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="4" width="16"
+                                        height="16" rx="2" />
+                                    <rect x="9" y="9" width="6" height="6" />
+                                    <line x1="9" y1="1" x2="9" y2="4" />
+                                    <line x1="15" y1="1" x2="15" y2="4" />
+                                    <line x1="9" y1="20" x2="9" y2="23" />
+                                    <line x1="15" y1="20" x2="15" y2="23" />
+                                    <line x1="20" y1="9" x2="23" y2="9" />
+                                    <line x1="20" y1="14" x2="23" y2="14" />
+                                    <line x1="1" y1="9" x2="4" y2="9" />
+                                    <line x1="1" y1="14" x2="4" y2="14" /></svg></span>
+                            <span class="wk-tab-copy">
+                                <strong>AI-Assisted Drug Design</strong>
+                                <small>AI-Assisted Drug Design</small>
+                            </span>
+                            <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"
+                                    /></svg></span>
+                        </button>
+                        <button type="button" class="wk-tab" aria-controls="wk-panel-2">
+                            <span class="wk-tab-num">03</span>
+                            <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 18h8" />
+                                    <path d="M3 22h18" />
+                                    <path d="M14 22a7 7 0 1 0 0-14h-1" />
+                                    <path d="M9 14h2" />
+                                    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2h-2Z" />
+                                    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></span>
+                            <span class="wk-tab-copy">
+                                <strong>Organoid & Biological Evaluation</strong>
+                                <small>Organoid & Biological Evaluation</small>
+                            </span>
+                            <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"
+                                    /></svg></span>
+                        </button>
+                        <button type="button" class="wk-tab" aria-controls="wk-panel-3">
+                            <span class="wk-tab-num">04</span>
+                            <span class="wk-tab-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="16" y="16" width="6"
+                                        height="6" rx="1" />
+                                    <rect x="2" y="16" width="6" height="6" rx="1" />
+                                    <rect x="9" y="2" width="6" height="6" rx="1" />
+                                    <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+                                    <path d="M12 12V8" /></svg></span>
+                            <span class="wk-tab-copy">
+                                <strong>Clinical Translation & Global Collaboration</strong>
+                                <small>Translation & Global Collaboration</small>
+                            </span>
+                            <span class="wk-tab-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"
+                                    /></svg></span>
+                        </button>
                     </div>
-                </article>
-                <article class="wk-panel" id="wk-panel-1" hidden>
-                    <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
-                    <p class="wk-kicker">Core Capability 02</p>
-                    <h3>AI-Assisted Drug Design</h3>
-                    <p class="wk-summary">Creating an efficient R&amp;D loop across data, algorithms and experiments.</p>
-                    <p class="wk-desc">AI is embedded in molecular design through multidimensional analysis, virtual screening and experimental feedback, supporting more precise prioritization and molecular optimization.</p>
-                    <ul class="wk-list">
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Multidimensional R&amp;D data integration and virtual screening</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Molecular generation, optimization and developability assessment</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>An iterative loop of computational prediction and experimental validation</li>
-                    </ul>
-                    <div class="wk-tags">
-                            <span>Virtual Screening</span>
-                            <span>Molecular Optimization</span>
-                            <span>Data-Driven R&amp;D</span>
+                    <div>
+                        <article class="wk-panel" id="wk-panel-0">
+                            <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg
+                                    width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <path d="m21 21-4.3-4.3" /></svg></div>
+                            <p class="wk-kicker">Core Capability 01</p>
+                            <h3>Innovative Target Discovery & Validation</h3>
+                            <p class="wk-summary">Starting with resistance mechanisms to identify new scientific breakthroughs.</p>
+                            <p class="wk-desc">To address drug resistance in cancer, we integrate basic research, disease
+                                mechanisms and translational evidence into a systematic pathway from scientific hypothesis
+                                to target validation.</p>
+                            <ul class="wk-list">
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Research into resistance mechanisms and key signaling pathways</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Screening and biological validation of potential first-in-class
+                                    targets</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Collaborative translational medicine and biomarker research</li>
+                            </ul>
+                            <div class="wk-tags">
+                                <span>Resistance Mechanisms</span>
+                                <span>Target Validation</span>
+                                <span>Translational Medicine</span>
+                            </div>
+                        </article>
+                        <article class="wk-panel" id="wk-panel-1" hidden>
+                            <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg
+                                    width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"
+                                    />
+                                    <rect x="9" y="9" width="6" height="6" />
+                                    <line x1="9" y1="1" x2="9" y2="4" />
+                                    <line x1="15" y1="1" x2="15" y2="4" />
+                                    <line x1="9" y1="20" x2="9" y2="23" />
+                                    <line x1="15" y1="20" x2="15" y2="23" />
+                                    <line x1="20" y1="9" x2="23" y2="9" />
+                                    <line x1="20" y1="14" x2="23" y2="14" />
+                                    <line x1="1" y1="9" x2="4" y2="9" />
+                                    <line x1="1" y1="14" x2="4" y2="14" /></svg></div>
+                            <p class="wk-kicker">Core Capability 02</p>
+                            <h3>AI-Assisted Drug Design</h3>
+                            <p class="wk-summary">Creating an efficient R&amp;D loop across data, algorithms and experiments.</p>
+                            <p class="wk-desc">AI is embedded in molecular design through multidimensional analysis, virtual
+                                screening and experimental feedback, supporting more precise prioritization and molecular
+                                optimization.</p>
+                            <ul class="wk-list">
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Multidimensional R&amp;D data integration and virtual screening</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Molecular generation, optimization and developability assessment</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>An iterative loop of computational prediction and experimental validation</li>
+                            </ul>
+                            <div class="wk-tags">
+                                <span>Virtual Screening</span>
+                                <span>Molecular Optimization</span>
+                                <span>Data-Driven R&amp;D</span>
+                            </div>
+                        </article>
+                        <article class="wk-panel" id="wk-panel-2" hidden>
+                            <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg
+                                    width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 18h8" />
+                                    <path d="M3 22h18" />
+                                    <path d="M14 22a7 7 0 1 0 0-14h-1" />
+                                    <path d="M9 14h2" />
+                                    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2h-2Z" />
+                                    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg></div>
+                            <p class="wk-kicker">Core Capability 03</p>
+                            <h3>Organoid & Biological Evaluation</h3>
+                            <p class="wk-summary">Improving the quality of R&amp;D evidence with disease-relevant models.</p>
+                            <p class="wk-desc">Organoid models, high-content imaging and automated experimental platforms
+                                support efficacy and resistance evaluation of candidate molecules, providing richer biological
+                                evidence for R&amp;D decisions.</p>
+                            <ul class="wk-list">
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Organoid model development, culture and quality evaluation</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Efficacy, resistance and combination studies</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>High-content imaging and multidimensional experimental analysis</li>
+                            </ul>
+                            <div class="wk-tags">
+                                <span>Organoid Models</span>
+                                <span>High-Content Imaging</span>
+                                <span>Efficacy Evaluation</span>
+                            </div>
+                        </article>
+                        <article class="wk-panel" id="wk-panel-3" hidden>
+                            <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg
+                                    width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="16" y="16" width="6" height="6" rx="1"
+                                    />
+                                    <rect x="2" y="16" width="6" height="6" rx="1" />
+                                    <rect x="9" y="2" width="6" height="6" rx="1" />
+                                    <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+                                    <path d="M12 12V8" /></svg></div>
+                            <p class="wk-kicker">Core Capability 04</p>
+                            <h3>Clinical Translation & Global Collaboration</h3>
+                            <p class="wk-summary">Connecting research, clinical and industry resources to advance innovation.</p>
+                            <p class="wk-desc">With clinical value at the center, we coordinate preclinical research, regulatory
+                                preparation and global collaboration to advance promising discoveries toward the clinic and
+                                patients.</p>
+                            <ul class="wk-list">
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Integrated evaluation and optimization of candidate molecules</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Coordination of preclinical research and regulatory preparation</li>
+                                <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"
+                                            /></svg></span>Global R&amp;D collaboration and clinical translation</li>
+                            </ul>
+                            <div class="wk-tags">
+                                <span>Drug Candidates</span>
+                                <span>Preclinical Research</span>
+                                <span>Global Collaboration</span>
+                            </div>
+                        </article>
                     </div>
-                </article>
-                <article class="wk-panel" id="wk-panel-2" hidden>
-                    <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2h-2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></div>
-                    <p class="wk-kicker">Core Capability 03</p>
-                    <h3>Organoid & Biological Evaluation</h3>
-                    <p class="wk-summary">Improving the quality of R&amp;D evidence with disease-relevant models.</p>
-                    <p class="wk-desc">Organoid models, high-content imaging and automated experimental platforms support efficacy and resistance evaluation of candidate molecules, providing richer biological evidence for R&amp;D decisions.</p>
-                    <ul class="wk-list">
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Organoid model development, culture and quality evaluation</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Efficacy, resistance and combination studies</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>High-content imaging and multidimensional experimental analysis</li>
-                    </ul>
-                    <div class="wk-tags">
-                            <span>Organoid Models</span>
-                            <span>High-Content Imaging</span>
-                            <span>Efficacy Evaluation</span>
-                    </div>
-                </article>
-                <article class="wk-panel" id="wk-panel-3" hidden>
-                    <div class="wk-orbit" aria-hidden="true"><span class="d1"></span><span class="d2"></span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
-                    <p class="wk-kicker">Core Capability 04</p>
-                    <h3>Clinical Translation & Global Collaboration</h3>
-                    <p class="wk-summary">Connecting research, clinical and industry resources to advance innovation.</p>
-                    <p class="wk-desc">With clinical value at the center, we coordinate preclinical research, regulatory preparation and global collaboration to advance promising discoveries toward the clinic and patients.</p>
-                    <ul class="wk-list">
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Integrated evaluation and optimization of candidate molecules</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Coordination of preclinical research and regulatory preparation</li>
-                            <li><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Global R&amp;D collaboration and clinical translation</li>
-                    </ul>
-                    <div class="wk-tags">
-                            <span>Drug Candidates</span>
-                            <span>Preclinical Research</span>
-                            <span>Global Collaboration</span>
-                    </div>
-                </article>
                 </div>
-            </div>
-        </div>            <a class="scroll-cue" href="#sec04" aria-label="SCROLL">
+            </div> <a class="scroll-cue" href="#sec04" aria-label="SCROLL">
                 <span>SCROLL</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" /></svg>
             </a>
 
         </div>
 
         <div class="pg-screen" id="sec04">
-        <!-- 研发路径 -->
-        <div class="ap-section">
-            <div class="ap-heading">
-                <h2>AI-Driven, Integrated Computational &amp; Experimental Iteration</h2>
-                <p>From scientific questions to candidate molecules, computation and experiments validate each other while discovery connects with translation.</p>
-                <div class="ap-loop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.7-2.7L3 16"/><path d="M3 21v-5h5"/></svg>Computational Prediction → Experimental Validation → Data Feedback → Continuous Optimization</div>
-            </div>
-            <div class="ap-track">
+            <!-- 研发路径 -->
+            <div class="ap-section">
+                <div class="ap-heading">
+                    <h2>AI-Driven, Integrated Computational &amp; Experimental Iteration</h2>
+                    <p>From scientific questions to candidate molecules, computation and experiments validate each other
+                        while discovery connects with translation.</p>
+                    <div class="ap-loop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.7 2.7L21 8"
+                            />
+                            <path d="M21 3v5h-5" />
+                            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.7-2.7L3 16" />
+                            <path d="M3 21v-5h5" /></svg>Computational Prediction → Experimental Validation → Data Feedback → Continuous Optimization</div>
+                </div>
+                <div class="ap-track">
                     <div class="ap-step">
-                        <div class="ap-marker"><span>01</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+                        <div class="ap-marker"><span>01</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle
+                                    cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" /></svg></div>
                         <p class="ap-label">DISCOVER</p>
                         <h3>Mechanisms & Targets</h3>
                         <div class="ap-line"></div>
                         <p class="ap-desc">Identify resistance mechanisms and innovative targets with clinical relevance.</p>
                     </div>
                     <div class="ap-step">
-                        <div class="ap-marker"><span>02</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+                        <div class="ap-marker"><span>02</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect
+                                    x="4" y="4" width="16" height="16" rx="2" />
+                                <rect x="9" y="9" width="6" height="6" />
+                                <line x1="9" y1="1" x2="9" y2="4" />
+                                <line x1="15" y1="1" x2="15" y2="4" />
+                                <line x1="9" y1="20" x2="9" y2="23" />
+                                <line x1="15" y1="20" x2="15" y2="23" />
+                                <line x1="20" y1="9" x2="23" y2="9" />
+                                <line x1="20" y1="14" x2="23" y2="14" />
+                                <line x1="1" y1="9" x2="4" y2="9" />
+                                <line x1="1" y1="14" x2="4" y2="14" /></svg></div>
                         <p class="ap-label">DESIGN</p>
                         <h3>AI Precision Design</h3>
                         <div class="ap-line"></div>
                         <p class="ap-desc">Use computational predictions to support molecular design, screening and prioritization.</p>
                     </div>
                     <div class="ap-step">
-                        <div class="ap-marker"><span>03</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14.2 10.4a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div>
+                        <div class="ap-marker"><span>03</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14.2 10.4a2 2 0 0 1-.2-.9V2"
+                                />
+                                <path d="M8.5 2h7" />
+                                <path d="M7 16h10" /></svg></div>
                         <p class="ap-label">VALIDATE</p>
                         <h3>Organoid Evaluation</h3>
                         <div class="ap-line"></div>
                         <p class="ap-desc">Validate key scientific hypotheses through organoids and multidimensional experiments.</p>
                     </div>
                     <div class="ap-step">
-                        <div class="ap-marker"><span>04</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div>
+                        <div class="ap-marker"><span>04</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 7h10v10" />
+                                <path d="M7 17 17 7" /></svg></div>
                         <p class="ap-label">TRANSLATE</p>
                         <h3>Candidate Advancement</h3>
                         <div class="ap-line"></div>
                         <p class="ap-desc">Integrate preclinical research and global collaboration for clinical translation.</p>
                     </div>
-            </div>
-        </div>            <a class="scroll-cue" href="#platform-main" aria-label="SCROLL">
+                </div>
+            </div> <a class="scroll-cue" href="#platform-main" aria-label="SCROLL">
                 <span>SCROLL</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" /></svg>
             </a>
 
         </div>
@@ -374,324 +985,329 @@
         <div class="workflow-wrapper">
             <div class="workflow">
                 <!-- Phase 1: Target Identification -->
-            <div class="phase phase-1">
-                <div class="phase-header">
-                    <span class="phase-number">01</span>
-                    <div>🎯</div>
-                    <div>Target Discovery &amp; Validation</div>
-                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Target Discovery</div>
-                </div>
-                <div class="phase-content">
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🗄️</div>
-                            <div class="step-title">Database Resources</div>
-                            <div class="step-desc">Multi-omics Databases<br>Integrated multi-omics data resources</div>
-                            <span class="tools-badge">Data Platform</span>
-                        </div>
-
+                <div class="phase phase-1">
+                    <div class="phase-header">
+                        <span class="phase-number">01</span>
+                        <div>🎯</div>
+                        <div>Target Discovery &amp; Validation</div>
+                        <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Target Discovery</div>
                     </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🧬</div>
-                            <div class="step-title">Target Screening — Forward</div>
-                            <div class="step-desc">Input: gene + cancer type<br>Output: survival analysis (OS/DFS) for the gene</div>
-                            <span class="tools-badge">Survival Analysis</span>
+                    <div class="phase-content">
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🗄️</div>
+                                <div class="step-title">Database Resources</div>
+                                <div class="step-desc">Multi-omics Databases<br>Integrated multi-omics data resources</div>
+                                <span class="tools-badge">Data Platform</span>
+                            </div>
+
                         </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🧬</div>
+                                <div class="step-title">Target Screening — Forward</div>
+                                <div class="step-desc">Input: gene + cancer type<br>Output: survival analysis (OS/DFS) for
+                                    the gene</div>
+                                <span class="tools-badge">Survival Analysis</span>
+                            </div>
 
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">📊</div>
-                            <div class="step-title">Target Screening — Reverse</div>
-                            <div class="step-desc">Input: cancer type, OS/PFS, cutoff<br>Output: genes/targets linked to the survival trait</div>
-                            <span class="tools-badge">Association Analysis</span>
                         </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">📊</div>
+                                <div class="step-title">Target Screening — Reverse</div>
+                                <div class="step-desc">Input: cancer type, OS/PFS, cutoff<br>Output: genes/targets linked
+                                    to the survival trait</div>
+                                <span class="tools-badge">Association Analysis</span>
+                            </div>
 
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">💎</div>
-                            <div class="step-title">Underexplored Target Mining</div>
-                            <div class="step-desc">Underexplored Target Mining<br>High-potential targets with low research coverage</div>
-                            <span class="tools-badge">Data Mining</span>
                         </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">💎</div>
+                                <div class="step-title">Underexplored Target Mining</div>
+                                <div class="step-desc">Underexplored Target Mining<br>High-potential targets with low research
+                                    coverage</div>
+                                <span class="tools-badge">Data Mining</span>
+                            </div>
 
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🧩</div>
-                            <div class="step-title">Homologous Protein Clustering</div>
-                            <div class="step-desc">Homologous Protein Clustering<br>Clustering by sequence/structural homology</div>
-                            <span class="tools-badge">Sequence Analysis</span>
                         </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🧩</div>
+                                <div class="step-title">Homologous Protein Clustering</div>
+                                <div class="step-desc">Homologous Protein Clustering<br>Clustering by sequence/structural
+                                    homology</div>
+                                <span class="tools-badge">Sequence Analysis</span>
+                            </div>
 
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🔮</div>
-                            <div class="step-title">In Silico Validation</div>
-                            <div class="step-desc">In Silico Validation<br>Computation-based target function validation</div>
-                            <span class="tools-badge">Computational Prediction</span>
                         </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🔮</div>
+                                <div class="step-title">In Silico Validation</div>
+                                <div class="step-desc">In Silico Validation<br>Computation-based target function validation</div>
+                                <span class="tools-badge">Computational Prediction</span>
+                            </div>
 
-                    </div>
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">✅</div>
-                            <div class="step-title">Target Validation</div>
-                            <div class="step-desc">Target Validation<br>Confirming functional relevance of targets</div>
-                            <span class="tools-badge">Functional Validation</span>
                         </div>
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">✅</div>
+                                <div class="step-title">Target Validation</div>
+                                <div class="step-desc">Target Validation<br>Confirming functional relevance of targets</div>
+                                <span class="tools-badge">Functional Validation</span>
+                            </div>
 
-                    </div>
-                </div>
-            </div>
-
-            <div class="arrow-down">⬇</div>
-
-            <!-- Phase 2: Hit Discovery -->
-            <div class="phase phase-2">
-                <div class="phase-header">
-                    <span class="phase-number">02</span>
-                    <div>💊</div>
-                    <div>Hit Discovery</div>
-                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Hit Discovery</div>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-subhead">Structure Preparation <span>Structure Preparation</span></div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🧊</div>
-                            <div class="step-title">Target Protein Preparation</div>
-                            <div class="step-desc">Target Preparation<br>Structure acquisition and optimization</div>
-                            <span class="tools-badge">Structural Biology</span>
                         </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🧲</div>
-                            <div class="step-title">Binding Site Detection</div>
-                            <div class="step-desc">Binding Site Detection<br>Active site analysis and definition</div>
-                            <span class="tools-badge">Structural Analysis</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🕳️</div>
-                            <div class="step-title">Druggable Pocket Analysis</div>
-                            <div class="step-desc">Druggable Pocket<br>Allosteric pockets · PPI interface hotspots</div>
-                            <span class="tools-badge">Pocket Analysis</span>
-                        </div>
-
-                    </div>
-
-                    <div class="phase-subhead">Hit Stage <span>AI Generation &amp; Screening · Hit Generation</span></div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🤖</div>
-                            <div class="step-title">AI Molecular Generation</div>
-                            <div class="step-desc">Generative AI<br>De novo candidate molecule generation</div>
-                            <span class="tools-badge">Molecule Generation</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">📦</div>
-                            <div class="step-title">Ligand Library Preparation</div>
-                            <div class="step-desc">Ligand Preparation<br>Compound library construction and processing</div>
-                            <span class="tools-badge">Cheminformatics</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🛒</div>
-                            <div class="step-title">Commercial Library Matching</div>
-                            <div class="step-desc">Commercial Library<br>In-stock matching against vendor libraries</div>
-                            <span class="tools-badge">In-Stock Matching</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">⚡</div>
-                            <div class="step-title">High-Throughput Virtual Screening</div>
-                            <div class="step-desc">HTVS / Docking<br>Large-scale molecular docking</div>
-                            <span class="tools-badge">Virtual Screening</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🔗</div>
-                            <div class="step-title">Molecular Docking</div>
-                            <div class="step-desc">Molecular Docking<br>Protein-ligand interaction prediction</div>
-                            <span class="tools-badge">Docking</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🎚️</div>
-                            <div class="step-title">Scoring, Ranking &amp; Filtering</div>
-                            <div class="step-desc">Scoring &amp; Ranking<br>Binding affinity evaluation</div>
-                            <span class="tools-badge">Scoring Functions</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">⚗️</div>
-                            <div class="step-title">Synthetic Accessibility</div>
-                            <div class="step-desc">Synthetic Accessibility<br>SA Score · retrosynthetic feasibility analysis</div>
-                            <span class="tools-badge">Synthesizability</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">📜</div>
-                            <div class="step-title">Patent Coverage Analysis</div>
-                            <div class="step-desc">Patent Coverage<br>FTO (freedom-to-operate) analysis</div>
-                            <span class="tools-badge">Patent Analysis</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">📋</div>
-                            <div class="step-title">SAR Table</div>
-                            <div class="step-desc">SAR Table<br>Structure-activity relationship summary</div>
-                            <span class="tools-badge">SAR Analysis</span>
-                        </div>
-
-                    </div>
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">🧪</div>
-                            <div class="step-title">High-Throughput Screening</div>
-                            <div class="step-desc">HTS<br>Large-scale compound activity testing</div>
-                            <span class="tools-badge">Experimental Screening</span>
-                        </div>
-
-                    </div>
-
-                    <div class="phase-subhead">Lead Stage <span>Lead Optimization</span></div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🛡️</div>
-                            <div class="step-title">ADMET-Tox</div>
-                            <div class="step-desc">ADMET-Tox Prediction<br>Developability and toxicity prediction</div>
-                            <span class="tools-badge">Developability</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🧭</div>
-                            <div class="step-title">Optimization Strategy</div>
-                            <div class="step-desc">Optimization Strategy<br>SAR-guided next-round optimization plan</div>
-                            <span class="tools-badge">Lead Optimization</span>
-                        </div>
-
-                    </div>
-
-                    <div class="phase-subhead">CMC Stage <span>Process Development · CMC</span></div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">💠</div>
-                            <div class="step-title">Crystal Form Prediction</div>
-                            <div class="step-desc">Crystal Form Prediction<br>Polymorph screening and stability prediction</div>
-                            <span class="tools-badge">CMC</span>
-                        </div>
-
-                    </div>
-                    <div class="step dry">
-                        <div class="step-content">
-                            <div class="step-icon">🏭</div>
-                            <div class="step-title">Formulation &amp; Process</div>
-                            <div class="step-desc">Formulation &amp; Process<br>Formulation and process development</div>
-                            <span class="tools-badge">CMC</span>
-                        </div>
-
-                    </div>
-
-                    <div class="phase-feedback">↩ ADMET and SAR results feed back as constraints for the next generation round</div>
-                </div>
-            </div>
-
-            <div class="arrow-down">⬇</div>
-
-            <!-- Phase 3: Preclinical -->
-            <div class="phase phase-3">
-                <div class="phase-header">
-                    <span class="phase-number">03</span>
-                    <div>🐭</div>
-                    <div>Preclinical Research</div>
-                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Preclinical</div>
-                </div>
-                <div class="phase-content">
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">🎯</div>
-                            <div class="step-title">Target Engagement</div>
-                            <div class="step-desc">Target Engagement<br>Target binding validation</div>
-                            <span class="tools-badge">Target Validation</span>
-                        </div>
-
-                    </div>
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">🧫</div>
-                            <div class="step-title">In Vitro Assays</div>
-                            <div class="step-desc">In Vitro Assays<br>Cellular and enzymatic activity</div>
-                            <span class="tools-badge">Biochemical Assays</span>
-                        </div>
-
-                    </div>
-                    <div class="step hybrid">
-                        <div class="step-content">
-                            <div class="step-icon">🫧</div>
-                            <div class="step-title">Organoid Efficacy Validation</div>
-                            <div class="step-desc">Organoid Platform<br>3D culture model validation</div>
-                            <span class="tools-badge">Organoids</span>
-                        </div>
-
-                    </div>
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">🐀</div>
-                            <div class="step-title">In Vivo Efficacy</div>
-                            <div class="step-desc">In Vivo Efficacy<br>Animal model validation</div>
-                            <span class="tools-badge">Animal Studies</span>
-                        </div>
-
-                    </div>
-                    <div class="step hybrid">
-                        <div class="step-content">
-                            <div class="step-icon">⚠️</div>
-                            <div class="step-title">Toxicology Assessment</div>
-                            <div class="step-desc">Toxicology<br>Safety evaluation</div>
-                            <span class="tools-badge">Safety Evaluation</span>
-                        </div>
-
-                    </div>
-                    <div class="step wet">
-                        <div class="step-content">
-                            <div class="step-icon">💉</div>
-                            <div class="step-title">Pharmacokinetics</div>
-                            <div class="step-desc">PK Studies<br>In vivo ADME characterization</div>
-                            <span class="tools-badge">DMPK</span>
-                        </div>
-
                     </div>
                 </div>
-            </div><!-- .phase-3 -->
-        </div><!-- .workflow -->
+
+                <div class="arrow-down">⬇</div>
+
+                <!-- Phase 2: Hit Discovery -->
+                <div class="phase phase-2">
+                    <div class="phase-header">
+                        <span class="phase-number">02</span>
+                        <div>💊</div>
+                        <div>Hit Discovery</div>
+                        <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Hit Discovery</div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-subhead">Structure Preparation <span>Structure Preparation</span></div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🧊</div>
+                                <div class="step-title">Target Protein Preparation</div>
+                                <div class="step-desc">Target Preparation<br>Structure acquisition and optimization</div>
+                                <span class="tools-badge">Structural Biology</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🧲</div>
+                                <div class="step-title">Binding Site Detection</div>
+                                <div class="step-desc">Binding Site Detection<br>Active site analysis and definition</div>
+                                <span class="tools-badge">Structural Analysis</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🕳️</div>
+                                <div class="step-title">Druggable Pocket Analysis</div>
+                                <div class="step-desc">Druggable Pocket<br>Allosteric pockets · PPI interface hotspots</div>
+                                <span class="tools-badge">Pocket Analysis</span>
+                            </div>
+
+                        </div>
+
+                        <div class="phase-subhead">Hit Stage <span>AI Generation &amp; Screening · Hit Generation</span></div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🤖</div>
+                                <div class="step-title">AI Molecular Generation</div>
+                                <div class="step-desc">Generative AI<br>De novo candidate molecule generation</div>
+                                <span class="tools-badge">Molecule Generation</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">📦</div>
+                                <div class="step-title">Ligand Library Preparation</div>
+                                <div class="step-desc">Ligand Preparation<br>Compound library construction and processing</div>
+                                <span class="tools-badge">Cheminformatics</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🛒</div>
+                                <div class="step-title">Commercial Library Matching</div>
+                                <div class="step-desc">Commercial Library<br>In-stock matching against vendor libraries</div>
+                                <span class="tools-badge">In-Stock Matching</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">⚡</div>
+                                <div class="step-title">High-Throughput Virtual Screening</div>
+                                <div class="step-desc">HTVS / Docking<br>Large-scale molecular docking</div>
+                                <span class="tools-badge">Virtual Screening</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🔗</div>
+                                <div class="step-title">Molecular Docking</div>
+                                <div class="step-desc">Molecular Docking<br>Protein-ligand interaction prediction</div>
+                                <span class="tools-badge">Docking</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🎚️</div>
+                                <div class="step-title">Scoring, Ranking &amp; Filtering</div>
+                                <div class="step-desc">Scoring &amp; Ranking<br>Binding affinity evaluation</div>
+                                <span class="tools-badge">Scoring Functions</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">⚗️</div>
+                                <div class="step-title">Synthetic Accessibility</div>
+                                <div class="step-desc">Synthetic Accessibility<br>SA Score · retrosynthetic feasibility analysis</div>
+                                <span class="tools-badge">Synthesizability</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">📜</div>
+                                <div class="step-title">Patent Coverage Analysis</div>
+                                <div class="step-desc">Patent Coverage<br>FTO (freedom-to-operate) analysis</div>
+                                <span class="tools-badge">Patent Analysis</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">📋</div>
+                                <div class="step-title">SAR Table</div>
+                                <div class="step-desc">SAR Table<br>Structure-activity relationship summary</div>
+                                <span class="tools-badge">SAR Analysis</span>
+                            </div>
+
+                        </div>
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">🧪</div>
+                                <div class="step-title">High-Throughput Screening</div>
+                                <div class="step-desc">HTS<br>Large-scale compound activity testing</div>
+                                <span class="tools-badge">Experimental Screening</span>
+                            </div>
+
+                        </div>
+
+                        <div class="phase-subhead">Lead Stage <span>Lead Optimization</span></div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🛡️</div>
+                                <div class="step-title">ADMET-Tox</div>
+                                <div class="step-desc">ADMET-Tox Prediction<br>Developability and toxicity prediction</div>
+                                <span class="tools-badge">Developability</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🧭</div>
+                                <div class="step-title">Optimization Strategy</div>
+                                <div class="step-desc">Optimization Strategy<br>SAR-guided next-round optimization plan</div>
+                                <span class="tools-badge">Lead Optimization</span>
+                            </div>
+
+                        </div>
+
+                        <div class="phase-subhead">CMC Stage <span>Process Development · CMC</span></div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">💠</div>
+                                <div class="step-title">Crystal Form Prediction</div>
+                                <div class="step-desc">Crystal Form Prediction<br>Polymorph screening and stability prediction</div>
+                                <span class="tools-badge">CMC</span>
+                            </div>
+
+                        </div>
+                        <div class="step dry">
+                            <div class="step-content">
+                                <div class="step-icon">🏭</div>
+                                <div class="step-title">Formulation &amp; Process</div>
+                                <div class="step-desc">Formulation &amp; Process<br>Formulation and process development</div>
+                                <span class="tools-badge">CMC</span>
+                            </div>
+
+                        </div>
+
+                        <div class="phase-feedback">↩ ADMET and SAR results feed back as constraints for the next generation
+                            round</div>
+                    </div>
+                </div>
+
+                <div class="arrow-down">⬇</div>
+
+                <!-- Phase 3: Preclinical -->
+                <div class="phase phase-3">
+                    <div class="phase-header">
+                        <span class="phase-number">03</span>
+                        <div>🐭</div>
+                        <div>Preclinical Research</div>
+                        <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Preclinical</div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">🎯</div>
+                                <div class="step-title">Target Engagement</div>
+                                <div class="step-desc">Target Engagement<br>Target binding validation</div>
+                                <span class="tools-badge">Target Validation</span>
+                            </div>
+
+                        </div>
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">🧫</div>
+                                <div class="step-title">In Vitro Assays</div>
+                                <div class="step-desc">In Vitro Assays<br>Cellular and enzymatic activity</div>
+                                <span class="tools-badge">Biochemical Assays</span>
+                            </div>
+
+                        </div>
+                        <div class="step hybrid">
+                            <div class="step-content">
+                                <div class="step-icon">🫧</div>
+                                <div class="step-title">Organoid Efficacy Validation</div>
+                                <div class="step-desc">Organoid Platform<br>3D culture model validation</div>
+                                <span class="tools-badge">Organoids</span>
+                            </div>
+
+                        </div>
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">🐀</div>
+                                <div class="step-title">In Vivo Efficacy</div>
+                                <div class="step-desc">In Vivo Efficacy<br>Animal model validation</div>
+                                <span class="tools-badge">Animal Studies</span>
+                            </div>
+
+                        </div>
+                        <div class="step hybrid">
+                            <div class="step-content">
+                                <div class="step-icon">⚠️</div>
+                                <div class="step-title">Toxicology Assessment</div>
+                                <div class="step-desc">Toxicology<br>Safety evaluation</div>
+                                <span class="tools-badge">Safety Evaluation</span>
+                            </div>
+
+                        </div>
+                        <div class="step wet">
+                            <div class="step-content">
+                                <div class="step-icon">💉</div>
+                                <div class="step-title">Pharmacokinetics</div>
+                                <div class="step-desc">PK Studies<br>In vivo ADME characterization</div>
+                                <span class="tools-badge">DMPK</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div><!-- .phase-3 -->
+            </div><!-- .workflow -->
 
             <!-- Therapeutic pipeline bar -->
             <div class="drug-track" data-link="pipeline.html">
@@ -747,110 +1363,112 @@
                     <span>📧</span> Contact Us
                 </a>
             </div>
-            <div class="footer-tip">This page showcases platform capabilities; online analysis tools run on a separate R&amp;D platform</div>
+            <div class="footer-tip">This page showcases platform capabilities; online analysis tools run on a separate R&amp;D
+                platform</div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
 
     <script>
-    // 核心能力 Tab 切换
-    (function () {
-        var tabs = document.querySelectorAll('.wk-tab');
-        var panels = document.querySelectorAll('.wk-panel');
-        tabs.forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                tabs.forEach(function (t) { t.classList.remove('is-active'); });
-                tab.classList.add('is-active');
-                panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+        // 核心能力 Tab 切换
+        (function () {
+            var tabs = document.querySelectorAll('.wk-tab');
+            var panels = document.querySelectorAll('.wk-panel');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(function (t) { t.classList.remove('is-active'); });
+                    tab.classList.add('is-active');
+                    panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+                });
             });
-        });
-    })();
+        })();
     </script>
 
     <script>
-    // 整屏平滑翻页：03 → 04 → 研发平台流程；进入流程后恢复自由滚动
-    (function () {
-        var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-            || location.search.indexOf('rec=1') !== -1;
-        if (REDUCED) return;
+        // 整屏平滑翻页：03 → 04 → 研发平台流程；进入流程后恢复自由滚动
+        (function () {
+            var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+                || location.search.indexOf('rec=1') !== -1;
+            if (REDUCED) return;
 
-        var stops = [
-            { el: document.getElementById('sec03'), offset: 0 },
-            { el: document.getElementById('sec04'), offset: 0 },
-            { el: document.querySelector('.page-title'), offset: 0 }
-        ];
-        if (!stops[0].el || !stops[1].el || !stops[2].el) return;
+            var stops = [
+                { el: document.getElementById('sec03'), offset: 0 },
+                { el: document.getElementById('sec04'), offset: 0 },
+                { el: document.querySelector('.page-title'), offset: 0 }
+            ];
+            if (!stops[0].el || !stops[1].el || !stops[2].el) return;
 
-        var animating = false;
+            var animating = false;
 
-        function enabled() {
-            return window.innerWidth > 900 && window.innerHeight >= 700;
-        }
-
-        function tops() {
-            return stops.map(function (s) {
-                return s.el.getBoundingClientRect().top + window.scrollY - s.offset;
-            });
-        }
-
-        window.addEventListener('wheel', function (e) {
-            if (!enabled()) return;
-            if (animating) { e.preventDefault(); return; }
-            if (Math.abs(e.deltaY) < 8) return;
-
-            var y = window.scrollY, ts = tops(), i, target = -1;
-
-            if (e.deltaY > 0) {
-                if (y >= ts[2] - 40) return; // 已进入流程区，自由滚动
-                for (i = 0; i < ts.length; i++) {
-                    if (ts[i] > y + 40) { target = ts[i]; break; }
-                }
-            } else {
-                if (y > ts[2] + 40) return; // 流程区内部，自由滚动
-                for (i = ts.length - 1; i >= 0; i--) {
-                    if (ts[i] < y - 40) { target = ts[i]; break; }
-                }
+            function enabled() {
+                return window.innerWidth > 900 && window.innerHeight >= 700;
             }
-            if (target < 0) return;
 
-            e.preventDefault();
-            animating = true;
-            window.scrollTo({ top: target, behavior: 'smooth' });
-            setTimeout(function () { animating = false; }, 900);
-        }, { passive: false });
-    })();
+            function tops() {
+                return stops.map(function (s) {
+                    return s.el.getBoundingClientRect().top + window.scrollY - s.offset;
+                });
+            }
+
+            window.addEventListener('wheel', function (e) {
+                if (!enabled()) return;
+                if (animating) { e.preventDefault(); return; }
+                if (Math.abs(e.deltaY) < 8) return;
+
+                var y = window.scrollY, ts = tops(), i, target = -1;
+
+                if (e.deltaY > 0) {
+                    if (y >= ts[2] - 40) return; // 已进入流程区，自由滚动
+                    for (i = 0; i < ts.length; i++) {
+                        if (ts[i] > y + 40) { target = ts[i]; break; }
+                    }
+                } else {
+                    if (y > ts[2] + 40) return; // 流程区内部，自由滚动
+                    for (i = ts.length - 1; i >= 0; i--) {
+                        if (ts[i] < y - 40) { target = ts[i]; break; }
+                    }
+                }
+                if (target < 0) return;
+
+                e.preventDefault();
+                animating = true;
+                window.scrollTo({ top: target, behavior: 'smooth' });
+                setTimeout(function () { animating = false; }, 900);
+            }, { passive: false });
+        })();
     </script>
 
     <script>
-    // 指示标：点击与滚轮同一停靠偏移；所在屏滚出视口后自动淡出
-    var cues = Array.prototype.slice.call(document.querySelectorAll('.scroll-cue'));
-    function updateCues() {
-        cues.forEach(function (cue) {
-            var host = cue.parentElement;
-            // 所在屏底边滚过视口中线，或页面已离开顶部区域 → 隐藏
-            var gone = host.getBoundingClientRect().bottom < window.innerHeight * 0.5;
-            cue.style.transition = 'opacity 0.3s ease';
-            cue.style.opacity = gone ? '0' : '';
-            cue.style.pointerEvents = gone ? 'none' : '';
-        });
-    }
-    window.addEventListener('scroll', updateCues, { passive: true });
-    updateCues();
+        // 指示标：点击与滚轮同一停靠偏移；所在屏滚出视口后自动淡出
+        var cues = Array.prototype.slice.call(document.querySelectorAll('.scroll-cue'));
+        function updateCues() {
+            cues.forEach(function (cue) {
+                var host = cue.parentElement;
+                // 所在屏底边滚过视口中线，或页面已离开顶部区域 → 隐藏
+                var gone = host.getBoundingClientRect().bottom < window.innerHeight * 0.5;
+                cue.style.transition = 'opacity 0.3s ease';
+                cue.style.opacity = gone ? '0' : '';
+                cue.style.pointerEvents = gone ? 'none' : '';
+            });
+        }
+        window.addEventListener('scroll', updateCues, { passive: true });
+        updateCues();
 
-    cues.forEach(function (cue) {
-        cue.addEventListener('click', function (e) {
-            e.preventDefault();
-            // 点击即刻隐藏，不等滚动结束
-            cue.style.transition = 'opacity 0.2s ease';
-            cue.style.opacity = '0';
-            cue.style.pointerEvents = 'none';
-            var target = document.querySelector(cue.getAttribute('href'));
-            if (!target) return;
-            var OFFSET = 0;
-            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - OFFSET, behavior: 'smooth' });
+        cues.forEach(function (cue) {
+            cue.addEventListener('click', function (e) {
+                e.preventDefault();
+                // 点击即刻隐藏，不等滚动结束
+                cue.style.transition = 'opacity 0.2s ease';
+                cue.style.opacity = '0';
+                cue.style.pointerEvents = 'none';
+                var target = document.querySelector(cue.getAttribute('href'));
+                if (!target) return;
+                var OFFSET = 0;
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - OFFSET, behavior: 'smooth' });
+            });
         });
-    });
     </script>
 </body>
+
 </html>
