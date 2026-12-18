@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../images/icon.png">
+    <title>About Us - Sinotar Biopharm</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner-page">
+
+    <div class="container">
+        <header class="page-header home-header">
+            <a href="index.html" class="header-logo">
+                <img src="../images/sinotar.png" alt="Sinotar Biopharm">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="platforms.html">Platforms</a>
+                <a href="pipeline.html">Pipeline</a>
+                <a href="services.html">Catalog</a>
+                <a href="vision.html">Vision</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="../about.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+            </nav>
+        </header>
+
+        <!-- Global tooltip -->
+        <div class="tooltip" id="global-tooltip"></div>
+
+        <main class="about-content">
+            <div class="about-hero">
+                <p>Sinotar Biopharm is committed to building a world-leading AI-driven anti-tumor drug R&amp;D platform, bringing together top scientists and industry experts worldwide to create an end-to-end intelligent loop from target discovery to preclinical validation.</p>
+            </div>
+
+            <!-- Company Profile -->
+            <section class="about-section" id="about">
+                <h3 class="section-title"><span class="section-number">01</span> Company Profile</h3>
+                <p class="lead">
+                    Sinotar Biopharm Limited operates dual headquarters in Hong Kong and Shenzhen and is based at the Hong Kong-Shenzhen Innovation and Technology Park (HSITP). Working closely with leading research institutions, the company focuses on precision oncology and continuously advances innovative drug R&amp;D and translation.
+                </p>
+                <div class="card">
+                    <p>
+                        Sinotar is a Hong Kong-based innovative biotech company settled in HSITP, concentrating on cutting-edge precision oncology research against drug-resistant cancers. We establish an exclusive dual-core R&amp;D system combining AI-powered small-molecule drug design and patient-derived tumor organoid assessment to resolve critical clinical bottlenecks of refractory malignant tumors. Supported by high-throughput AI target identification and personalized organoid-based efficacy screening, we have built a full industrial pipeline covering novel target discovery, lead compound optimization, preclinical validation and companion diagnostic development. Multiple preclinical novel drug candidates with independent IP rights are under in-house development. Our self-developed AI companion diagnostic platform enables synergistic R&amp;D of targeted therapeutics and matched diagnostic kits.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 02 Core Team -->
+            <section class="about-section">
+                <h3 class="section-title"><span class="section-number">02</span> Core Team · World-Class, Multi-Site Collaboration</h3>
+
+                <p class="lead">A cross-disciplinary network of global industry elites, with world-class academic backgrounds, 20+ years of innovative drug R&amp;D experience, and end-to-end capabilities from basic research to industrialization.</p>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h4>Team Strength</h4>
+                    <div class="grid-4">
+                        <div class="metric"><div class="metric-value">250+</div><div class="metric-label">High-impact SCI publications</div></div>
+                        <div class="metric"><div class="metric-value">30+</div><div class="metric-label">Granted patents worldwide</div></div>
+                        <div class="metric"><div class="metric-value">¥50M+</div><div class="metric-label">Government research grants (past 5 years)</div></div>
+                        <div class="metric"><div class="metric-value">3+</div><div class="metric-label">Class 1.1 small-molecule PCC pipelines</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advisory Board -->
+            <section class="about-section">
+                <h3 class="section-title"><span class="section-number">+</span> Advisory Board</h3>
+                <p class="lead">Senior experts in medicinal chemistry, biophotonics and medical engineering, providing strategic guidance and technical support for the platform.</p>
+            </section>
+
+            <!-- 03 Market Analysis -->
+            <section class="about-section">
+                <h3 class="section-title"><span class="section-number">03</span> Market Analysis · Clear Unmet Needs, Massive Scale</h3>
+                <div class="card" style="margin: 24px 0;">
+                    <h4>🌏 Cancer Burden in China &amp; Chronic Disease Management</h4>
+                    <p>China now ranks first worldwide in both new cancer cases and cancer deaths. The WHO and China's National Health Commission have incorporated cancer into chronic disease management systems, aiming to keep tumors "dormant" through long-term oral medication and maintenance therapy, achieving years or even decades of progression-free survival.</p>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 24px;">
+                    <figure class="about-figure">
+                        <div class="donut-chart" data-chart="incidence"></div>
+                        <figcaption class="img-caption">Top 10 countries by new cancer cases, 2020</figcaption>
+                    </figure>
+                    <figure class="about-figure">
+                        <div class="donut-chart" data-chart="mortality"></div>
+                        <figcaption class="img-caption">Top 10 countries by cancer deaths, 2020</figcaption>
+                    </figure>
+                </div>
+
+                <div class="card" style="margin-bottom: 24px;">
+                    <h4>🎯 Target Indications</h4>
+                    <p>Patients with drug-resistant, metastatic advanced solid tumors lacking effective targeted therapies, mainly including:</p>
+                    <div class="grid-2" style="margin-top:10px;">
+                        <div>
+                            <strong style="color:#fff;">Target-Deficient</strong>
+                            <ul>
+                                <li>Triple-negative breast cancer: no effective targeted therapy</li>
+                                <li>Gastric cancer: no effective targeted therapy</li>
+                                <li>Lung squamous cell carcinoma: driver targets absent</li>
+                                <li>Head &amp; neck squamous carcinoma: core targets absent</li>
+                                <li>Glioblastoma: complex, ineffective targets</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong style="color:#fff;">Advanced / Resistant</strong>
+                            <ul>
+                                <li>Ovarian cancer: advanced chemo-resistant</li>
+                                <li>Pancreatic cancer: advanced KRAS-mutant</li>
+                                <li>Lung adenocarcinoma: advanced TKI-resistant</li>
+                                <li>Colorectal cancer (RAS): RAS-mutant, target-ineffective</li>
+                                <li>Cervical cancer: advanced recurrent, limited options</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🔮 Future Directions in Drug R&amp;D</h4>
+                        <ul>
+                            <li><strong style="color:#fff;">Find targets</strong>: mine more actionable targets via multi-omics analysis</li>
+                            <li><strong style="color:#fff;">Make drugs</strong>: pan-target inhibitors, PROTACs and more to overcome resistance/heterogeneity</li>
+                            <li><strong style="color:#fff;">Design regimens</strong>: combining immuno/chemo/targeted therapy — from "single strike" to "multidimensional precision control"</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🧬 Technology Drivers</h4>
+                        <ul>
+                            <li>AI-powered multi-omics target discovery platform</li>
+                            <li>Generative-AI drug design and evaluation platform</li>
+                            <li>Organ-on-chip preclinical efficacy evaluation platform</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 04 Technology Platform -->
+            <section class="about-section">
+                <h3 class="section-title"><span class="section-number">04</span> Technology Platform · AI-Driven, High-Efficiency Innovation</h3>
+
+                <div class="card" style="margin-bottom: 24px;">
+                    <h4>🧠 PharmaTrace Platform: AI Reshaping the R&amp;D Paradigm</h4>
+
+                    <div class="platform-layout">
+
+                        <div class="platform-steps">
+                            <div class="card platform-step">
+                                <h5>🧬 Multi-Omics Target Identification</h5>
+                                <ul>
+                                    <li>Cancer-specific target discovery</li>
+                                    <li>Biomarker and resistance prediction</li>
+                                    <li>Personalized treatment recommendation</li>
+                                </ul>
+                            </div>
+                            <div class="platform-arrow">→</div>
+                            <div class="card platform-step">
+                                <h5>🤖 AI Drug Design</h5>
+                                <ul>
+                                    <li>Large-scale virtual screening</li>
+                                    <li>AI molecular generation and optimization</li>
+                                    <li>Rational multi-target drug design</li>
+                                </ul>
+                            </div>
+                            <div class="platform-arrow">→</div>
+                            <div class="card platform-step">
+                                <h5>🧪 Preclinical Evaluation</h5>
+                                <ul>
+                                    <li>Tumor organoid-based efficacy evaluation</li>
+                                    <li>Organ-on-chip ADMET evaluation</li>
+                                    <li>Automated organoid culture and assay system</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top:16px;"><span class="tag">Platform Edge</span> Covers the full drug R&amp;D workflow and can be flexibly combined per development stage, ensuring both efficiency and precision; a hit candidate list ready for in vitro experiments in <strong style="color:#fff;">7–10 days</strong> at a core cost of <strong style="color:#fff;">¥2,000–3,500</strong>.</p>
+                </div>
+
+                <div class="card">
+                    <h4>🧪 Full Wet-Lab Platform &amp; AI + Wet-Lab R&amp;D Pipeline</h4>
+                    <figure class="about-figure" style="max-width:100%; margin:16px 0;">
+                        <div class="wetlab-flow">
+                            <div class="wetlab-banner">
+                                <div class="wetlab-banner-title">A fully equipped wet-lab platform</div>
+                                <div class="wetlab-banner-track">
+                                    <span>Evidence-based medicine</span>
+                                    <span class="banner-arrow">→</span>
+                                    <span class="stage-italic">In vitro</span>
+                                    <span class="banner-arrow">→</span>
+                                    <span class="stage-italic">Ex-vivo</span>
+                                    <span class="banner-arrow">→</span>
+                                    <span class="stage-italic">In-vivo</span>
+                                </div>
+                            </div>
+
+                            <div class="wetlab-stages">
+                                <div class="wetlab-stage">
+                                    <div class="stage-header">Patient cohort</div>
+                                    <div class="stage-header">Sample collection</div>
+                                    <div class="stage-header">Data analysis</div>
+                                    <div class="stage-visual stage-visual-1">
+                                        <img src="../images/about/cancer patient.png" alt="Cancer patients" class="stage-img">
+                                    </div>
+                                    <ul class="stage-list">
+                                        <li>Genetic profiling</li>
+                                        <li>Risk stratification</li>
+                                        <li>Clinical association</li>
+                                        <li>Novel targets and biomarkers identification</li>
+                                    </ul>
+                                </div>
+
+                                <div class="stage-connector">➜</div>
+
+                                <div class="wetlab-stage">
+                                    <div class="stage-header stage-header-legend">
+                                        <span class="stage-legend"><span class="legend-dot sample"></span> Sample</span>
+                                        <span class="stage-legend"><span class="legend-dot negative"></span> Negative control</span>
+                                        <span class="stage-legend"><span class="legend-dot positive"></span> Positive control</span>
+                                    </div>
+                                    <div class="stage-visual stage-visual-2">
+                                        <img src="../images/about/96well.png" alt="96-well plate" class="stage-img">
+                                    </div>
+                                    <ul class="stage-list">
+                                        <li>Target validation</li>
+                                        <li>Synergism analysis</li>
+                                        <li>Biology based on assays</li>
+                                        <li>Decipher the mechanism</li>
+                                    </ul>
+                                </div>
+
+                                <div class="stage-connector">➜</div>
+
+                                <div class="wetlab-stage">
+                                    <div class="stage-header">3D culture of tumor cells (Organoids)</div>
+                                    <div class="stage-visual stage-visual-3">
+                                        <img src="../images/about/organoids.png" alt="Organoids" class="stage-img">
+                                    </div>
+                                    <ul class="stage-list">
+                                        <li>Therapeutics evaluation</li>
+                                        <li>Function identification</li>
+                                        <li>Mechanism validation</li>
+                                        <li>Personalized therapeutic</li>
+                                    </ul>
+                                </div>
+
+                                <div class="stage-connector">➜</div>
+
+                                <div class="wetlab-stage">
+                                    <div class="stage-header">Tumor</div>
+                                    <div class="stage-visual stage-visual-4">
+                                        <img src="../images/about/tumor.png" alt="Tumor in vivo" class="stage-img">
+                                    </div>
+                                    <ul class="stage-list">
+                                        <li>Target validation</li>
+                                        <li>Therapeutics evaluation</li>
+                                        <li>Pharmacology analysis (PK/PD/Toxicity)</li>
+                                        <li>Drug delivery mechanism</li>
+                                        <li>Precision medicine</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <figcaption class="img-caption">A complete validation system from in vitro cells to organoids to in vivo models</figcaption>
+                    </figure>
+                    <p>Our fully equipped wet-lab platform spans in vitro, ex-vivo and in vivo evaluation systems, supporting target validation, functional identification, mechanism confirmation, efficacy evaluation, PK/PD/toxicology analysis, precision medicine and biomarker discovery.</p>
+                    <p style="margin-top:12px;">In practice, the platform combines molecular docking, ADMET prediction, cell experiments and animal models into a highly efficient <strong style="color:#fff;">"AI screening + wet-lab validation"</strong> drug R&amp;D pipeline.</p>
+                </div>
+            </section>
+
+            <!-- 05 Trinity Innovation Paradigm -->
+            <section class="about-section">
+                <h3 class="section-title"><span class="section-number">05</span> Trinity Innovation Paradigm</h3>
+
+                <div class="grid-3" style="margin-bottom: 24px;">
+                    <div class="card metric">
+                        <div class="metric-value">1–2 yrs</div>
+                        <div class="metric-label">Preclinical research completed (3–6 years traditionally)</div>
+                    </div>
+                    <div class="card metric">
+                        <div class="metric-value">&gt;50%</div>
+                        <div class="metric-label">R&amp;D cost reduction (targeting 50%–70%)</div>
+                    </div>
+                    <div class="card metric">
+                        <div class="metric-value">&gt;50%</div>
+                        <div class="metric-label">Clinical success rate improvement (traditionally &lt;5%)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>🚀 Vision &amp; Mission</h4>
+                    <p>The platform fills a domestic gap, providing a core engine for breakthrough therapies against <strong style="color:#fff;">high-mortality solid tumors</strong> and <strong style="color:#fff;">"undruggable" rare cancers</strong>.</p>
+                    <p style="margin-top:10px;">Building a world-leading AI-driven anti-tumor drug R&amp;D platform with an end-to-end intelligent loop from target discovery to preclinical validation.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer CTA -->
+        <footer class="site-footer" id="site-footer">
+            <div class="footer-inner">
+                <div class="footer-icon">🤝</div>
+                <h3>Interested in our R&amp;D platform?</h3>
+                <p>Contact Sinotar Biopharm for technical collaboration, commissioned research or platform co-development.</p>
+                <div class="footer-actions">
+                    <a href="contact.html" class="footer-btn primary">
+                        <span>📧</span> Contact Us
+                    </a>
+                </div>
+                <div class="footer-tip">Sinotar Biopharm · Hong Kong &amp; Shenzhen, focused on precision treatment of drug-resistant cancers</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script>
+    (function () {
+        const palettes = {
+            incidence: ['#ef4444', '#ec4899', '#facc15', '#60a5fa', '#a3e635', '#84cc16', '#f43f5e', '#3b82f6', '#475569', '#8b5cf6', '#9ca3af'],
+            mortality: ['#ef4444', '#84cc16', '#a3e635', '#14b8a6', '#1e3a8a', '#0f766e', '#60a5fa', '#22d3ee', '#4ade80', '#6366f1', '#65a30d']
+        };
+
+        const chartLabels = {
+            incidence: ['China', 'United States', 'India', 'Japan', 'Brazil', 'Germany', 'Russia', 'France', 'United Kingdom', 'Italy', 'Others'],
+            mortality: ['China', 'India', 'United States', 'Japan', 'Brazil', 'Russia', 'Germany', 'Indonesia', 'France', 'United Kingdom', 'Others']
+        };
+
+        const rawValues = {
+            incidence: [4568754, 2281658, 1324413, 1028658, 592212, 628519, 591371, 467965, 457960, 415269, 6936010],
+            mortality: [3002899, 851678, 612990, 420124, 260948, 312127, 252065, 234511, 195621, 179645, 3647128]
+        };
+
+        function buildSeries(key) {
+            return chartLabels[key].map(function (name, i) {
+                return {
+                    value: rawValues[key][i],
+                    name: name,
+                    itemStyle: { color: palettes[key][i] },
+                    selected: name === 'China'
+                };
+            });
+        }
+
+        function render(container) {
+            const key = container.dataset.chart;
+            if (typeof echarts === 'undefined') {
+                container.textContent = 'Chart failed to load. Please check your connection and refresh.';
+                return;
+            }
+            if (!rawValues[key]) return;
+
+            const chart = echarts.init(container, null, { renderer: 'svg' });
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                    borderColor: '#334155',
+                    textStyle: { color: '#e2e8f0' },
+                    formatter: function (p) {
+                        return p.name + '<br/>' + p.value.toLocaleString('en-US') + ' (' + p.percent + '%)';
+                    }
+                },
+                series: [{
+                    type: 'pie',
+                    radius: ['40%', '66%'],
+                    center: ['50%', '50%'],
+                    avoidLabelOverlap: true,
+                    minShowLabelAngle: 0,
+                    itemStyle: {
+                        borderColor: 'rgba(15, 23, 42, 0.9)',
+                        borderWidth: 2
+                    },
+                    label: {
+                        show: true,
+                        position: 'outside',
+                        formatter: function (p) {
+                            return p.name + '\n' + p.value.toLocaleString('en-US') + ' (' + p.percent + '%)';
+                        },
+                        color: '#e2e8f0',
+                        fontSize: 11,
+                        lineHeight: 13
+                    },
+                    labelLine: {
+                        show: true,
+                        length: 12,
+                        length2: 10,
+                        lineStyle: { color: '#94a3b8' }
+                    },
+                    emphasis: {
+                        itemStyle: {
+                            shadowBlur: 16,
+                            shadowColor: 'rgba(255, 255, 255, 0.35)'
+                        },
+                        label: {
+                            fontSize: 13,
+                            fontWeight: 'bold'
+                        }
+                    },
+                    selectedMode: 'single',
+                    selectedOffset: 10,
+                    data: buildSeries(key)
+                }]
+            };
+            chart.setOption(option);
+            return chart;
+        }
+
+        const charts = [];
+        document.querySelectorAll('.donut-chart').forEach(function (container) {
+            const chart = render(container);
+            if (chart) charts.push(chart);
+        });
+
+        window.addEventListener('resize', function () {
+            charts.forEach(function (chart) { chart.resize(); });
+        });
+    })();
+    </script>
+
+    <script src="../script.js"></script>
+</body>
+</html>

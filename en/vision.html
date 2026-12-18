@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../images/icon.png">
+    <title>Our Vision - Sinotar Biopharm</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mission block fills the first screen; platform section reveals on scroll */
+        #mission {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .msn-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+            gap: 60px;
+            align-items: end;
+            margin-bottom: 52px;
+        }
+
+        .msn-intro h3 {
+            margin: 0;
+            font-size: clamp(1.5em, 2.8vw, 2.2em);
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: 0.01em;
+            color: #fff;
+        }
+
+        .msn-intro h3 .msn-accent {
+            color: #5af9d7;
+        }
+
+        .msn-lead {
+            margin: 0 0 6px;
+            font-size: 0.92em;
+            line-height: 2;
+            color: rgba(204, 214, 246, 0.7);
+        }
+
+        /* Mission cards: generous whitespace + orbit decoration + growing accent line */
+        .home-section .msn-card {
+            position: relative;
+            min-height: 300px;
+            padding: 34px 34px 30px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 6px;
+            transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+        }
+
+        .msn-card::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            top: -100px;
+            right: -80px;
+            border: 1px solid rgba(90, 249, 215, 0.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 30px rgba(90, 249, 215, 0.04), 0 0 0 60px rgba(90, 249, 215, 0.025);
+        }
+
+        .msn-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .msn-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .msn-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.08);
+        }
+
+        .msn-index {
+            font-size: 0.7em;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .home-section .msn-en {
+            margin: 0 0 10px;
+            font-size: 0.7em;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: rgba(159, 216, 222, 0.65);
+        }
+
+        .msn-card h4 {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .home-section .msn-desc {
+            margin: 18px 0 0;
+            font-size: 0.88em;
+            line-height: 1.9;
+            color: rgba(204, 214, 246, 0.72);
+        }
+
+        .msn-line {
+            width: 30px;
+            height: 2px;
+            margin-top: 26px;
+            background: #5af9d7;
+            transition: width 0.25s ease;
+        }
+
+        .msn-card:hover .msn-line {
+            width: 68px;
+        }
+
+        @media (max-width: 900px) {
+            .msn-intro {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+<body class="inner-page">
+
+    <div class="container">
+        <header class="page-header home-header">
+            <a href="index.html" class="header-logo">
+                <img src="../images/sinotar.png" alt="Sinotar Biopharm">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="platforms.html">Platforms</a>
+                <a href="pipeline.html">Pipeline</a>
+                <a href="services.html">Catalog</a>
+                <a href="vision.html" class="active">Vision</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="../vision.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+            </nav>
+        </header>
+
+        <!-- Global tooltip -->
+        <div class="tooltip" id="global-tooltip"></div>
+
+            <main class="home-content">
+            <!-- Mission summary (first screen) -->
+            <section class="home-section" id="mission">
+                <div class="msn-intro">
+                    <h3>Overcoming drug resistance,<br>bringing innovation to <span class="msn-accent">patients worldwide</span></h3>
+                    <p class="msn-lead">Starting from unmet clinical needs, we connect global innovation, AI-assisted precision design and biological evaluation in a collaborative R&amp;D pathway for drug-resistant cancers.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </span>
+                            <span class="msn-index">01</span>
+                        </div>
+                        <p class="msn-en">Global Innovation</p>
+                        <h4>First-in-Class Targets</h4>
+                        <p class="msn-desc">Explore differentiated innovative targets inspired by unmet clinical needs.</p>
+                        <div class="msn-line"></div>
+                    </div>
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            </span>
+                            <span class="msn-index">02</span>
+                        </div>
+                        <p class="msn-en">AI-Assisted Design</p>
+                        <h4>AI-Assisted Precision Design</h4>
+                        <p class="msn-desc">Integrate computational design and experimental validation for more efficient, precise R&amp;D decisions.</p>
+                        <div class="msn-line"></div>
+                    </div>
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="3.5 12 7.5 12 10 8.5 14 15.5 16.5 12 20.5 12"/></svg>
+                            </span>
+                            <span class="msn-index">03</span>
+                        </div>
+                        <p class="msn-en">Worldwide Access</p>
+                        <h4>Worldwide Patient Access</h4>
+                        <p class="msn-desc">Connect innovation resources with clinical translation to bring scientific advances closer to patients worldwide.</p>
+                        <div class="msn-line"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Platform & Vision -->
+            <section class="home-section" id="vision">
+                <h3 class="section-title">Platform &amp; Vision</h3>
+                <div class="grid-2 home-vision-grid">
+                    <div class="card">
+                        <h4>PharmaTrace: An Integrated Drug R&amp;D Platform</h4>
+                        <p>
+                            Divided into Target Research, Hit Discovery and Preclinical Assessment, the integrated platform combines bioinformatics, AI computational chemistry, patient-derived organoid culture and in-vivo pharmacology to support both internal drug R&amp;D and external CRO business.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h4>Corporate Vision</h4>
+                        <p>
+                            Rooted in the Hong Kong-Shenzhen biotech cluster, Sinotar aims to overcome core barriers in anti-tumor drug discovery via AI and organoid technology. We strive to develop affordable innovative targeted drugs while accelerating global biotech progress through professional technical services, evolving into a leading precision oncology R&amp;D enterprise across Asia-Pacific.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer CTA -->
+        <footer class="site-footer" id="site-footer">
+            <div class="footer-inner">
+                <div class="footer-icon">🤝</div>
+                <h3>Interested in our R&amp;D platform?</h3>
+                <p>Contact Sinotar Biopharm for technical collaboration, commissioned research or platform co-development.</p>
+                <div class="footer-actions">
+                    <a href="contact.html" class="footer-btn primary">
+                        <span>📧</span> Contact Us
+                    </a>
+                </div>
+                <div class="footer-tip">Sinotar Biopharm · Hong Kong &amp; Shenzhen, focused on precision treatment of drug-resistant cancers</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+    // Desktop full-screen smooth paging: one wheel tick glides to the next section
+    (function () {
+        var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            || location.search.indexOf('rec=1') !== -1;
+        if (REDUCED) return;
+
+        var sections = [
+            document.getElementById('mission'),
+            document.getElementById('vision'),
+            document.querySelector('.site-footer')
+        ].filter(Boolean);
+        if (sections.length < 2) return;
+
+        var OFFSET = 96; // fixed header height
+        var animating = false;
+
+        function enabled() {
+            return window.innerWidth > 900 && window.innerHeight >= 700;
+        }
+
+        function targetTop(i) {
+            return sections[i].getBoundingClientRect().top + window.scrollY - (i === 0 ? 0 : OFFSET);
+        }
+
+        function currentIndex() {
+            var y = window.scrollY, best = 0, bd = Infinity;
+            for (var i = 0; i < sections.length; i++) {
+                var d = Math.abs(targetTop(i) - y);
+                if (d < bd) { bd = d; best = i; }
+            }
+            return best;
+        }
+
+        window.addEventListener('wheel', function (e) {
+            if (!enabled()) return;
+            if (animating) { e.preventDefault(); return; }
+            if (Math.abs(e.deltaY) < 8) return;
+
+            var dir = e.deltaY > 0 ? 1 : -1;
+            var next = Math.min(sections.length - 1, Math.max(0, currentIndex() + dir));
+            if (next === currentIndex()) return;
+
+            e.preventDefault();
+            animating = true;
+            window.scrollTo({ top: targetTop(next), behavior: 'smooth' });
+            setTimeout(function () { animating = false; }, 900);
+        }, { passive: false });
+    })();
+    </script>
+</body>
+</html>

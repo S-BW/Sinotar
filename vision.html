@@ -6,6 +6,142 @@
     <link rel="icon" type="image/png" href="images/icon.png">
     <title>企业愿景 - 智药寻踪</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 使命区块占满首屏，技术平台部分翻页可见 */
+        #mission {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .msn-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+            gap: 60px;
+            align-items: end;
+            margin-bottom: 52px;
+        }
+
+        .msn-intro h3 {
+            margin: 0;
+            font-size: clamp(1.6em, 3vw, 2.4em);
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: 0.01em;
+            color: #fff;
+        }
+
+        .msn-intro h3 .msn-accent {
+            color: #5af9d7;
+        }
+
+        .msn-lead {
+            margin: 0 0 6px;
+            font-size: 0.92em;
+            line-height: 2;
+            color: rgba(204, 214, 246, 0.7);
+        }
+
+        /* 使命卡片：大留白 + 圆环装饰 + 悬停短线 */
+        .home-section .msn-card {
+            position: relative;
+            min-height: 300px;
+            padding: 34px 34px 30px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 6px;
+            transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+        }
+
+        .msn-card::before {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            top: -100px;
+            right: -80px;
+            border: 1px solid rgba(90, 249, 215, 0.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 30px rgba(90, 249, 215, 0.04), 0 0 0 60px rgba(90, 249, 215, 0.025);
+        }
+
+        .msn-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .msn-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .msn-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.08);
+        }
+
+        .msn-index {
+            font-size: 0.7em;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .home-section .msn-en {
+            margin: 0 0 10px;
+            font-size: 0.7em;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: rgba(159, 216, 222, 0.65);
+        }
+
+        .msn-card h4 {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .home-section .msn-desc {
+            margin: 18px 0 0;
+            font-size: 0.88em;
+            line-height: 1.9;
+            color: rgba(204, 214, 246, 0.72);
+        }
+
+        .msn-line {
+            width: 30px;
+            height: 2px;
+            margin-top: 26px;
+            background: #5af9d7;
+            transition: width 0.25s ease;
+        }
+
+        .msn-card:hover .msn-line {
+            width: 68px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 900px) {
+            .msn-intro {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+        }
+    </style>
 </head>
 <body class="inner-page">
 
@@ -22,6 +158,7 @@
                 <a href="vision.html" class="active">企业愿景</a>
                 <a href="about.html">关于我们</a>
                 <a href="contact.html">联系我们</a>
+                <a href="en/vision.html" class="lang-switch" lang="en"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>EN</span></a>
             </nav>
         </header>
 
@@ -29,30 +166,71 @@
         <div class="tooltip" id="global-tooltip"></div>
 
             <main class="home-content">
+            <!-- 使命摘要（首屏） -->
+            <section class="home-section" id="mission">
+                <div class="msn-intro">
+                    <h3>突破耐药瓶颈，<br>让创新真正<span class="msn-accent">惠及全球患者</span></h3>
+                    <p class="msn-lead">以未被满足的临床需求为起点，将全球创新、AI 辅助精准设计与生物学评价相连接，形成面向耐药挑战的协同研发路径。</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </span>
+                            <span class="msn-index">01</span>
+                        </div>
+                        <p class="msn-en">Global Innovation</p>
+                        <h4>全球首创靶点</h4>
+                        <p class="msn-desc">以未被满足的临床需求为起点，探索具有差异化价值的创新靶点。</p>
+                        <div class="msn-line"></div>
+                    </div>
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            </span>
+                            <span class="msn-index">02</span>
+                        </div>
+                        <p class="msn-en">AI-Assisted Design</p>
+                        <h4>AI 辅助精准设计</h4>
+                        <p class="msn-desc">让计算设计与实验验证协同迭代，提升研发决策的效率与精度。</p>
+                        <div class="msn-line"></div>
+                    </div>
+                    <div class="card msn-card">
+                        <div class="msn-top">
+                            <span class="msn-icon">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="3.5 12 7.5 12 10 8.5 14 15.5 16.5 12 20.5 12"/></svg>
+                            </span>
+                            <span class="msn-index">03</span>
+                        </div>
+                        <p class="msn-en">Worldwide Access</p>
+                        <h4>全球患者可及</h4>
+                        <p class="msn-desc">以临床转化为导向连接创新资源，让科研成果更接近全球患者。</p>
+                        <div class="msn-line"></div>
+                    </div>
+                </div>
+            </section>
+
             <!-- 技术平台与企业愿景 -->
             <section class="home-section" id="vision">
-                <h3 class="section-title">技术平台与企业愿景 · Platform &amp; Vision</h3>
+                <h3 class="section-title">技术平台与企业愿景</h3>
                 <div class="grid-2 home-vision-grid">
                     <div class="card">
                         <h4>PharmaTrace 智药寻踪一体化研发平台</h4>
                         <p>
                             平台划分为靶点研究、苗头化合物研发、临床前评价三大标准化模块，整合生信大数据、AI 计算化学、原代类器官培养、体内药理全套尖端技术，既是公司自研新药的核心载体，也是对外 CRO 技术服务的硬件支撑。
                         </p>
-                        <p class="home-en">
-                            Divided into Target Research, Hit Discovery and Preclinical Assessment, the integrated platform combines bioinformatics, AI computational chemistry, patient-derived organoid culture and in-vivo pharmacology to support both internal drug R&amp;D and external CRO business.
-                        </p>
                     </div>
                     <div class="card">
-                        <h4>企业愿景 · Corporate Vision</h4>
+                        <h4>企业愿景</h4>
                         <p>
                             立足港深生物医药产业高地，以 AI + 类器官前沿技术打破抗肿瘤新药研发瓶颈，一边自研老百姓用得起的原研靶向新药，一边以开放的技术服务助力全球生物医药产业提速，成长为亚太地区特色鲜明的肿瘤精准药物研发龙头企业。
-                        </p>
-                        <p class="home-en">
-                            Rooted in the Hong Kong-Shenzhen biotech cluster, Sinotar aims to overcome core barriers in anti-tumor drug discovery via AI and organoid technology. We strive to develop affordable innovative targeted drugs while accelerating global biotech progress through professional technical services, evolving into a leading precision oncology R&amp;D enterprise across Asia-Pacific.
                         </p>
                     </div>
                 </div>
             </section>
+
         </main>
 
         <!-- 底部合作引导 -->
@@ -72,5 +250,55 @@
     </div>
 
     <script src="script.js"></script>
+    <script>
+    // 桌面端整屏平滑翻页：滚轮一次滚动平滑滑到下一节
+    (function () {
+        var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            || location.search.indexOf('rec=1') !== -1;
+        if (REDUCED) return;
+
+        var sections = [
+            document.getElementById('mission'),
+            document.getElementById('vision'),
+            document.querySelector('.site-footer')
+        ].filter(Boolean);
+        if (sections.length < 2) return;
+
+        var OFFSET = 96; // 固定导航栏高度
+        var animating = false;
+
+        function enabled() {
+            return window.innerWidth > 900 && window.innerHeight >= 700;
+        }
+
+        function targetTop(i) {
+            return sections[i].getBoundingClientRect().top + window.scrollY - (i === 0 ? 0 : OFFSET);
+        }
+
+        function currentIndex() {
+            var y = window.scrollY, best = 0, bd = Infinity;
+            for (var i = 0; i < sections.length; i++) {
+                var d = Math.abs(targetTop(i) - y);
+                if (d < bd) { bd = d; best = i; }
+            }
+            return best;
+        }
+
+        window.addEventListener('wheel', function (e) {
+            if (!enabled()) return;
+            if (animating) { e.preventDefault(); return; }
+            if (Math.abs(e.deltaY) < 8) return;
+
+            var dir = e.deltaY > 0 ? 1 : -1;
+            var next = Math.min(sections.length - 1, Math.max(0, currentIndex() + dir));
+            if (next === currentIndex()) return;
+
+            e.preventDefault();
+            animating = true;
+            window.scrollTo({ top: targetTop(next), behavior: 'smooth' });
+            setTimeout(function () { animating = false; }, 900);
+        }, { passive: false });
+    })();
+    </script>
 </body>
 </html>

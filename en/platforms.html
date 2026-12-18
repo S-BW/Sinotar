@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../images/icon.png">
+    <title>R&amp;D Platform - Sinotar Biopharm</title>
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        /* Recording mode: ?rec=1 disables backdrop filters to prevent capture flicker */
+        if (location.search.indexOf('rec=1') !== -1) document.documentElement.classList.add('rec-mode');
+    </script>
+    <style>
+        .rec-mode *, .rec-mode *::before, .rec-mode *::after {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            will-change: auto !important;
+        }
+        .rec-mode .phase-content { background: rgba(15, 23, 42, 0.88) !important; }
+        .rec-mode .home-header.scrolled { background: rgba(15, 23, 42, 0.95) !important; }
+    </style>
+</head>
+<body class="platforms-page inner-page">
+    <div class="container">
+        <header class="page-header home-header">
+            <a href="index.html" class="header-logo">
+                <img src="../images/sinotar.png" alt="Sinotar Biopharm">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="platforms.html" class="active">Platforms</a>
+                <a href="pipeline.html">Pipeline</a>
+                <a href="services.html">Catalog</a>
+                <a href="vision.html">Vision</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="../platforms.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+            </nav>
+        </header>
+
+        <!-- Global tooltip -->
+        <div class="tooltip" id="global-tooltip"></div>
+
+        <div class="page-title" style="display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; text-align: center;">
+            <div style="flex: 1; min-width: 300px;">
+                <h1>🧬 PharmaTrace — Tumor-Targeted Innovative Drug Design Platform</h1>
+                <p class="subtitle">AI + Organoids · End-to-End Oncology Drug R&amp;D</p>
+            </div>
+            <a href="platform.html" class="footer-btn primary" style="font-size: 1.05em; padding: 13px 34px; flex-shrink: 0;">
+                <span>🚀</span> Enter R&amp;D Platform
+            </a>
+        </div>
+
+        <!-- Dry/wet lab legend -->
+        <div class="experiment-legend">
+            <div class="exp-type">
+                <span class="exp-icon">💻</span>
+                <span>AI-based anti-tumor targeted drug design</span>
+            </div>
+            <div class="exp-type">
+                <span class="exp-icon">🧪</span>
+                <span>Organoid &amp; organ-on-chip drug screening platform</span>
+            </div>
+            <div class="exp-type">
+                <span class="exp-icon">🔬</span>
+                <span>Lab validation · Shenzhen Key Laboratory of Tumor-Targeted Innovative Drugs</span>
+            </div>
+        </div>
+
+        <div class="workflow-wrapper">
+            <div class="workflow">
+                <!-- Phase 1: Target Identification -->
+            <div class="phase phase-1">
+                <div class="phase-header">
+                    <span class="phase-number">01</span>
+                    <div>🎯</div>
+                    <div>Target Discovery &amp; Validation</div>
+                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Target Discovery</div>
+                </div>
+                <div class="phase-content">
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🗄️</div>
+                            <div class="step-title">Database Resources</div>
+                            <div class="step-desc">Multi-omics Databases<br>Integrated multi-omics data resources</div>
+                            <span class="tools-badge">Data Platform</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧬</div>
+                            <div class="step-title">Target Screening — Forward</div>
+                            <div class="step-desc">Input: gene + cancer type<br>Output: survival analysis (OS/DFS) for the gene</div>
+                            <span class="tools-badge">Survival Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📊</div>
+                            <div class="step-title">Target Screening — Reverse</div>
+                            <div class="step-desc">Input: cancer type, OS/PFS, cutoff<br>Output: genes/targets linked to the survival trait</div>
+                            <span class="tools-badge">Association Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">💎</div>
+                            <div class="step-title">Underexplored Target Mining</div>
+                            <div class="step-desc">Underexplored Target Mining<br>High-potential targets with low research coverage</div>
+                            <span class="tools-badge">Data Mining</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧩</div>
+                            <div class="step-title">Homologous Protein Clustering</div>
+                            <div class="step-desc">Homologous Protein Clustering<br>Clustering by sequence/structural homology</div>
+                            <span class="tools-badge">Sequence Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🔮</div>
+                            <div class="step-title">In Silico Validation</div>
+                            <div class="step-desc">In Silico Validation<br>Computation-based target function validation</div>
+                            <span class="tools-badge">Computational Prediction</span>
+                        </div>
+
+                    </div>
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">✅</div>
+                            <div class="step-title">Target Validation</div>
+                            <div class="step-desc">Target Validation<br>Confirming functional relevance of targets</div>
+                            <span class="tools-badge">Functional Validation</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <!-- Phase 2: Hit Discovery -->
+            <div class="phase phase-2">
+                <div class="phase-header">
+                    <span class="phase-number">02</span>
+                    <div>💊</div>
+                    <div>Hit Discovery</div>
+                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Hit Discovery</div>
+                </div>
+                <div class="phase-content">
+                    <div class="phase-subhead">Structure Preparation <span>Structure Preparation</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧊</div>
+                            <div class="step-title">Target Protein Preparation</div>
+                            <div class="step-desc">Target Preparation<br>Structure acquisition and optimization</div>
+                            <span class="tools-badge">Structural Biology</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧲</div>
+                            <div class="step-title">Binding Site Detection</div>
+                            <div class="step-desc">Binding Site Detection<br>Active site analysis and definition</div>
+                            <span class="tools-badge">Structural Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🕳️</div>
+                            <div class="step-title">Druggable Pocket Analysis</div>
+                            <div class="step-desc">Druggable Pocket<br>Allosteric pockets · PPI interface hotspots</div>
+                            <span class="tools-badge">Pocket Analysis</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-subhead">Hit Stage <span>AI Generation &amp; Screening · Hit Generation</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🤖</div>
+                            <div class="step-title">AI Molecular Generation</div>
+                            <div class="step-desc">Generative AI<br>De novo candidate molecule generation</div>
+                            <span class="tools-badge">Molecule Generation</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📦</div>
+                            <div class="step-title">Ligand Library Preparation</div>
+                            <div class="step-desc">Ligand Preparation<br>Compound library construction and processing</div>
+                            <span class="tools-badge">Cheminformatics</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🛒</div>
+                            <div class="step-title">Commercial Library Matching</div>
+                            <div class="step-desc">Commercial Library<br>In-stock matching against vendor libraries</div>
+                            <span class="tools-badge">In-Stock Matching</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">⚡</div>
+                            <div class="step-title">High-Throughput Virtual Screening</div>
+                            <div class="step-desc">HTVS / Docking<br>Large-scale molecular docking</div>
+                            <span class="tools-badge">Virtual Screening</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🔗</div>
+                            <div class="step-title">Molecular Docking</div>
+                            <div class="step-desc">Molecular Docking<br>Protein-ligand interaction prediction</div>
+                            <span class="tools-badge">Docking</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🎚️</div>
+                            <div class="step-title">Scoring, Ranking &amp; Filtering</div>
+                            <div class="step-desc">Scoring &amp; Ranking<br>Binding affinity evaluation</div>
+                            <span class="tools-badge">Scoring Functions</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">⚗️</div>
+                            <div class="step-title">Synthetic Accessibility</div>
+                            <div class="step-desc">Synthetic Accessibility<br>SA Score · retrosynthetic feasibility analysis</div>
+                            <span class="tools-badge">Synthesizability</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📜</div>
+                            <div class="step-title">Patent Coverage Analysis</div>
+                            <div class="step-desc">Patent Coverage<br>FTO (freedom-to-operate) analysis</div>
+                            <span class="tools-badge">Patent Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">📋</div>
+                            <div class="step-title">SAR Table</div>
+                            <div class="step-desc">SAR Table<br>Structure-activity relationship summary</div>
+                            <span class="tools-badge">SAR Analysis</span>
+                        </div>
+
+                    </div>
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">🧪</div>
+                            <div class="step-title">High-Throughput Screening</div>
+                            <div class="step-desc">HTS<br>Large-scale compound activity testing</div>
+                            <span class="tools-badge">Experimental Screening</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-subhead">Lead Stage <span>Lead Optimization</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🛡️</div>
+                            <div class="step-title">ADMET-Tox</div>
+                            <div class="step-desc">ADMET-Tox Prediction<br>Developability and toxicity prediction</div>
+                            <span class="tools-badge">Developability</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🧭</div>
+                            <div class="step-title">Optimization Strategy</div>
+                            <div class="step-desc">Optimization Strategy<br>SAR-guided next-round optimization plan</div>
+                            <span class="tools-badge">Lead Optimization</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-subhead">CMC Stage <span>Process Development · CMC</span></div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">💠</div>
+                            <div class="step-title">Crystal Form Prediction</div>
+                            <div class="step-desc">Crystal Form Prediction<br>Polymorph screening and stability prediction</div>
+                            <span class="tools-badge">CMC</span>
+                        </div>
+
+                    </div>
+                    <div class="step dry">
+                        <div class="step-content">
+                            <div class="step-icon">🏭</div>
+                            <div class="step-title">Formulation &amp; Process</div>
+                            <div class="step-desc">Formulation &amp; Process<br>Formulation and process development</div>
+                            <span class="tools-badge">CMC</span>
+                        </div>
+
+                    </div>
+
+                    <div class="phase-feedback">↩ ADMET and SAR results feed back as constraints for the next generation round</div>
+                </div>
+            </div>
+
+            <div class="arrow-down">⬇</div>
+
+            <!-- Phase 3: Preclinical -->
+            <div class="phase phase-3">
+                <div class="phase-header">
+                    <span class="phase-number">03</span>
+                    <div>🐭</div>
+                    <div>Preclinical Research</div>
+                    <div style="font-size:0.8em;opacity:0.8;margin-top:5px;">Preclinical</div>
+                </div>
+                <div class="phase-content">
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">🎯</div>
+                            <div class="step-title">Target Engagement</div>
+                            <div class="step-desc">Target Engagement<br>Target binding validation</div>
+                            <span class="tools-badge">Target Validation</span>
+                        </div>
+
+                    </div>
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">🧫</div>
+                            <div class="step-title">In Vitro Assays</div>
+                            <div class="step-desc">In Vitro Assays<br>Cellular and enzymatic activity</div>
+                            <span class="tools-badge">Biochemical Assays</span>
+                        </div>
+
+                    </div>
+                    <div class="step hybrid">
+                        <div class="step-content">
+                            <div class="step-icon">🫧</div>
+                            <div class="step-title">Organoid Efficacy Validation</div>
+                            <div class="step-desc">Organoid Platform<br>3D culture model validation</div>
+                            <span class="tools-badge">Organoids</span>
+                        </div>
+
+                    </div>
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">🐀</div>
+                            <div class="step-title">In Vivo Efficacy</div>
+                            <div class="step-desc">In Vivo Efficacy<br>Animal model validation</div>
+                            <span class="tools-badge">Animal Studies</span>
+                        </div>
+
+                    </div>
+                    <div class="step hybrid">
+                        <div class="step-content">
+                            <div class="step-icon">⚠️</div>
+                            <div class="step-title">Toxicology Assessment</div>
+                            <div class="step-desc">Toxicology<br>Safety evaluation</div>
+                            <span class="tools-badge">Safety Evaluation</span>
+                        </div>
+
+                    </div>
+                    <div class="step wet">
+                        <div class="step-content">
+                            <div class="step-icon">💉</div>
+                            <div class="step-title">Pharmacokinetics</div>
+                            <div class="step-desc">PK Studies<br>In vivo ADME characterization</div>
+                            <span class="tools-badge">DMPK</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div><!-- .phase-3 -->
+        </div><!-- .workflow -->
+
+            <!-- Therapeutic pipeline bar -->
+            <div class="drug-track" data-link="pipeline.html">
+                <div class="drug-track-title">Therapeutic Pipeline</div>
+                <div class="drug-track-lines">
+                    <a href="sin001.html" class="drug-line completed" data-drug="SIN001" title="SIN001">
+                        <span class="drug-bar"></span>
+                        <span class="drug-label">SIN001</span>
+                    </a>
+                    <a href="sin002.html" class="drug-line completed" data-drug="SIN002" title="SIN002">
+                        <span class="drug-bar"></span>
+                        <span class="drug-label">SIN002</span>
+                    </a>
+                    <a href="sin003.html" class="drug-line completed" data-drug="SIN003" title="SIN003">
+                        <span class="drug-bar"></span>
+                        <span class="drug-label">SIN003</span>
+                    </a>
+                    <a href="sin004.html" class="drug-line in-progress" data-drug="SIN004" title="SIN004">
+                        <span class="drug-bar"></span>
+                        <span class="drug-label">SIN004</span>
+                        <span class="drug-arrow">▼</span>
+                    </a>
+                </div>
+            </div>
+        </div><!-- .workflow-wrapper -->
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <span>Target Research</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                <span>Hit Discovery</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                <span>Preclinical</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-inner">
+            <div class="footer-icon">🤝</div>
+            <h3>Interested in our R&amp;D platform?</h3>
+            <p>Contact Sinotar Biopharm for technical collaboration, commissioned research or platform co-development.</p>
+            <div class="footer-actions">
+                <a href="contact.html" class="footer-btn primary">
+                    <span>📧</span> Contact Us
+                </a>
+            </div>
+            <div class="footer-tip">This page showcases platform capabilities; online analysis tools run on a separate R&amp;D platform</div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../images/icon.png">
+    <title>Contact Us - Sinotar Biopharm</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="contact-page">
+
+    <div class="container">
+        <header class="page-header home-header">
+            <a href="index.html" class="header-logo">
+                <img src="../images/sinotar.png" alt="Sinotar Biopharm">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="platforms.html">Platforms</a>
+                <a href="pipeline.html">Pipeline</a>
+                <a href="services.html">Catalog</a>
+                <a href="vision.html">Vision</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="../contact.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+            </nav>
+        </header>
+
+        <!-- Global tooltip -->
+        <div class="tooltip" id="global-tooltip"></div>
+
+        <main class="home-content">
+            <section class="contact-main" id="contact">
+                <div class="ct-head">
+                    <h3>Contact Us</h3>
+                    <p>We welcome inquiries on technical collaboration, commissioned research and platform co-development</p>
+                </div>
+
+                <div class="ct-body">
+                    <div class="ct-left">
+                        <div class="ct-card">
+                            <div class="ct-icon">📧</div>
+                            <h4>Business Inquiries</h4>
+                            <p class="ct-mail">support@sinotaraipharm.com</p>
+                            <button type="button" class="footer-btn primary" id="copy-email">Copy Email</button>
+                        </div>
+
+                        <div class="ct-card">
+                            <div class="ct-icon">📍</div>
+                            <h4>Headquarters · Hong Kong</h4>
+                            <p class="ct-addr-text">8th Floor of Building 8,<br>Hong Kong-Shenzhen Innovation and Technology Park</p>
+                        </div>
+
+                        <div class="ct-card">
+                            <div class="ct-icon">🤝</div>
+                            <h4>Collaboration Areas</h4>
+                            <div class="ct-tags">
+                                <span class="tag">Technical Collaboration</span>
+                                <span class="tag">Commissioned Research</span>
+                                <span class="tag">Platform Co-Development</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <figure class="ct-map">
+                        <object data="../images/contact/world-map-sinotar.svg" type="image/svg+xml" class="ct-map-img"></object>
+                        <figcaption>Dual headquarters in Hong Kong &amp; Shenzhen, serving biopharmaceutical innovation across Asia-Pacific</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+    (function () {
+        var copyBtn = document.getElementById('copy-email');
+
+        if (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+                var email = 'support@sinotaraipharm.com';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(email).then(function () {
+                        copyBtn.textContent = 'Copied';
+                        setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 1500);
+                    }, function () {
+                        copyBtn.textContent = 'Copy failed';
+                    });
+                } else {
+                    var input = document.createElement('input');
+                    input.value = email;
+                    document.body.appendChild(input);
+                    input.select();
+                    try {
+                        document.execCommand('copy');
+                        copyBtn.textContent = 'Copied';
+                        setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 1500);
+                    } catch (err) {
+                        copyBtn.textContent = 'Copy failed';
+                    }
+                    document.body.removeChild(input);
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../images/icon.png">
+    <title>Pipeline - Sinotar Biopharm</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="inner-page">
+
+    <div class="container">
+        <header class="page-header home-header">
+            <a href="index.html" class="header-logo">
+                <img src="../images/sinotar.png" alt="Sinotar Biopharm">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="platforms.html">Platforms</a>
+                <a href="pipeline.html" class="active">Pipeline</a>
+                <a href="services.html">Catalog</a>
+                <a href="vision.html">Vision</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="../pipeline.html" class="lang-switch" lang="zh-CN"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>中文</span></a>
+            </nav>
+        </header>
+
+        <!-- Global tooltip -->
+        <div class="tooltip" id="global-tooltip"></div>
+
+
+        <main class="home-content">
+            <!-- Pipeline -->
+            <section class="home-section" id="pipeline">
+                <h3 class="section-title">Pipeline</h3>
+                <div class="pipeline-chart-wrapper">
+                    <div class="pipeline-chart">
+                        <div class="pl-head pl-head-project">Program / Indication</div>
+                        <div class="pl-head">Discovery</div>
+                        <div class="pl-head">Hit</div>
+                        <div class="pl-head">Lead Opt</div>
+                        <div class="pl-head">PCC</div>
+                        <div class="pl-head">IND</div>
+                        <div class="pl-head">Phase I</div>
+                        <div class="pl-head">Phase II</div>
+                        <div class="pl-head">Phase III</div>
+
+                        <a class="pl-row" href="sin001.html" title="View SIN-001 program details">
+                            <div class="pl-project"><strong>SIN-001</strong><span>Pancreatic, breast, lung adenocarcinoma, ovarian, endometrial, cervical, colorectal</span><em class="pl-stage">Current: IND-enabling study</em></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell current" title="IND-enabling study in progress"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                        </a>
+
+                        <a class="pl-row" href="sin002.html" title="View SIN-002 program details">
+                            <div class="pl-project"><strong>SIN-002</strong><span>Gastric adenocarcinoma, breast, lung adenocarcinoma, colorectal, hepatocellular carcinoma, pancreatic</span><em class="pl-stage">Current: IND-enabling study</em></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell current" title="IND-enabling study in progress"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                        </a>
+
+                        <a class="pl-row" href="sin003.html" title="View SIN-003 program details">
+                            <div class="pl-project"><strong>SIN-003</strong><span>Lung adenocarcinoma, breast, hepatocellular carcinoma</span><em class="pl-stage">Current: preclinical validation</em></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell current" title="Preclinical validation (PCC) in progress"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                        </a>
+
+                        <a class="pl-row" href="sin004.html" title="View SIN-004 program details">
+                            <div class="pl-project"><strong>SIN-004</strong><span>Gastric adenocarcinoma</span><em class="pl-stage">Current: hit discovery</em></div>
+                            <div class="pl-cell done"></div>
+                            <div class="pl-cell current" title="Hit discovery in progress"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                            <div class="pl-cell"></div>
+                        </a>
+                    </div>
+                    <div class="pl-legend">
+                        <span><i class="pl-done"></i>Completed</span>
+                        <span><i class="pl-current"></i>In progress</span>
+                        <span><i class="pl-todo"></i>Not started</span>
+                        <span class="pl-legend-hint">💡 Click any row for program details →</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer CTA -->
+        <footer class="site-footer" id="site-footer">
+            <div class="footer-inner">
+                <div class="footer-icon">🤝</div>
+                <h3>Interested in our R&amp;D platform?</h3>
+                <p>Contact Sinotar Biopharm for technical collaboration, commissioned research or platform co-development.</p>
+                <div class="footer-actions">
+                    <a href="contact.html" class="footer-btn primary">
+                        <span>📧</span> Contact Us
+                    </a>
+                </div>
+                <div class="footer-tip">Sinotar Biopharm · Hong Kong &amp; Shenzhen, focused on precision treatment of drug-resistant cancers</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../script.js"></script>
+</body>
+</html>

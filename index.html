@@ -4,10 +4,400 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="images/icon.png">
-    <title>智药寻踪——肿瘤靶向原创新药研发平台</title>
+    <title>思诺达药业｜AI 赋能精准肿瘤新药研发</title>
+    <script>
+        // 本会话已看过开场动画：渲染前打标记，直接显示首页（避免开场层闪帧）
+        try {
+            if (sessionStorage.getItem('sinotar-intro') === '1') {
+                document.documentElement.className += ' skip-intro';
+            }
+        } catch (e) { /* file:// 等环境下静默 */ }
+    </script>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 电影化开场：全屏模糊照片 + 白色大字，一起渐隐 */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a0a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease, background-color 0.9s ease;
+        }
+
+        #preloader.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 大字缩小为 kicker 的 morph 状态：背景层淡出，文字由 JS FLIP 接管 */
+        #preloader.morphing {
+            background-color: transparent;
+            pointer-events: none;
+        }
+
+        .pre-bg {
+            position: absolute;
+            inset: -4%;
+            background: url('images/hero/lab.jpg') center 38% / cover no-repeat;
+            filter: blur(10px) brightness(0.55) saturate(1.05);
+            transition: opacity 0.9s ease;
+        }
+
+        #preloader.morphing .pre-bg {
+            opacity: 0;
+        }
+
+        /* 跳过开场：不显示开场层，所有元素直接就位 */
+        .skip-intro #preloader {
+            display: none;
+        }
+
+        .skip-intro .hero-enter {
+            opacity: 1;
+        }
+
+        .skip-intro .hero-bg {
+            transform: none;
+            transition: none;
+        }
+
+        .pre-slogan {
+            position: relative;
+            z-index: 1;
+            margin: 0 20px;
+            font-size: clamp(1.5em, 4.5vw, 2.9em);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #fff;
+            background: none;
+            -webkit-text-fill-color: #fff;
+            text-align: center;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        /* ========== Hero：全屏照片 + 左对齐排版 + 底部信息栏 ========== */
+        .home-page .home-hero {
+            position: relative;
+            height: 100vh;
+            height: 100svh;
+            min-height: 620px;
+            padding: 96px 0 110px;
+            overflow: hidden;
+            background: #060818;
+            border: none;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            isolation: isolate;
+        }
+
+        .home-page .home-hero::before {
+            content: none;
+        }
+
+        .hero-bg,
+        .hero-shade,
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .hero-bg {
+            z-index: 0;
+            object-fit: cover;
+            object-position: center 38%;
+            transform: scale(1.06);
+            transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        body.intro-done .hero-bg {
+            transform: scale(1);
+        }
+
+        .hero-shade {
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(7, 9, 24, 0.96) 0%, rgba(7, 9, 24, 0.85) 30%, rgba(7, 9, 24, 0.38) 56%, rgba(7, 9, 24, 0.10) 78%),
+                linear-gradient(0deg, rgba(7, 9, 24, 0.92) 0%, transparent 36%, rgba(7, 9, 24, 0.22) 100%);
+        }
+
+        .hero-grid {
+            z-index: 1;
+            opacity: 0.12;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 120px 120px;
+            mask-image: linear-gradient(90deg, #000, transparent 55%);
+            -webkit-mask-image: linear-gradient(90deg, #000, transparent 55%);
+        }
+
+        .home-hero-text {
+            position: relative;
+            z-index: 2;
+            width: min(1280px, calc(100% - 96px));
+            max-width: none;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 26px;
+            font-size: 0.72em;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: #9fd8de;
+        }
+
+        .hero-kicker > span {
+            width: 34px;
+            height: 1px;
+            background: #5af9d7;
+        }
+
+        .home-page .home-hero h2 {
+            margin: 0 0 18px;
+            max-width: 780px;
+            font-size: clamp(2.5em, 5vw, 4.5em);
+            line-height: 1.14;
+            letter-spacing: 0.01em;
+            color: #fff;
+            background: none;
+            -webkit-text-fill-color: #fff;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .home-page .home-hero h2 > span {
+            background: linear-gradient(90deg, #5af9d7, #00d4ff, #c77dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .home-page .home-hero .home-hero-sub {
+            margin-bottom: 6px;
+            font-size: 1.05em;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .hero-english {
+            margin: 0 0 20px;
+            font-size: 0.8em;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .home-page .home-hero .home-hero-tags {
+            justify-content: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .home-page .home-hero .home-hero-desc {
+            max-width: 560px;
+            margin-bottom: 34px;
+            font-size: 0.98em;
+            color: rgba(214, 224, 244, 0.85);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 148px;
+            padding: 13px 26px;
+            font-size: 0.92em;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .hero-btn-primary {
+            color: #06121f;
+            background: linear-gradient(90deg, #5af9d7, #00d4ff);
+            box-shadow: 0 8px 28px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 34px rgba(0, 212, 255, 0.45);
+        }
+
+        .hero-btn-ghost {
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-btn-ghost:hover {
+            border-color: #5af9d7;
+            background: rgba(90, 249, 215, 0.08);
+        }
+
+        /* 底部信息栏：三大使命入口 */
+        .hero-bottom {
+            position: absolute;
+            z-index: 2;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(0deg, rgba(6, 8, 20, 0.72), rgba(6, 8, 20, 0.25));
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .hero-focus-list {
+            width: min(1280px, calc(100% - 96px));
+            margin: 0 auto;
+            display: flex;
+        }
+
+        .hero-focus-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 22px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .hero-focus-item:first-child {
+            border-left: none;
+        }
+
+        .hero-focus-item:hover {
+            color: #fff;
+            background: rgba(0, 212, 255, 0.07);
+        }
+
+        .hero-focus-item svg {
+            flex: 0 0 auto;
+            color: #5af9d7;
+        }
+
+        .hero-focus-item > span {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hero-focus-item strong {
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        .hero-focus-item small {
+            font-size: 0.68em;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* 开场结束后：各元素依次上浮入场 */
+        .hero-enter {
+            opacity: 0;
+        }
+
+        body.intro-done .hero-enter {
+            animation: heroFadeUp 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+        }
+
+        /* kicker 由开场大字缩小落地而成：不参与上浮，落地同一帧才显现（无淡化，避免叠影闪动） */
+        body.intro-done .hero-kicker.hero-enter {
+            animation: none;
+        }
+
+        body.kicker-on .hero-kicker.hero-enter {
+            opacity: 1;
+        }
+
+        body.intro-done .enter-one { animation-delay: 0.05s; }
+        body.intro-done .enter-two { animation-delay: 0.16s; }
+        body.intro-done .enter-three { animation-delay: 0.3s; }
+        body.intro-done .enter-four { animation-delay: 0.44s; }
+        body.intro-done .enter-five { animation-delay: 0.56s; }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .home-page .home-hero {
+                padding: 170px 0 90px;
+                min-height: 560px;
+            }
+
+            .home-hero-text {
+                width: calc(100% - 48px);
+            }
+
+            .hero-focus-list {
+                width: calc(100% - 48px);
+            }
+
+            .hero-focus-item {
+                padding: 13px 12px;
+                gap: 9px;
+            }
+
+            .hero-focus-item small {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home-page .home-hero {
+                padding: 180px 0 20px;
+            }
+
+            .hero-focus-list {
+                flex-direction: column;
+            }
+
+            .hero-focus-item {
+                border-left: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 10px 4px;
+            }
+
+            .hero-focus-item:first-child {
+                border-top: none;
+            }
+        }
+    </style>
 </head>
 <body class="home-page">
+    <!-- 电影化开场 -->
+    <div id="preloader">
+        <div class="pre-bg"></div>
+        <h1 class="pre-slogan">破解耐药困局 · 引领全球创新</h1>
+    </div>
+
     <div class="container">
         <header class="page-header home-header">
             <a href="index.html" class="header-logo">
@@ -21,6 +411,7 @@
                 <a href="vision.html">企业愿景</a>
                 <a href="about.html">关于我们</a>
                 <a href="contact.html">联系我们</a>
+                <a href="en/index.html" class="lang-switch" lang="en"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>EN</span></a>
             </nav>
         </header>
 
@@ -30,23 +421,141 @@
         <main class="home-content">
             <!-- Hero -->
             <section class="home-hero">
+                <img class="hero-bg" src="images/hero/lab.jpg" alt="思诺达现代化生物医药实验室">
+                <div class="hero-shade"></div>
+                <div class="hero-grid" aria-hidden="true"></div>
+
                 <div class="home-hero-text">
-                    <h2>AI 赋能精准肿瘤新药研发</h2>
-                    <p class="home-hero-sub">Sinotar Biopharm Limited · 港深注册生物科技企业</p>
-                    <div class="home-hero-tags">
+                    <div class="hero-kicker hero-enter enter-one">
+                        <span></span>
+                        破解耐药困局 · 引领全球创新
+                    </div>
+                    <h2 class="hero-enter enter-two">AI 赋能精准肿瘤<br><span>新药研发</span></h2>
+                    <p class="home-hero-sub hero-enter enter-three">Sinotar Biopharm Limited · 港深注册生物科技企业</p>
+                    <p class="hero-english hero-enter enter-three">Precision Oncology &amp; AI-Driven Innovative Drug Developer</p>
+                    <div class="home-hero-tags hero-enter enter-three">
                         <span class="tag">落户港深科创园 HSITP</span>
                         <span class="tag">聚焦耐药肿瘤</span>
-                        <span class="tag">AI驱动的自研管线 + 技术服务双轮驱动</span>
+                        <span class="tag">自研管线 + 技术服务双轮驱动</span>
                     </div>
-                    <p class="home-hero-desc">
-                        Precision Oncology &amp; AI-Driven Innovative Drug Developer<br>
-                        Hong Kong | Based at HSITP (Hong Kong-Shenzhen Innovation and Technology Park)
-                    </p>
+                    <p class="home-hero-desc hero-enter enter-four">以人工智能连接药物设计与实验验证，让创新研发更接近临床与患者。</p>
+                    <div class="hero-actions hero-enter enter-five">
+                        <a class="hero-btn hero-btn-primary" href="platforms.html">探索研发平台</a>
+                        <a class="hero-btn hero-btn-ghost" href="vision.html">了解企业愿景</a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom hero-enter enter-five">
+                    <div class="hero-focus-list">
+                        <a class="hero-focus-item" href="vision.html">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <span>
+                                <strong>全球首创靶点</strong>
+                                <small>Global Innovation</small>
+                            </span>
+                        </a>
+                        <a class="hero-focus-item" href="vision.html">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                            <span>
+                                <strong>AI 辅助精准设计</strong>
+                                <small>AI-Assisted Design</small>
+                            </span>
+                        </a>
+                        <a class="hero-focus-item" href="vision.html">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="3.5 12 7.5 12 10 8.5 14 15.5 16.5 12 20.5 12"/></svg>
+                            <span>
+                                <strong>全球患者可及</strong>
+                                <small>Worldwide Access</small>
+                            </span>
+                        </a>
+                    </div>
                 </div>
             </section>
         </main>
     </div>
 
     <script src="script.js"></script>
+    <script>
+    (function () {
+        var pre = document.getElementById('preloader');
+        var slogan = pre ? pre.querySelector('.pre-slogan') : null;
+        var kicker = document.querySelector('.hero-kicker');
+        var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            || location.search.indexOf('rec=1') !== -1;
+        var SKIP = document.documentElement.classList.contains('skip-intro');
+
+        // 兜底/降级：整层渐隐
+        function fallback() {
+            if (!pre || !document.body.contains(pre) || pre.classList.contains('morphing')) return;
+            pre.classList.add('done');
+            document.body.classList.add('intro-done');
+            document.body.classList.add('kicker-on');
+            setTimeout(function () { if (pre.parentNode) pre.remove(); }, 1000);
+        }
+
+        // 大字 FLIP：从屏幕中央平滑缩小到 kicker 的位置与字号
+        function morph() {
+            if (!pre || !slogan || !kicker || pre.classList.contains('done') || pre.classList.contains('morphing')) return;
+            try {
+                var kr = kicker.getBoundingClientRect();
+                var kStyle = window.getComputedStyle(kicker);
+                var sFont = parseFloat(window.getComputedStyle(slogan).fontSize);
+                var kFont = parseFloat(kStyle.fontSize);
+                if (!kr.width || !sFont || !kFont) { fallback(); return; }
+
+                // 1) 把大字固定在当前屏幕位置
+                var r = slogan.getBoundingClientRect();
+                slogan.style.position = 'fixed';
+                slogan.style.left = r.left + 'px';
+                slogan.style.top = r.top + 'px';
+                slogan.style.margin = '0';
+                slogan.style.zIndex = '2';
+                slogan.style.fontWeight = kStyle.fontWeight; // 字重不可过渡，提前对齐，避免落地瞬间跳动
+                slogan.getBoundingClientRect(); // 强制应用
+
+                // 2) 真实排版属性过渡到 kicker 的计算样式（字号/字距/颜色同步渐变，落地即一致）
+                var ease = '0.95s cubic-bezier(0.65, 0, 0.35, 1)';
+                var finalH = r.height * (kFont / sFont);
+                pre.classList.add('morphing');
+                slogan.style.transition =
+                    'left ' + ease + ', top ' + ease + ', font-size ' + ease +
+                    ', letter-spacing 0.95s ease, color 0.95s ease, -webkit-text-fill-color 0.95s ease' +
+                    ', text-shadow 0.95s ease';
+                // kicker 文本起点 = 左缘 + 短线 34px + 间隙 12px
+                slogan.style.left = (kr.left + 46) + 'px';
+                slogan.style.top = (kr.top + kr.height / 2 - finalH / 2) + 'px';
+                slogan.style.fontSize = kStyle.fontSize;
+                slogan.style.letterSpacing = kStyle.letterSpacing;
+                slogan.style.color = kStyle.color;
+                slogan.style.webkitTextFillColor = kStyle.color;
+                slogan.style.textShadow = 'none';
+
+                // 缩小的同时：照片缩放归位 + 其余元素上浮入场
+                document.body.classList.add('intro-done');
+
+                // 落地后同一帧：隐藏大字 + 显示 kicker（样式已逐项对齐，硬切无闪动）
+                setTimeout(function () {
+                    document.body.classList.add('kicker-on');
+                    slogan.style.visibility = 'hidden';
+                }, 960);
+                setTimeout(function () { if (pre.parentNode) pre.remove(); }, 1300);
+            } catch (e) { fallback(); }
+        }
+
+        if (REDUCED || SKIP) {
+            if (pre && pre.parentNode) pre.remove();
+            document.body.classList.add('intro-done');
+            document.body.classList.add('kicker-on');
+        } else {
+            // 首次进入：标记本会话已看开场，之后从其它页面返回首页直接显示
+            try { sessionStorage.setItem('sinotar-intro', '1'); } catch (e) { /* 静默 */ }
+            // 全屏模糊照片 + 大字展示 2.2s 后，大字缩小为 kicker，其余内容飞入
+            window.addEventListener('load', function () {
+                setTimeout(morph, 2200);
+            });
+            setTimeout(fallback, 9000); // 兜底
+        }
+    })();
+    </script>
 </body>
 </html>
