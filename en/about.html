@@ -831,10 +831,16 @@
                     // ≥3Mbps 且用户还没开始播放 → 升级 1080p 源
                     if (mbps >= 3 && !started) {
                         video.src = url;
-                        video.load();
                     }
                 })
-                .catch(function () { /* 测速失败保持 720p */ });
+                .catch(function () { /* 测速失败保持 720p */ })
+                .then(function () {
+                    // 无论快慢，后台开始缓冲选定源，点击播放时基本秒开
+                    if (!started) {
+                        video.preload = 'auto';
+                        video.load();
+                    }
+                });
         }
 
         if ('requestIdleCallback' in window) {
