@@ -209,6 +209,18 @@
                 min-height: 0;
             }
         }
+
+        /* 公司宣传片 */
+        .promo-video {
+            display: block;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        }
     </style>
 </head>
 <body class="inner-page">
@@ -298,7 +310,7 @@
 
             <!-- 企业简介 -->
             <section class="about-section" id="about">
-                <h3 class="section-title"><span class="section-number">01</span> 企业简介 · Company Profile</h3>
+                <h3 class="section-title"><span class="section-number">01</span> 企业简介</h3>
                 <p class="lead">
                     思诺达生物医药（Sinotar Biopharm Limited）实行香港、深圳双总部架构，入驻港深科创园（HSITP）。企业深度联动高水平科研院校，聚焦肿瘤精准治疗赛道，持续推进创新药物研发与转化。
                 </p>
@@ -306,9 +318,16 @@
                     <p>
                         公司独创 <strong>AI 赋能小分子药物研发 + 患者源肿瘤类器官双核心研发体系</strong>，聚焦耐药恶性肿瘤临床未满足用药缺口。依托 AI 高通量靶点挖掘技术与个体化肿瘤类器官药效评价技术，打通「靶点发现 — 先导化合物优化 — 体外药效验证 — 伴随诊断开发」全链条，自主布局多款具备完整知识产权的临床前候选新药，同步搭建智能化伴随诊断平台，实现靶向新药 + 配套诊断试剂协同研发。
                     </p>
-                    <p class="home-en" style="margin-top: 12px;">
-                        Sinotar is a Hong Kong-based innovative biotech company settled in HSITP, concentrating on cutting-edge precision oncology research against drug-resistant cancers. We establish an exclusive dual-core R&D system combining AI-powered small-molecule drug design and patient-derived tumor organoid assessment to resolve critical clinical bottlenecks of refractory malignant tumors. Supported by high-throughput AI target identification and personalized organoid-based efficacy screening, we have built a full industrial pipeline covering novel target discovery, lead compound optimization, preclinical validation and companion diagnostic development. Multiple preclinical novel drug candidates with independent IP rights are under in-house development. Our self-developed AI companion diagnostic platform enables synergistic R&D of targeted therapeutics and matched diagnostic kits.
-                    </p>
+                </div>
+            </section>
+
+
+            <!-- 公司宣传片 -->
+            <section class="about-section">
+                <div class="card" style="padding: 14px;">
+                    <video class="promo-video" controls preload="metadata" playsinline>
+                        <source src="images/about/sinotar-promo.mp4" type="video/mp4">
+                    </video>
                 </div>
             </section>
 
@@ -451,29 +470,29 @@
                             <div class="wetlab-banner">
                                 <div class="wetlab-banner-title">我们拥有设备完善的湿实验平台</div>
                                 <div class="wetlab-banner-track">
-                                    <span>Evidence-based medicine</span>
+                                    <span>循证医学</span>
                                     <span class="banner-arrow">→</span>
-                                    <span class="stage-italic">In vitro</span>
+                                    <span class="stage-italic">体外</span>
                                     <span class="banner-arrow">→</span>
-                                    <span class="stage-italic">Ex-vivo</span>
+                                    <span class="stage-italic">离体</span>
                                     <span class="banner-arrow">→</span>
-                                    <span class="stage-italic">In-vivo</span>
+                                    <span class="stage-italic">体内</span>
                                 </div>
                             </div>
 
                             <div class="wetlab-stages">
                                 <div class="wetlab-stage">
-                                    <div class="stage-header">Patient cohort</div>
-                                    <div class="stage-header">Sample collection</div>
-                                    <div class="stage-header">Data analysis</div>
+                                    <div class="stage-header">患者队列</div>
+                                    <div class="stage-header">样本采集</div>
+                                    <div class="stage-header">数据分析</div>
                                     <div class="stage-visual stage-visual-1">
                                         <img src="images/about/cancer patient.png" alt="Cancer patients" class="stage-img">
                                     </div>
                                     <ul class="stage-list">
-                                        <li>Genetic profiling</li>
-                                        <li>Risk stratification</li>
-                                        <li>Clinical association</li>
-                                        <li>Novel targets and biomarkers identification</li>
+                                        <li>基因图谱分析</li>
+                                        <li>风险分层</li>
+                                        <li>临床关联分析</li>
+                                        <li>新靶点与生物标志物识别</li>
                                     </ul>
                                 </div>
 
@@ -481,49 +500,49 @@
 
                                 <div class="wetlab-stage">
                                     <div class="stage-header stage-header-legend">
-                                        <span class="stage-legend"><span class="legend-dot sample"></span> Sample</span>
-                                        <span class="stage-legend"><span class="legend-dot negative"></span> Negative control</span>
-                                        <span class="stage-legend"><span class="legend-dot positive"></span> Positive control</span>
+                                        <span class="stage-legend"><span class="legend-dot sample"></span> 样本</span>
+                                        <span class="stage-legend"><span class="legend-dot negative"></span> 阴性对照</span>
+                                        <span class="stage-legend"><span class="legend-dot positive"></span> 阳性对照</span>
                                     </div>
                                     <div class="stage-visual stage-visual-2">
                                         <img src="images/about/96well.png" alt="96-well plate" class="stage-img">
                                     </div>
                                     <ul class="stage-list">
-                                        <li>Target validation</li>
-                                        <li>Synergism analysis</li>
-                                        <li>Biology based on assays</li>
-                                        <li>Decipher the mechanism</li>
+                                        <li>靶点验证</li>
+                                        <li>协同作用分析</li>
+                                        <li>基于实验的生物学评价</li>
+                                        <li>机制解析</li>
                                     </ul>
                                 </div>
 
                                 <div class="stage-connector">➜</div>
 
                                 <div class="wetlab-stage">
-                                    <div class="stage-header">3D culture of tumor cells (Organoids)</div>
+                                    <div class="stage-header">肿瘤细胞 3D 培养（类器官）</div>
                                     <div class="stage-visual stage-visual-3">
                                         <img src="images/about/organoids.png" alt="Organoids" class="stage-img">
                                     </div>
                                     <ul class="stage-list">
-                                        <li>Therapeutics evaluation</li>
-                                        <li>Function identification</li>
-                                        <li>Mechanism validation</li>
-                                        <li>Personalized therapeutic</li>
+                                        <li>药物评价</li>
+                                        <li>功能鉴定</li>
+                                        <li>机制验证</li>
+                                        <li>个体化治疗</li>
                                     </ul>
                                 </div>
 
                                 <div class="stage-connector">➜</div>
 
                                 <div class="wetlab-stage">
-                                    <div class="stage-header">Tumor</div>
+                                    <div class="stage-header">体内肿瘤模型</div>
                                     <div class="stage-visual stage-visual-4">
                                         <img src="images/about/tumor.png" alt="Tumor in vivo" class="stage-img">
                                     </div>
                                     <ul class="stage-list">
-                                        <li>Target validation</li>
-                                        <li>Therapeutics evaluation</li>
-                                        <li>Pharmacology analysis (PK/PD/Toxicity)</li>
-                                        <li>Drug delivery mechanism</li>
-                                        <li>Precision medicine</li>
+                                        <li>靶点验证</li>
+                                        <li>药物评价</li>
+                                        <li>药理分析（PK/PD/毒性）</li>
+                                        <li>药物递送机制</li>
+                                        <li>精准医疗</li>
                                     </ul>
                                 </div>
                             </div>
