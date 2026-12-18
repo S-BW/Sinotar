@@ -48,8 +48,8 @@
         @keyframes wkEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .wk-orbit { position: absolute; top: 36px; right: 40px; width: 120px; height: 120px; display: grid; place-items: center; color: rgba(90, 249, 215, 0.65); border: 1px solid rgba(90, 249, 215, 0.14); border-radius: 50%; }
         .wk-orbit::before, .wk-orbit::after { content: ""; position: absolute; border: 1px solid rgba(90, 249, 215, 0.08); border-radius: 50%; }
-        .wk-orbit::before { inset: 13px; }
-        .wk-orbit::after { inset: -13px; }
+        .wk-orbit::before { top: 13px; right: 13px; bottom: 13px; left: 13px; }
+        .wk-orbit::after { top: -13px; right: -13px; bottom: -13px; left: -13px; }
         .wk-orbit .d1, .wk-orbit .d2 { position: absolute; width: 5px; height: 5px; background: #5af9d7; border-radius: 50%; }
         .wk-orbit .d1 { top: 11px; left: 24px; }
         .wk-orbit .d2 { right: 4px; bottom: 33px; opacity: 0.45; }
