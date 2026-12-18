@@ -6,6 +6,210 @@
     <link rel="icon" type="image/png" href="../images/icon.png">
     <title>About Us - Sinotar Biopharm</title>
     <link rel="stylesheet" href="../style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* About first screen: copy left + brand card right */
+        #about-intro {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 100px;
+        }
+
+        .ab-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.72fr);
+            gap: 90px;
+            align-items: center;
+        }
+
+        .ab-copy h3 {
+            margin: 0;
+            font-size: clamp(1.5em, 2.7vw, 2.2em);
+            font-weight: 500;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .ab-desc {
+            margin: 26px 0 0;
+            font-size: 0.95em;
+            line-height: 2;
+            color: rgba(204, 214, 246, 0.75);
+        }
+
+        .ab-facts {
+            margin-top: 34px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ab-fact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ab-fact-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            color: #5af9d7;
+            background: rgba(90, 249, 215, 0.08);
+            border-radius: 50%;
+        }
+
+        .ab-fact > span:last-child {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ab-fact small {
+            font-size: 0.66em;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .ab-fact strong {
+            font-size: 0.9em;
+            font-weight: 500;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        /* Brand card */
+        .ab-brand {
+            position: relative;
+            min-height: 500px;
+            padding: 48px 42px;
+            overflow: hidden;
+            color: #fff;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(123, 44, 191, 0.33), transparent 42%),
+                radial-gradient(circle at 0% 90%, rgba(0, 212, 255, 0.19), transparent 43%),
+                #091827;
+            border: 1px solid rgba(0, 212, 255, 0.18);
+            border-radius: 8px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        .ab-brand::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: linear-gradient(#000, transparent 75%);
+            -webkit-mask-image: linear-gradient(#000, transparent 75%);
+        }
+
+        .ab-brand > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ab-orbit {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 6px auto 48px;
+            display: grid;
+            place-items: center;
+            color: #6ee5ed;
+            border: 1px solid rgba(0, 212, 255, 0.27);
+            border-radius: 50%;
+            box-shadow: 0 0 0 24px rgba(0, 212, 255, 0.03), 0 0 0 48px rgba(123, 44, 191, 0.03);
+        }
+
+        .ab-orbit::before,
+        .ab-orbit::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: #5af9d7;
+        }
+
+        .ab-orbit::before {
+            width: 7px;
+            height: 7px;
+            top: 16px;
+            right: 25px;
+        }
+
+        .ab-orbit::after {
+            width: 4px;
+            height: 4px;
+            bottom: 22px;
+            left: 17px;
+            background: #a775e6;
+        }
+
+        .ab-brand > p {
+            margin: 0 0 12px;
+            font-size: 0.6em;
+            font-weight: 600;
+            letter-spacing: 0.19em;
+            color: #7bdde6;
+        }
+
+        .ab-brand h3 {
+            margin: 0;
+            font-size: 1.9em;
+            font-weight: 500;
+        }
+
+        .ab-brand h4 {
+            margin: 9px 0 0;
+            font-size: 0.72em;
+            font-weight: 400;
+            line-height: 1.6;
+            color: rgba(224, 238, 244, 0.54);
+        }
+
+        .ab-brand ul {
+            display: grid;
+            gap: 12px;
+            padding: 25px 0 0;
+            margin: 27px 0 0;
+            list-style: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.11);
+        }
+
+        .ab-brand li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78em;
+            color: rgba(236, 247, 249, 0.76);
+        }
+
+        .ab-brand li svg {
+            color: #5af9d7;
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .ab-layout {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .ab-brand {
+                min-height: 0;
+            }
+        }
+    </style>
 </head>
 <body class="inner-page">
 
@@ -30,9 +234,67 @@
         <div class="tooltip" id="global-tooltip"></div>
 
         <main class="about-content">
-            <div class="about-hero">
-                <p>Sinotar Biopharm is committed to building a world-leading AI-driven anti-tumor drug R&amp;D platform, bringing together top scientists and industry experts worldwide to create an end-to-end intelligent loop from target discovery to preclinical validation.</p>
-            </div>
+            <!-- About first screen -->
+            <section id="about-intro">
+                <div class="ab-layout">
+                    <div class="ab-copy">
+                        <h3>Rooted in Hong Kong and Shenzhen,<br>connecting science, technology and clinical needs</h3>
+                        <p class="ab-desc">Sinotar Biopharm Limited is a biotechnology company registered in Hong Kong and Shenzhen and based at the Hong Kong-Shenzhen Innovation and Technology Park (HSITP). Focused on drug-resistant cancers, the company advances AI-driven innovative drug R&amp;D through a dual-engine model of proprietary pipelines and technology services.</p>
+                        <div class="ab-facts">
+                            <div class="ab-fact">
+                                <span class="ab-fact-icon">
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <span>
+                                    <small>Registration &amp; Base</small>
+                                    <strong>Hong Kong &amp; Shenzhen · HSITP</strong>
+                                </span>
+                            </div>
+                            <div class="ab-fact">
+                                <span class="ab-fact-icon">
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                                </span>
+                                <span>
+                                    <small>R&amp;D Focus</small>
+                                    <strong>Precision Oncology · Drug-Resistant Cancers</strong>
+                                </span>
+                            </div>
+                            <div class="ab-fact">
+                                <span class="ab-fact-icon">
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                </span>
+                                <span>
+                                    <small>Business Model</small>
+                                    <strong>AI-Driven Proprietary Pipelines + Technology Services</strong>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ab-brand">
+                        <div class="ab-orbit" aria-hidden="true">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2c0 8 8 12 8 20"/><path d="M16 2c0 8-8 12-8 20"/><line x1="8.6" y1="6" x2="15.4" y2="6"/><line x1="9.8" y1="12" x2="14.2" y2="12"/><line x1="8.6" y1="18" x2="15.4" y2="18"/></svg>
+                        </div>
+                        <p>HONG KONG · SHENZHEN</p>
+                        <h3>Sinotar Biopharm</h3>
+                        <h4>Precision Oncology &amp; AI-Driven Innovation</h4>
+                        <ul>
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Global Innovation Perspective
+                            </li>
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Integrated Computational &amp; Wet-Lab R&amp;D
+                            </li>
+                            <li>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Clinical Translation Focus
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
             <!-- Company Profile -->
             <section class="about-section" id="about">
@@ -420,5 +682,49 @@
     </script>
 
     <script src="../script.js"></script>
+    <script>
+    // Smooth paging between the first screen and the first section; free scroll beyond
+    (function () {
+        var REDUCED = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            || location.search.indexOf('rec=1') !== -1;
+        if (REDUCED) return;
+
+        var intro = document.getElementById('about-intro');
+        var first = document.getElementById('about');
+        if (!intro || !first) return;
+
+        var OFFSET = 96;
+        var animating = false;
+
+        function enabled() {
+            return window.innerWidth > 900 && window.innerHeight >= 700;
+        }
+
+        function firstTop() {
+            return first.getBoundingClientRect().top + window.scrollY - OFFSET;
+        }
+
+        window.addEventListener('wheel', function (e) {
+            if (!enabled()) return;
+            if (animating) { e.preventDefault(); return; }
+            if (Math.abs(e.deltaY) < 8) return;
+
+            var y = window.scrollY;
+            var ft = firstTop();
+
+            if (e.deltaY > 0 && y < ft - 40) {
+                e.preventDefault();
+                animating = true;
+                window.scrollTo({ top: ft, behavior: 'smooth' });
+                setTimeout(function () { animating = false; }, 900);
+            } else if (e.deltaY < 0 && y <= ft + 40 && y > 0) {
+                e.preventDefault();
+                animating = true;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(function () { animating = false; }, 900);
+            }
+        }, { passive: false });
+    })();
+    </script>
 </body>
 </html>
