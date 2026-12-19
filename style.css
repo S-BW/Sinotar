@@ -3250,7 +3250,7 @@ html {
         display: block;
         width: 100%;
         max-width: 960px;
-        margin: 0 auto;
+        margin: 22px auto 0;
         background: #000;
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 16px;
