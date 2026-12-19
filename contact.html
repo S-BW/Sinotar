@@ -72,37 +72,6 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-    (function () {
-        var copyBtn = document.getElementById('copy-email');
 
-        if (copyBtn) {
-            copyBtn.addEventListener('click', function () {
-                var email = 'support@sinotaraipharm.com';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).then(function () {
-                        copyBtn.textContent = '已复制';
-                        setTimeout(function () { copyBtn.textContent = '复制邮箱'; }, 1500);
-                    }, function () {
-                        copyBtn.textContent = '复制失败';
-                    });
-                } else {
-                    var input = document.createElement('input');
-                    input.value = email;
-                    document.body.appendChild(input);
-                    input.select();
-                    try {
-                        document.execCommand('copy');
-                        copyBtn.textContent = '已复制';
-                        setTimeout(function () { copyBtn.textContent = '复制邮箱'; }, 1500);
-                    } catch (err) {
-                        copyBtn.textContent = '复制失败';
-                    }
-                    document.body.removeChild(input);
-                }
-            });
-        }
-    })();
-    </script>
 </body>
 </html>

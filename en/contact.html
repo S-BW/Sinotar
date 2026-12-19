@@ -72,37 +72,5 @@
     </div>
 
     <script src="../script.js"></script>
-    <script>
-    (function () {
-        var copyBtn = document.getElementById('copy-email');
-
-        if (copyBtn) {
-            copyBtn.addEventListener('click', function () {
-                var email = 'support@sinotaraipharm.com';
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(email).then(function () {
-                        copyBtn.textContent = 'Copied';
-                        setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 1500);
-                    }, function () {
-                        copyBtn.textContent = 'Copy failed';
-                    });
-                } else {
-                    var input = document.createElement('input');
-                    input.value = email;
-                    document.body.appendChild(input);
-                    input.select();
-                    try {
-                        document.execCommand('copy');
-                        copyBtn.textContent = 'Copied';
-                        setTimeout(function () { copyBtn.textContent = 'Copy Email'; }, 1500);
-                    } catch (err) {
-                        copyBtn.textContent = 'Copy failed';
-                    }
-                    document.body.removeChild(input);
-                }
-            });
-        }
-    })();
-    </script>
 </body>
 </html>
